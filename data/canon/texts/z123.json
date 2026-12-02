@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Sefard, Weekday Mincha, Amidah",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Mincha%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "וְלִירוּשָׁלַיִם עִירְךָ בְּרַחֲמִים תָּשׁוּב וְתִשְׁכּוֹן בְּתוֹכָהּ כַּאֲשֶׁר דִּבַּרְתָּ וּבְנֵה אוֹתָהּ בְּקָרוֹב בְּיָמֵינוּ בִּנְיַן עוֹלָם וְכִסֵּא דָוִד עַבְדֶּךָ, מְהֵרָה לְתוֹכָהּ תָּכִין:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Mincha, Amidah",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Mincha%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "PRAYER FOR JERUSALEM",
+   "And to Jerusalem, Your city, return in mercy, and dwell therein as You have spoken; and rebuild it soon, in our days, as an everlasting structure, and the throne of David, Your servant may You speedily establish therein."
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Sha'ar HaPesukim, Parashat Beshalach",
+  "edition": "Shaar HaPesukim",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Sha'ar_HaPesukim%2C_Parashat_Beshalach",
+  "editionSource": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+  "segments": [
+   "מי כמכה באלים ה' מי כמכה נאדר בקדש וגו':"
+  ]
+ },
+ "en": {
+  "ref": "Exodus 15",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Exodus_15",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Who is like unto Thee, O LORD, among the mighty? Who is like unto Thee, glorious in holiness, Fearful in praises, doing wonders?"
+  ]
+ }
+}

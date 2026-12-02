@@ -1,0 +1,28 @@
+{
+ "he": {
+  "ref": "Weekday Siddur Sefard Linear, The Morning Prayers, Aleinu",
+  "edition": "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Weekday_Siddur_Sefard_Linear%2C_The_Morning_Prayers%2C_Aleinu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "עֻצוּ עֵצָה וְתֻפָר",
+   "דַּבְּרוּ דָבָר וְלֹא יָקוּם",
+   "כִּי עִמָּנוּ אֵל:"
+  ]
+ },
+ "en": {
+  "ref": "Shabbat Siddur Sefard Linear, Maariv Service for the Conclusion of Shabbos, Aleinu",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - EN",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Maariv_Service_for_the_Conclusion_of_Shabbos%2C_Aleinu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "and has not positioned us",
+   "when it comes.",
+   "Take counsel together and it will be foiled",
+   "speak the word and it will not stand",
+   "for God is with us."
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Psalms 19",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_19",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "פקודי יהוה ישרים משמחי לב מצות יהוה ברה מאירת עינים",
+   "יראת יהוה טהורה עומדת לעד משפטי יהוה אמת צדקו יחדו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 19",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_19",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The precepts of the LORD are right, rejoicing the heart; the commandment of the LORD is pure, enlightening the eyes.",
+   "The fear of the LORD is clean, enduring for ever; the ordinances of the LORD are true, they are righteous altogether;"
+  ]
+ }
+}

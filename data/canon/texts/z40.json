@@ -1,0 +1,36 @@
+{
+ "he": {
+  "ref": "Psalms 121",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_121",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "שיר למעלות אשא עיני אל ההרים מאין יבא עזרי",
+   "עזרי מעם יהוה עשה שמים וארץ",
+   "אל יתן למוט רגלך אל ינום שמרך",
+   "הנה לא ינום ולא יישן שומר ישראל",
+   "יהוה שמרך יהוה צלך על יד ימינך",
+   "יומם השמש לא יככה וירח בלילה",
+   "יהוה ישמרך מכל רע ישמר את נפשך",
+   "יהוה ישמר צאתך ובואך מעתה ועד עולם"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 121",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_121",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "A Song of Ascents. I will lift up mine eyes unto the mountains: From whence shall my help come?",
+   "My help cometh from the LORD, Who made heaven and earth.",
+   "He will not suffer thy foot to be moved; He that keepeth thee will not slumber.",
+   "Behold, He that keepeth Israel Doth neither slumber nor sleep.",
+   "The LORD is thy keeper; The LORD is thy shade upon thy right hand.",
+   "The sun shall not smite thee by day, Nor the moon by night.",
+   "The LORD shall keep thee from all evil; He shall keep thy soul.",
+   "The LORD shall guard thy going out and thy coming in, From this time forth and for ever."
+  ]
+ }
+}

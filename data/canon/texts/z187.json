@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Ruth 1",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Ruth_1",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "ותאמר רות אל תפגעי בי לעזבך לשוב מאחריך כי אל אשר תלכי אלך ובאשר תליני אלין עמך עמי ואלהיך אלהי",
+   "באשר תמותי אמות ושם אקבר כה יעשה יהוה לי וכה יסיף כי המות יפריד ביני ובינך"
+  ]
+ },
+ "en": {
+  "ref": "Ruth 1",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Ruth_1",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "And Ruth said: ‘Entreat me not to leave thee, and to return from following after thee; for whither thou goest, I will go; and where thou lodgest, I will lodge; thy people shall be my people, and thy God my God;",
+   "where thou diest, will I die, and there will I be buried; the LORD do so to me,and more also, if aught but death part thee and me.’"
+  ]
+ }
+}

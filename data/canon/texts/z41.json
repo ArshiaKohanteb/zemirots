@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Joel 4",
+  "edition": "Tanach with Ta'amei Hamikra",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Joel_4",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "וִיהוּדָה לְעוֹלָם תֵּשֵׁב וִירוּשָׁלִַם לְדוֹר וָדוֹר"
+  ]
+ },
+ "en": {
+  "ref": "Joel 4",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Joel_4",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "But Judah shall be inhabited for ever, And Jerusalem from generation to generation."
+  ]
+ }
+}

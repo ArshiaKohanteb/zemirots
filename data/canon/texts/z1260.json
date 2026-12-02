@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Prosperity",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Amidah%2C_Prosperity",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "טַל וּמָטָר לִבְרָכָה",
+   "עַל פְּנֵי הָאֲדָמָה וְשַׂבְּעֵנוּ מִטּוּבֶךָ וּבָרֵךְ שְׁנָתֵנוּ כַּשָּׁנִים הַטּוֹבוֹת: בָּרוּךְ אַתָּה יְהֹוָה מְבָרֵךְ הַשָּׁנִים:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Prosperity",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Amidah%2C_Prosperity",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "dew and rain for a blessing*",
+   "upon the face of the earth; satisfy us from Your bounty and bless our year, like the good years. Blessed are You, Adonoy, Blesser of the years."
+  ]
+ }
+}

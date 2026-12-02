@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Isaiah 55",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_55",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "כי בשמחה תצאו ובשלום תובלון ההרים והגבעות יפצחו לפניכם רנה וכל עצי השדה ימחאו כף"
+  ]
+ },
+ "en": {
+  "ref": "Isaiah 55",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_55",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "For ye shall go out with joy, And be led forth with peace; The mountains and the hills shall break forth before you into singing, And all the trees of the field shall clap their hands."
+  ]
+ }
+}

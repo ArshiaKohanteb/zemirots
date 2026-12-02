@@ -1,0 +1,26 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Zemirot for Shabbat Evening, Yah Ribon",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Shabbat_Evening%2C_Zemirot_for_Shabbat_Evening%2C_Yah_Ribon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "פְּרוֹק יַת עָנָךְ מִפּוּם אַרְיְוָתָא.",
+   "וְאַפֵּק יַת עַמָּךְ מִגּוֹ גָלוּתָא.",
+   "עַמֵּךְ דִּי בְחַרְתְּ מִכָּל אֻמַּיָּא."
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Zemirot for Shabbat Evening, Yah Ribon",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Shabbat_Evening%2C_Zemirot_for_Shabbat_Evening%2C_Yah_Ribon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "redeem Your sheep from the mouths of lions,",
+   "And bring Your people out of exile,",
+   "Your people, whom You chose from all peoples."
+  ]
+ }
+}

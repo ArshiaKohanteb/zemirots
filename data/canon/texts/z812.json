@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Amida",
+  "edition": " Shaliehsaboo Edition",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Weekday_Shacharit%2C_Amida",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "אֲדֹנָי שְׂפָתַי תִּפְתָּח וּפִי יַגִּיד תְּהִלָּתֶךָ"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Amida",
+  "edition": "Sefaria Community Translation",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Weekday_Shacharit%2C_Amida",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "My L·rd, open my lips, &amp; my mouth will speak Your praises."
+  ]
+ }
+}

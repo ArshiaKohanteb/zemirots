@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Isaiah 43",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_43",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "אמר לצפון תני ולתימן אל תכלאי הביאי בני מרחוק ובנותי מקצה הארץ"
+  ]
+ },
+ "en": {
+  "ref": "Isaiah 43",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_43",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "I will say to the north: ‘Give up’, And to the south: ‘Keep not back, bring My sons from far, and My daughters from the end of the earth;"
+  ]
+ }
+}

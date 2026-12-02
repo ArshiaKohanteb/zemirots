@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Edot HaMizrach, Rosh Hodesh, Mussaf",
+  "edition": " Shaliehsaboo Edition",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Rosh_Hodesh%2C_Mussaf",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "יַחַד כֻּלָּם קְדֻשָּׁה לְךָ יְשַׁלֵּשׁוּ,"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Musaf",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Musaf",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "The Congregation says and the Chazzan repeats: A crown is given to You Adonoy, our God by the angels on high and by Your people who assemble below: all of them together thrice repeat “holy” unto You as is said by way of Your prophet, “And they called one to another, and said:",
+   "On Chanukah the following prayer is added."
+  ]
+ }
+}

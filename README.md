@@ -15,34 +15,43 @@ Then open http://localhost:8765.
 ## When the book changes
 
 1. Replace `zemirot-book.pdf` with the new export from Canva.
-2. Rebuild:
+2. Rebuild (needs Python 3 with `pymupdf pillow numpy`, and Node 22):
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pymupdf pillow numpy
-.venv/bin/python tools/build.py zemirot-book.pdf      # page images, song crops, assets/data.js
-.venv/bin/python tools/booktext.py zemirot-book.pdf   # song text -> data/book-text.json
-node --experimental-strip-types tools/songdb.mts      # song database -> assets/db/
+.venv/bin/python tools/build.py zemirot-book.pdf          # page images, song crops, assets/data.js
+.venv/bin/python tools/booktext.py zemirot-book.pdf       # book text -> local/book-text.json (local only)
+python3 tools/rights/verify_sources.py                   # check words against Sefaria (cached)
+python3 tools/rights/verify_wikisource.py                # second check: Hebrew Wikisource
+python3 tools/rights/check_videos.py                     # YouTube embeds still allowed?
+python3 tools/rights/build_rights.py                     # decide every field -> data/rights/manifest.json
+python3 tools/rights/fetch_texts.py                      # save cleared texts and translations
+node --experimental-strip-types tools/songdb.mts         # build assets/db from our own data
+node --experimental-strip-types tools/rights/validate.mts  # must pass before deploying
+python3 tools/rights/report.py                           # COPYRIGHT-AUDIT.md
 ```
 
-If you add, remove or reorder songs, update `tools/meta.py` (titles, transliterations, sections) to match.
+If you add, remove or reorder songs, update `tools/meta.py` to match.
 
-## The song database
+## Content rights
 
-`assets/db/` is the site's own database: `index.json` lists every song, and `songs/<id>.json` holds one song's
-Hebrew, transliteration (Modern, Ashkenazi, Sephardi), translation, recordings and notes. It is built from two sources:
+Every song has a record in `data/rights/manifest.json` saying, field by field (words, transliteration, translation,
+notes, printed page, videos), whether it may be shown, why, and from which source and license. The rules live in
+`data/rights/policy.json`. To record a researched decision for one song, add it to `data/rights/overrides.json`
+with a citation. Nothing reaches the site unless its field is cleared, and `validate.mts` blocks deployment otherwise.
 
-- the book itself (`data/book-text.json`, pulled out of the PDF by `tools/booktext.py`)
-- the Zemirot Database snapshot in `data/zemirotdb/` (refresh it by copying `public/data/` from
-  github.com/Archaejon/Zemirot, then re-run `songdb.mts`)
+Words are shown when they verify against a traditional source (Sefaria editions or Hebrew Wikisource) or are a short
+phrase. Library songs take their text from an openly licensed or public-domain edition, credited on the song page.
+Translations are licensed translations of exactly the matched verses. No audio is hosted or linked.
 
-Book songs that also appear in the database pick up its translation, recordings and background notes.
-Transliteration comes from the Zemirot Studio engine in `tools/translit/` (MIT licence).
+Never deploy `local/`, `vendor-local/` or `.cache/`; they hold raw or uncleared material for building only.
 
 ## Files
 
 - `index.html`, `assets/style.css`, `assets/app.js`: the site
 - `assets/data.js`: generated list of book songs and pages (don't edit by hand)
 - `assets/db/`: generated song database (don't edit by hand)
+- `data/canon/`: our canonical song data; `data/rights/`: the rights manifest and evidence
+- `copyright.html`: the public copyright and content policy
 - `assets/img/`: generated page images, song crops and cover artwork
 - `tools/`: the build scripts and `meta.py`, the one file to edit for titles
 

@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Isaiah 65",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_65",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "כי אם שישו וגילו עדי עד אשר אני בורא כי הנני בורא את ירושלם גילה ועמה משוש"
+  ]
+ },
+ "en": {
+  "ref": "Isaiah 65",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Isaiah_65",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "But be ye glad and rejoice for ever In that which I create; For, behold, I create Jerusalem a rejoicing, And her people a joy."
+  ]
+ }
+}

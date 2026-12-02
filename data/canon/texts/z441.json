@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Psalms 27",
+  "edition": "Tanach with Ta'amei Hamikra",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_27",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "כִּי יִצְפְּנֵנִי בְּסֻכֹּה בְּיוֹם רָעָה יַסְתִּרֵנִי בְּסֵתֶר אָהֳלוֹ בְּצוּר יְרוֹמְמֵנִי",
+   "וְעַתָּה יָרוּם רֹאשִׁי עַל אֹיְבַי סְבִיבוֹתַי וְאֶזְבְּחָה בְאָהֳלוֹ זִבְחֵי תְרוּעָה אָשִׁירָה וַאֲזַמְּרָה לַיהוָה"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 27",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_27",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "For He concealeth me in His pavilion in the day of evil; He hideth me in the covert of His tent; He lifteth me up upon a rock. .",
+   "And now shall my head be lifted up above mine enemies round about me; And I will offer in His tabernacle sacrifices with trumpet-sound; I will sing, yea, I will sing praises unto the LORD."
+  ]
+ }
+}

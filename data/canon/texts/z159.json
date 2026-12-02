@@ -1,0 +1,29 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Shacharit, Communal Prayers, Birkat Hachodesh",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Shacharit%2C_Communal_Prayers%2C_Birkat_Hachodesh",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "מִי שֶׁעָשה נִסִּים לַאֲבותֵינוּ וְגָאַל אותָם מֵעַבְדוּת לְחֵרוּת. הוּא יִגְאַל אותָנוּ בְּקָרוב וִיקַבֵּץ נִדָּחֵינוּ מֵאַרְבַּע כַּנְפות הָאָרֶץ. חֲבֵרִים כָּל יִשרָאֵל וְנאמַר אָמֵן:",
+   "ראשׁ חדֶשׁ פלוני יִהְיֶה בְּיום פלוני הַבָּא עָלֵינוּ וְעַל כָּל יִשרָאֵל לְטובָה:",
+   "יְחַדְּשֵׁהוּ הַקָּדושׁ בָּרוּךְ הוּא עָלֵינוּ וְעַל כָּל עַמּו בֵּית יִשרָאֵל בְּכָל מָקום שֶׁהֵם.",
+   "לְששון וּלְשמְחָה.",
+   "לִישׁוּעָה וּלְנֶחָמָה.",
+   "לְחַיִּים וּלְשָׁלום."
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Shabbat Morning Services, Blessing of New Month",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Morning_Services%2C_Blessing_of_New_Month",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "He Who performed miracles for our fathers, and redeemed them from slavery to freedom, may He redeem us soon and gather our dispersed from the four corners of the earth; united in friendship is all of Israel! And let us say, Amein.",
+   "The new month of (name the month), which will be on (name the day or days) will come to us and all Israel for goodness.",
+   "May He renew it, the Holy One, blessed is He, for us and for all His people, the House of Israel, for goodness and blessing for happiness and for rejoicing, for deliverance and for consolation, for plentiful sustenance, and support, for good life and for peace, for good tidings, and for good news, for rain at the proper time, for total recovery, and for early redemption, and let us say, Amein."
+  ]
+ }
+}

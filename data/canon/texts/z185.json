@@ -1,0 +1,27 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Minchah, Barchi Nafshi",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Minchah%2C_Barchi_Nafshi",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "בָּרְכִי נַפְשִׁי אֶת ה'.",
+   "אָשִׁירָה לה' בְּחַיָּי. אֲזַמְּרָה לֵאלהַי בְּעודִי:",
+   "יֶעֱרַב עָלָיו שיחִי. אָנכִי אֶשמַח בה':",
+   "יִתַּמּוּ חַטָּאִים מִן הָאָרֶץ. וּרְשָׁעִים עוד אֵינָם. בָּרְכִי נַפְשִׁי אֶת ה' הַלְלוּיָהּ:"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 104",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_104",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "I will sing unto the LORD as long as I live; I will sing praise to my God while I have any being.",
+   "Let my musing be sweet unto Him; as for me, I will rejoice in the LORD.",
+   "Let sinners cease out of the earth, and let the wicked be no more. Bless the LORD, O my soul. Hallelujah."
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "he": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "יְהוָֹה מֶלֶךְ, יְהוָֹה מָלָךְ, יְהוָֹה יִמְלֹךְ, לְעֹלָם וָעֶד: יְהוָֹה מֶלֶךְ, יְהוָֹה מָלָךְ, יְהוָֹה יִמְלֹךְ, לְעֹלָם וָעֶד: וְהָיָה יְהוָֹה לְמֶלֶךְ עַל־כָּל־הָאָרֶץ, בַּיּוֹם הַהוּא יִהְיֶה יְהוָֹה אֶחָד, וּשְׁמוֹ אֶחָד:",
+   "יְהֹוָה מֶלֶךְ יְהֹוָה מָלָךְ יְהֹוָה יִמְלֹךְ לְעֹלָם וָעֶד:",
+   "יְהֹוָה יִמְלֹךְ לְעֹלָם וָעֶד:",
+   "יְהֹוָה יִמְלֹךְ לְעֹלָם וָעֶד:",
+   "וְהָיָה יְהֹוָה לְמֶלֶךְ עַל־כָּל הָאָרֶץ בַּיּוֹם הַהוּא יִהְיֶה יְהֹוָה אֶחָד וּשְׁמוֹ אֶחָד:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Adonoy is King, Adonoy was King Adonoy will be King forever and ever. Adonoy is King, Adonoy was King Adonoy will be King forever and ever. And Adonoy will be King over the whole earth; on that day Adonoy will be One and His Name One."
+  ]
+ }
+}

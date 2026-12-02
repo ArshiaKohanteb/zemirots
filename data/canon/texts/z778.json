@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Psalms 57",
+  "edition": "Tanach with Ta'amei Hamikra",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_57",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "עוּרָה כְבוֹדִי עוּרָה הַנֵּבֶל וְכִנּוֹר אָעִירָה שָּׁחַר"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 57",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_57",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Awake, my glory; awake, psaltery and harp; I will awake the dawn."
+  ]
+ }
+}

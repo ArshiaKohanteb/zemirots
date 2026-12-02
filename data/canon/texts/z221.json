@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Machzor Rosh Hashanah Ashkenaz, Musaf, First Day of Rosh Hashana, Hymn of Glory",
+  "edition": "The Metsudah Machzor. Metsudah Publications, New York -- he (paragraph ed.)",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz%2C_Musaf%2C_First_Day_of_Rosh_Hashana%2C_Hymn_of_Glory",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH000996925",
+  "segments": [
+   "כִּי אֵלֶיךָ נַפְשִׁי תַעֲרוֹג:",
+   "חזן יֶעֱרַב נָא שִׂיחִי עָלֶיךָ. כִּי נַפְשִׁי תַעֲרוֹג אֵלֶיךָ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Musaf",
+  "edition": "Sefaria Community Translation",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Musaf",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "May my contemplation be sweet to You, For my soul yearns for You."
+  ]
+ }
+}

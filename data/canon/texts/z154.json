@@ -1,0 +1,42 @@
+{
+ "he": {
+  "ref": "Psalms 95",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_95",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "לכו נרננה ליהוה נריעה לצור ישענו",
+   "נקדמה פניו בתודה בזמרות נריע לו",
+   "כי אל גדול יהוה ומלך גדול על כל אלהים",
+   "אשר בידו מחקרי ארץ ותועפות הרים לו",
+   "אשר לו הים והוא עשהו ויבשת ידיו יצרו",
+   "באו נשתחוה ונכרעה נברכה לפני יהוה עשנו",
+   "כי הוא אלהינו ואנחנו עם מרעיתו וצאן ידו היום אם בקלו תשמעו",
+   "אל תקשו לבבכם כמריבה כיום מסה במדבר",
+   "אשר נסוני אבותיכם בחנוני גם ראו פעלי",
+   "ארבעים שנה אקוט בדור ואמר עם תעי לבב הם והם לא ידעו דרכי",
+   "אשר נשבעתי באפי אם יבאון אל מנוחתי"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 95",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_95",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "O come, let us sing unto the LORD; Let us shout for joy to the Rock of our salvation.",
+   "Let us come before His presence with thanksgiving, Let us shout for joy unto Him with psalms.",
+   "For the LORD is a great God, And a great King above all gods;",
+   "In whose hand are the depths of the earth; The heights of the mountains are His also.",
+   "The sea is His, and He made it; And His hands formed the dry land.",
+   "O come, let us bow down and bend the knee; Let us kneel before the LORD our Maker;",
+   "For He is our God, And we are the people of His pasture, and the flock of His hand. To-day, if ye would but hearken to His voice!",
+   "'Harden not your heart, as at Meribah, As in the day of Massah in the wilderness;",
+   "When your fathers tried Me, Proved Me, even though they saw My work.",
+   "For forty years was I wearied with that generation, And said: It is a people that do err in their heart, And they have not known My ways;",
+   "Wherefore I swore in My wrath, That they should not enter into My rest.'"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Esther 7",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Esther_7",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "ותען אסתר המלכה ותאמר אם מצאתי חן בעיניך המלך ואם על המלך טוב תנתן לי נפשי בשאלתי ועמי בבקשתי"
+  ]
+ },
+ "en": {
+  "ref": "Esther 7",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Esther_7",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Then Esther the queen answered and said: ‘If I have found favour in thy sight, O king, and if it please the king, let my life be given me at my petition, and my people at my request;"
+  ]
+ }
+}

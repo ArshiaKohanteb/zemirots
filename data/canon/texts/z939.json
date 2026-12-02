@@ -1,0 +1,30 @@
+{
+ "he": {
+  "ref": "Psalms 93",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_93",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "יהוה מלך גאות לבש לבש יהוה עז התאזר אף תכון תבל בל תמוט",
+   "נכון כסאך מאז מעולם אתה",
+   "נשאו נהרות יהוה נשאו נהרות קולם ישאו נהרות דכים",
+   "מקלות מים רבים אדירים משברי ים אדיר במרום יהוה",
+   "עדתיך נאמנו מאד לביתך נאוה קדש יהוה לארך ימים"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 93",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_93",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The LORD reigneth; He is clothed in majesty; The LORD is clothed, He hath girded Himself with strength; Yea, the world is established, that it cannot be moved.",
+   "Thy throne is established of old; Thou art from everlasting.",
+   "The floods have lifted up, O LORD, The floods have lifted up their voice; The floods lift up their roaring.",
+   "Above the voices of many waters, The mighty breakers of the sea, The LORD on high is mighty.",
+   "Thy testimonies are very sure, Holiness becometh Thy house, O LORD, for evermore."
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "he": {
+  "ref": "Psalms 92",
+  "edition": "Miqra according to the Masorah",
+  "license": "CC-BY-SA",
+  "url": "https://www.sefaria.org/Psalms_92",
+  "editionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+  "segments": [
+   "צַדִּיק כַּתָּמָר יִפְרָח כְּאֶרֶז בַּלְּבָנוֹן יִשְׂגֶּה",
+   "שְׁתוּלִים בְּבֵית יְהֹוָה בְּחַצְרוֹת אֱלֹהֵינוּ יַפְרִיחוּ",
+   "עוֹד יְנוּבוּן בְּשֵׂיבָה דְּשֵׁנִים וְרַעֲנַנִּים יִהְיוּ",
+   "לְהַגִּיד כִּי־יָשָׁר יְהֹוָה צוּרִי וְלֹא־[עַוְלָתָה] (עלתה) בּוֹ"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 92",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_92",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The righteous shall flourish like the palm-tree; He shall grow like a cedar in Lebanon.",
+   "Planted in the house of the LORD, They shall flourish in the courts of our God.",
+   "They shall still bring forth fruit in old age; They shall be full of sap and richness;",
+   "To declare that the LORD is upright, My Rock, in whom there is no unrighteousness."
+  ]
+ }
+}

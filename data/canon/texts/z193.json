@@ -1,0 +1,38 @@
+{
+ "he": {
+  "ref": "Psalms 98",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_98",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "מזמור שירו ליהוה שיר חדש כי נפלאות עשה הושיעה לו ימינו וזרוע קדשו",
+   "הודיע יהוה ישועתו לעיני הגוים גלה צדקתו",
+   "זכר חסדו ואמונתו לבית ישראל ראו כל אפסי ארץ את ישועת אלהינו",
+   "הריעו ליהוה כל הארץ פצחו ורננו וזמרו",
+   "זמרו ליהוה בכנור בכנור וקול זמרה",
+   "בחצצרות וקול שופר הריעו לפני המלך יהוה",
+   "ירעם הים ומלאו תבל וישבי בה",
+   "נהרות ימחאו כף יחד הרים ירננו",
+   "לפני יהוה כי בא לשפט הארץ ישפט תבל בצדק ועמים במישרים"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 98",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_98",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "A Psalm. O sing unto the LORD a new song; For He hath done marvellous things; His right hand, and His holy arm, hath wrought salvation for Him.",
+   "The LORD hath made known His salvation; His righteousness hath He revealed in the sight of the nations.",
+   "He hath remembered His mercy and His faithfulness toward the house of Israel; All the ends of the earth have seen the salvation of our God.",
+   "Shout unto the LORD, all the earth; Break forth and sing for joy, yea, sing praises.",
+   "Sing praises unto the LORD with the harp; With the harp and the voice of melody.",
+   "With trumpets and sound of the horn Shout ye before the King, the LORD.",
+   "Let the sea roar, and the fulness thereof; The world, and they that dwell therein;",
+   "Let the floods clap their hands; Let the mountains sing for joy together;",
+   "Before the LORD, for He is come to judge the earth; He will judge the world with righteousness, And the peoples with equity."
+  ]
+ }
+}

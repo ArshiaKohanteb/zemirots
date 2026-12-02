@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Shacharit, Preparatory Prayers, Sovereignty of Heaven",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Shacharit%2C_Preparatory_Prayers%2C_Sovereignty_of_Heaven",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "אַשְׁרֵינוּ כְּשֶׁאָנוּ מַשְׁכִּימִים וּמַעֲרִיבִים בְּבָתֵּי כְנֵסִיּות וּבְבָתֵּי מִדְרָשׁות וּמְיַחֲדִים שִׁמְךָ בְּכָל יום תָּמִיד וְאומְרִים פַּעֲמַיִם בְּאַהֲבָה:",
+   "שְׁמַע יִשרָאֵל ה' אֱלהֵינוּ ה' אֶחָד:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Morning Prayer",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Morning_Prayer",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "\"Hear Israel, Adonoy is our God, Adonoy is One.\""
+  ]
+ }
+}

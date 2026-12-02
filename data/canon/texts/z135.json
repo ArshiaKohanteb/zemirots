@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Pesach Haggadah, Magid, Four Questions",
+  "edition": "Pesach Haggadah",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_Four_Questions",
+  "editionSource": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
+  "segments": [
+   "מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה מִכָּל הַלֵּילוֹת? שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין חָמֵץ וּמַצָּה, הַלַּיְלָה הַזֶּה – כֻּלּוֹ מַצָּה. שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין שְׁאָר יְרָקוֹת – הַלַּיְלָה הַזֶּה (כֻּלּוֹ) מָרוֹר. שֶׁבְּכָל הַלֵּילוֹת אֵין אָנוּ מַטְבִּילִין אֲפִילוּ פַּעַם אֶחָת – הַלַּיְלָה הַזֶּה שְׁתֵּי פְעָמִים. שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין בֵּין יוֹשְׁבִין וּבֵין מְסֻבִּין – הַלַּיְלָה הַזֶּה כֻּלָּנוּ מְסֻבִּין."
+  ]
+ },
+ "en": {
+  "ref": "Pesach Haggadah, Magid, Four Questions",
+  "edition": "A. Alexander 1787",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_Four_Questions",
+  "editionSource": "http://onthemainline.blogspot.co.il/2011/04/on-first-english-haggadah-short-summary.html",
+  "segments": [
+   "Wherefore differs this night from all other nights? other nights we eat leavened, or unleavened bread, this night we eat only unleavened? All other nights we eat any sort of herbs, but this night only bitter herbs? other nights we do not dip even once, but this night twice? all other nights we eat either setting or leaning, but this night we all lean?"
+  ]
+ }
+}

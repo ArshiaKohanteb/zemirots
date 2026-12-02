@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Festivals, Selichot, Fast of Gedalia",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Festivals%2C_Selichot%2C_Fast_of_Gedalia",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "מַלְכוּתְךָ מַלְכוּת כָּל עֹלָמִים וּמֶמְשַׁלְתְּךָ בְּכָל דּוֹר וָדוֹר."
+  ]
+ },
+ "en": {
+  "ref": "Psalms 145",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_145",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Thy kingdom is a kingdom for all ages, And Thy dominion endureth throughout all generations."
+  ]
+ }
+}

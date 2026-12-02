@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Weekday, Maariv, Birkat HaLevana",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Maariv%2C_Birkat_HaLevana",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "ג\"פ סִמָּן טוֹב וּמַזָּל טוֹב יְהֵא לָנוּ וּלְכָל יִשְׂרָאֵל אָמֵן:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Weekday, Maariv, Birkat HaLevana",
+  "edition": "Sefaria Community Translation",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Maariv%2C_Birkat_HaLevana",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "Say the following three times: May there be a good sign and good fortune for us and all Israel. Amen!"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "he": {
+  "ref": "Psalms 29",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_29",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "מזמור לדוד הבו ליהוה בני אלים הבו ליהוה כבוד ועז",
+   "הבו ליהוה כבוד שמו השתחוו ליהוה בהדרת קדש",
+   "קול יהוה על המים אל הכבוד הרעים יהוה על מים רבים",
+   "קול יהוה בכח קול יהוה בהדר",
+   "קול יהוה שבר ארזים וישבר יהוה את ארזי הלבנון",
+   "וירקידם כמו עגל לבנון ושרין כמו בן ראמים",
+   "קול יהוה חצב להבות אש",
+   "קול יהוה יחיל מדבר יחיל יהוה מדבר קדש",
+   "קול יהוה יחולל אילות ויחשף יערות ובהיכלו כלו אמר כבוד",
+   "יהוה למבול ישב וישב יהוה מלך לעולם",
+   "יהוה עז לעמו יתן יהוה יברך את עמו בשלום"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 29",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_29",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "A Psalm of David. Ascribe unto the LORD, O ye sons of might, Ascribe unto the LORD glory and strength.",
+   "Ascribe unto the LORD the glory due unto His name; Worship the LORD in the beauty of holiness.",
+   "The voice of the LORD is upon the waters; The God of glory thundereth, Even the LORD upon many waters.",
+   "The voice of the LORD is powerful; The voice of the LORD is full of majesty.",
+   "The voice of the LORD breaketh the cedars; yea, the LORD breaketh in pieces the cedars of Lebanon.",
+   "He maketh them also to skip like a calf; Lebanon and Sirion like a young wild-ox.",
+   "The voice of the LORD heweth out flames of fire.",
+   "The voice of the LORD shaketh the wilderness; The LORD shaketh the wilderness of Kadesh.",
+   "The voice of the LORD maketh the hinds to calve, And strippeth the forests bare; And in His temple all say: 'Glory.'",
+   "The LORD sat enthroned at the flood; Yea, the LORD sitteth as King for ever.",
+   "The LORD will give strength unto His people; The LORD will bless his people with peace."
+  ]
+ }
+}

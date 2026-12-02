@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Order of Talit",
+  "edition": " Shaliehsaboo Edition",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Weekday_Shacharit%2C_Order_of_Talit",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "בָּרוּךְ אַתָּה יְהֹוָה, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהִתְעַטֵּף בְּצִיצִית:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Edot HaMizrach, Weekday Shacharit, Order of Talit",
+  "edition": "Sefaria Community Translation",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Weekday_Shacharit%2C_Order_of_Talit",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "Blessed are You, L-rd, Our G-d, King of the Universe, that sanctified us with His commandments and commanded us to enwrap [us] with Tzitzit:"
+  ]
+ }
+}

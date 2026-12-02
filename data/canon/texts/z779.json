@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Festivals, Shalosh Regalim, Amida for Maariv, Shacharit, Mincha, Kedusha",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Festivals%2C_Shalosh_Regalim%2C_Amida_for_Maariv%2C_Shacharit%2C_Mincha%2C_Kedusha",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "וְעֵינֵינוּ תִרְאֶינָה מַלְכוּתֶךָ כַּדָּבָר הָאָמוּר בְּשִׁירֵי עֻזֶּךָ עַל יְדֵי דָּוִד מְשִׁיחַ צִדְקֶךָ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Shabbat Morning Services, Amidah",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Morning_Services%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "On Chanukah the following prayer is added."
+  ]
+ }
+}

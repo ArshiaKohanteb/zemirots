@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Barchu",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Blessings_of_the_Shema%2C_Barchu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "בָּרְכוּ אֶת יְהֹוָה הַמְּבֹרָךְ:",
+   "בָּרוּךְ יְהֹוָה הַמְּבֹרָךְ לְעוֹלָם וָעֶד:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Barchu",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Blessings_of_the_Shema%2C_Barchu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Bless Adonoy Who is blessed.",
+   "Blessed is Adonoy, Who is blessed forever and ever."
+  ]
+ }
+}

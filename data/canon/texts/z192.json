@@ -1,0 +1,44 @@
+{
+ "he": {
+  "ref": "Psalms 97",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_97",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "יהוה מלך תגל הארץ ישמחו איים רבים",
+   "ענן וערפל סביביו צדק ומשפט מכון כסאו",
+   "אש לפניו תלך ותלהט סביב צריו",
+   "האירו ברקיו תבל ראתה ותחל הארץ",
+   "הרים כדונג נמסו מלפני יהוה מלפני אדון כל הארץ",
+   "הגידו השמים צדקו וראו כל העמים כבודו",
+   "יבשו כל עבדי פסל המתהללים באלילים השתחוו לו כל אלהים",
+   "שמעה ותשמח ציון ותגלנה בנות יהודה למען משפטיך יהוה",
+   "כי אתה יהוה עליון על כל הארץ מאד נעלית על כל אלהים",
+   "אהבי יהוה שנאו רע שמר נפשות חסידיו מיד רשעים יצילם",
+   "אור זרע לצדיק ולישרי לב שמחה",
+   "שמחו צדיקים ביהוה והודו לזכר קדשו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 97",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_97",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The LORD reigneth; let the earth rejoice; Let the multitude of isles be glad.",
+   "Clouds and darkness are round about Him; Righteousness and justice are the foundation of His throne.",
+   "A fire goeth before Him, And burneth up His adversaries round about.",
+   "His lightnings lighted up the world; The earth saw, and trembled.",
+   "The mountains melted like wax at the presence of the LORD, At the presence of the Lord of the whole earth.",
+   "The heavens declared His righteousness, And all the peoples saw His glory.",
+   "Ashamed be all they that serve graven images, That boast themselves of things of nought; Bow down to Him, all ye gods.",
+   "Zion heard and was glad, And the daughters of Judah rejoiced; Because of Thy judgments, O LORD.",
+   "For Thou, LORD, art most high above all the earth; Thou art exalted far above all gods.",
+   "O ye that love the LORD, hate evil; He preserveth the souls of His saints; He delivered them out of the hand of the wicked.",
+   "Light is sown for the righteous, And gladness for the upright in heart.",
+   "Be glad in the LORD, ye righteous; And give thanks to His holy name."
+  ]
+ }
+}

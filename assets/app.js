@@ -312,8 +312,12 @@
     const layout = showTrans ? (aligned ? " side side-lines" : " side side-block") : "";
     lyr.className = `lyrics mode-${hasTr ? prefs.mode : "he"}${avg > 95 ? " prose" : ""}${layout}`;
     lyr.style.setProperty("--fs", prefs.fs);
-    const body = data.stanzas.map((st) => `<div class="stanza">${st.map(lineHTML).join("")}</div>`).join("")
-      || `<p class="empty">The words for this one aren't typed up yet. Tap “As printed” to see it in the book.</p>`;
+    const body = data.withheld
+      ? `<div class="withheld"><p class="withheld-he" dir="rtl" lang="he">${esc(data.he || data.fa || "")}</p>
+          <p>The words to this song aren't shown here, because they may still be under copyright${data.video ? ". You can listen to it below." : "."}</p>
+          <p class="withheld-small"><a href="copyright.html">How we choose what to show</a></p></div>`
+      : data.stanzas.map((st) => `<div class="stanza">${st.map(lineHTML).join("")}</div>`).join("")
+        || `<p class="empty">The words for this one aren't available yet.</p>`;
     lyr.innerHTML = showTrans && !aligned
       ? `<div class="col-he">${body}</div><div class="col-en" lang="en">${paragraphs(data.translation)}</div>`
       : body;
@@ -324,8 +328,8 @@
       ${hasTr ? `<div class="seg" role="group" aria-label="What to show">${seg("he", "עברית", "Hebrew only")}${seg("both", "+ Transliteration", "Hebrew with transliteration")}${seg("tr", "Aa", "Transliteration only")}</div>
       <label class="pick"${prefs.mode === "he" ? " hidden" : ""}><span>Style</span><select id="dialect">${DIALECTS.map(([v, l]) => `<option value="${v}" ${prefs.dialect === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}
       ${hasTrans ? `<button type="button" class="tog" id="tog-trans" aria-pressed="${prefs.trans}">Translation</button>` : ""}
-      ${data.kind === "book" ? `<button type="button" class="tog" id="tog-printed" aria-pressed="false">As printed</button>` : ""}
-      <button type="button" class="tog" id="tog-table" title="Big text for the table">Table mode</button>`;
+      ${data.kind === "book" && data.printed ? `<button type="button" class="tog" id="tog-printed" aria-pressed="false">As printed</button>` : ""}
+      ${data.withheld ? "" : `<button type="button" class="tog" id="tog-table" title="Big text for the table">Table mode</button>`}`;
     $$(".seg button", c).forEach((b) => b.addEventListener("click", () => { prefs.mode = b.dataset.mode; savePrefs(); renderLyrics(data); }));
     const dl = $("#dialect", c);
     if (dl) dl.addEventListener("change", () => { prefs.dialect = dl.value; savePrefs(); renderLyrics(data); });
@@ -338,7 +342,8 @@
       tp.setAttribute("aria-pressed", String(!pr.hidden));
       if (!pr.hidden) pr.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    $("#tog-table", c).addEventListener("click", toggleTable);
+    const tb = $("#tog-table", c);
+    if (tb) tb.addEventListener("click", toggleTable);
 
     const ex = $("#extras");
     let extras = "";
@@ -346,8 +351,12 @@
       <div class="videos${data.video.length > 1 ? " videos-many" : ""}">${data.video.map((v, i) =>
       `<button type="button" class="yt" data-yt="${esc(v.yt)}" aria-label="Play video ${i + 1}">
         <img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy">
-        <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>`).join("")}</div></section>`;
+        <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        ${v.channel ? `<span class="yt-channel">${esc(v.channel.replace(/ - Topic$/, ""))} · YouTube</span>` : ""}</button>`).join("")}</div></section>`;
     if (data.info) extras += `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>`;
+    if (data.credits && data.credits.length) extras += `<section class="extra extra-credits"><h3>Sources</h3><ul>${data.credits.map((c) =>
+      `<li><span>${esc(c.what)}:</span> ${c.url ? `<a href="${esc(c.url)}" ${/^https?:/.test(c.url) ? 'target="_blank" rel="noopener"' : ""}>${esc(c.edition)}</a>` : esc(c.edition)}${c.via && !/sefaria/i.test(c.edition) ? ` (via ${esc(c.via)})` : ""} · ${esc(c.license)}</li>`).join("")}</ul>
+      <p class="credits-note"><a href="copyright.html">Copyright &amp; content policy</a></p></section>`;
     ex.innerHTML = extras;
     $$(".yt", ex).forEach((b) => b.addEventListener("click", () => {
       b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
@@ -426,6 +435,7 @@
 
     loadSong(s.id).then((data) => {
       if (token !== songToken) return;
+      if (!data.printed) $("#printed").innerHTML = "";
       renderLyrics(data);
     }).catch(() => {
       if (token !== songToken) return;

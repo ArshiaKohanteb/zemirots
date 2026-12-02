@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Festivals, Shalosh Regalim, Amida for Maariv, Shacharit, Mincha, Kedusha",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Festivals%2C_Shalosh_Regalim%2C_Amida_for_Maariv%2C_Shacharit%2C_Mincha%2C_Kedusha",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "חזן - מִמְּקומְךָ מַלְכֵּנוּ תופִיעַ וְתִמְלוךְ עָלֵינוּ כִּי מְחַכִּים אֲנַחְנוּ לָךְ. מָתַי תִּמְלךְ בְּצִיּון בְּקָרוב בְּיָמֵינוּ לְעולָם וָעֶד תִּשְׁכּון. תִּתְגַּדַּל וְתִתְקַדַּשׁ בְּתוךְ יְרוּשָׁלַיִם עִירְךָ לְדור וָדור וּלְנֵצַח נְצָחִים. וְעֵינֵינוּ תִרְאֶינָה מַלְכוּתֶךָ כַּדָּבָר הָאָמוּר בְּשִׁירֵי עֻזֶּךָ עַל יְדֵי דָּוִד מְשִׁיחַ צִדְקֶךָ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Shabbat Morning Services, Amidah",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Morning_Services%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Congregation says and Chazzan repeats “Blessed is the glory of Adonoy from its place.” From Your place, our King, You will appear and reign over us, for we yearn for You— When will You reign in Zion? Soon, in our days, forever may You dwell [there]. You will be exalted and sanctified within Jerusalem, Your city for all generations and for all eternity. May our eyes behold Your kingship, as it is said in the songs of Your might by David, the anointed of Your righteousness:",
+   "On Chanukah the following prayer is added."
+  ]
+ }
+}

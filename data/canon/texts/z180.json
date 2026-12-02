@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Jeremiah 2",
+  "edition": "Tanach with Nikkud",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Jeremiah_2",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "הָלֹךְ וְקָרָאתָ בְאָזְנֵי יְרוּשָׁלִַם לֵאמֹר כֹּה אָמַר יְהוָה זָכַרְתִּי לָךְ חֶסֶד נְעוּרַיִךְ אַהֲבַת כְּלוּלֹתָיִךְ לֶכְתֵּךְ אַחֲרַי בַּמִּדְבָּר בְּאֶרֶץ לֹא זְרוּעָה"
+  ]
+ },
+ "en": {
+  "ref": "Jeremiah 2",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Jeremiah_2",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Go, and cry in the ears of Jerusalem, saying: Thus saith the LORD: I remember for thee the affection of thy youth, the love of thine espousals; how thou wentest after Me in the wilderness, in a land that was not sown."
+  ]
+ }
+}

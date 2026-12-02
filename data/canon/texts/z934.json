@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Otzar Midrashim, Midrash on Psalms, Addendum to Psalm 118",
+  "edition": "Otzar Midrashim, New York, 1915",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Otzar_Midrashim%2C_Midrash_on_Psalms%2C_Addendum_to_Psalm_118",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001175329",
+  "segments": [
+   "ל״ח) לוּלֵי תוֹרָתְךָ שַׁעֲשֻׁעָי אָז אָבַדְתִּי בְעָנְיִי – אמרו ישראל,",
+   "לכך נאמר לוּלֵי תוֹרָתְךָ שַׁעֲשֻׁעָי אָז אָבַדְתִּי בְעָנְיִי."
+  ]
+ },
+ "en": {
+  "ref": "Psalms 119",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_119",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Unless Thy law had been my delight, I should then have perished in mine affliction."
+  ]
+ }
+}

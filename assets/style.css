@@ -385,6 +385,16 @@ mark { background: linear-gradient(transparent 55%, var(--gold-soft) 55%); color
   box-shadow: 0 10px 26px -6px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .25s var(--ease); }
 .yt-play svg { width: 28px; height: 28px; fill: currentColor; stroke: none; margin-left: 3px; }
 .yt:hover .yt-play { transform: scale(1.08); }
+.withheld { text-align: center; padding: 10px 0; }
+.withheld-he { font: 500 calc(28px * var(--fs)) var(--hebrew); color: var(--ink); margin: 0 0 14px; }
+.withheld p { color: var(--ink-2); max-width: 36em; margin: 0 auto 8px; }
+.withheld-small { font-size: 14px; }
+.withheld a, .extra-credits a { color: var(--gold-deep); }
+.extra-credits ul { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.extra-credits li { margin-bottom: 6px; line-height: 1.5; }
+.extra-credits li span { font-weight: 600; }
+.credits-note { font-size: 13px; margin: 10px 0 0 !important; }
+.yt-channel { position: absolute; z-index: 1; left: 14px; bottom: 12px; color: #fff; font: 600 13px var(--sans); text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .extra-watch { padding-bottom: clamp(18px, 3vw, 26px); }
 .num.lib { color: var(--gold); border-style: solid; background: var(--card); }
 .num.lib svg { width: 17px; height: 17px; }
