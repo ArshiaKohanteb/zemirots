@@ -287,7 +287,7 @@
   }
 
   function lineHTML(l) {
-    if (l.text != null) return `<div class="ln ln-latin${l.note ? " ln-note" : ""}"><p class="txt">${esc(l.text)}</p></div>`;
+    if (l.text != null) return `<div class="ln ln-latin${l.en ? " ln-pair" : ""}${l.note ? " ln-note" : ""}"><p class="txt">${esc(l.text)}</p>${l.en ? `<p class="en">${esc(l.en)}</p>` : ""}</div>`;
     let he = esc(l.he);
     if (l.lead && l.he.startsWith(l.lead)) he = `<b>${esc(l.lead)}</b>${esc(l.he.slice(l.lead.length))}`;
     const tr = l.tr ? l.tr[prefs.dialect] || l.tr.modern : "";

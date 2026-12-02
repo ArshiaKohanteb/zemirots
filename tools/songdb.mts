@@ -34,6 +34,7 @@ const canon: Record<string, any> = readJson(join(ROOT, "data", "canon", "library
 const redirects: Record<string, string> = maybe(join(ROOT, "data", "canon", "redirects.json"), {});
 const manifest: Record<string, any> = readJson(join(ROOT, "data", "rights", "manifest.json"));
 const notes: Record<string, string> = maybe(join(ROOT, "data", "notes.json"), {});
+const ownTr: Record<string, any> = maybe(join(ROOT, "data", "translations.json"), {});
 const textOf = (id: string) => maybe(join(ROOT, "data", "canon", "texts", `${id}.json`), {});
 
 const hasHebrew = (s: string) => /[א-ת]/.test(s || "");
@@ -72,7 +73,9 @@ function credits(rec: any, texts: any) {
   const L = rec.fields.lyrics;
   if (L.publish && texts.he) out.push({ what: "Hebrew text", edition: texts.he.edition, license: texts.he.license, url: texts.he.url, via: "Sefaria" });
   else if (L.publish && L.source) out.push({ what: "Source of the words", edition: L.source.ref, license: "Traditional text (public domain)", url: L.source.url, via: "Sefaria" });
-  if (rec.fields.translation.publish && texts.en) out.push({ what: "Translation", edition: texts.en.edition, license: texts.en.license, url: texts.en.url, via: "Sefaria" });
+  if (rec.fields.translation.publish && rec.fields.translation.status === "independent")
+    out.push({ what: "Translation", edition: rec.fields.translation.origin, license: rec.fields.translation.license, url: "copyright.html" });
+  else if (rec.fields.translation.publish && texts.en) out.push({ what: "Translation", edition: texts.en.edition, license: texts.en.license, url: texts.en.url, via: "Sefaria" });
   if (rec.fields.transliteration.publish && (L.publish)) out.push({ what: "Transliteration", edition: TRANSLIT_CREDIT, license: "MIT", url: "copyright.html" });
   return out;
 }
@@ -95,6 +98,12 @@ for (const s of book.songs) {
     if (!bookText[s.id]) throw new Error(`missing local/book-text.json entry for ${s.id}`);
     stanzas = bookText[s.id].map((st) => phrase(st, poetic));
     if (!rec.fields.transliteration.publish) stanzas.forEach((st) => st.forEach((l) => delete l.tr));
+    const own = ownTr[s.id];
+    if (own && rec.fields.translation.publish && rec.fields.translation.status === "independent") {
+      const lines = stanzas.flat(), en = own.stanzas.flat();
+      if (lines.length !== en.length) throw new Error(`${s.id}: translation has ${en.length} lines, song has ${lines.length}`);
+      lines.forEach((l, i) => (l.en = en[i]));
+    }
   }
   const song: any = {
     id: s.id, kind: "book", section: s.section, num: s.num, he: s.he, tr: s.tr, en: s.en, fa: s.fa,

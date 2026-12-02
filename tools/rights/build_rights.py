@@ -65,6 +65,7 @@ def main():
     videos = load("data/rights/videos.json", {})
     notes = load("data/notes.json", {})
     overrides = load("data/rights/overrides.json", {})
+    own_tr = load("data/translations.json", {})
     book_text = load(POLICY["bookTextPath"], {})
     index = load("assets/db/index.json")
     snap = None
@@ -204,6 +205,10 @@ def main():
                                     status="restricted" if row.get("tl") else "none",
                                     basis="Previous translation came from the third-party snapshot without a redistribution "
                                           "right; no licensed replacement found yet." if row.get("tl") else "No translation available.")
+
+        if own_tr.get(sid) and lyr["publish"]:
+            F["translation"] = dict(publish=True, category=3, status="independent", origin="Translated by " + own_tr[sid]["by"],
+                                    license="Original translation", basis=own_tr[sid]["basis"])
 
         # ---------------- notes
         if notes.get(sid):

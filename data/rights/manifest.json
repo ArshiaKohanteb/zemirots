@@ -11500,10 +11500,12 @@
     "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
-    "publish": false,
-    "category": 5,
-    "status": "none",
-    "basis": "No translation available."
+    "publish": true,
+    "category": 3,
+    "status": "independent",
+    "origin": "Translated by Zemirots",
+    "license": "Original translation",
+    "basis": "Traditional Persian wedding song; English translation written for this site."
    },
    "notes": {
     "publish": true,

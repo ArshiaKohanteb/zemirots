@@ -68,10 +68,12 @@ for (const f of files) {
   hasWords ? shown++ : withheld++;
   const anyTr = (s.stanzas || []).flat().some((l: any) => l.tr);
   if (anyTr && !F.transliteration.publish) fail(`${s.id}: transliteration shown without clearance`);
+  if ((s.stanzas || []).flat().some((l: any) => l.en) && !(F.translation.publish && F.translation.status === "independent"))
+    fail(`${s.id}: line translations shown without clearance`);
   if (s.translation) {
     translations++;
     if (!F.translation.publish) fail(`${s.id}: translation not cleared`);
-    else if (!ALLOWED.has(F.translation.license)) fail(`${s.id}: translation license ${F.translation.license} not allowed`);
+    else if (F.translation.status !== "independent" && !ALLOWED.has(F.translation.license)) fail(`${s.id}: translation license ${F.translation.license} not allowed`);
     if (!(s.credits || []).some((c: any) => c.what === "Translation" && c.license && c.edition)) fail(`${s.id}: translation missing attribution`);
   }
   if (F.lyrics.publish && F.lyrics.source?.license && /CC-BY/.test(F.lyrics.source.license) &&
