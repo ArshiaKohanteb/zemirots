@@ -3,10 +3,680 @@
   "by": "Zemirots",
   "basis": "Traditional Persian wedding song; English translation written for this site.",
   "stanzas": [
-   ["Bring out the wedding trays", "Plant the tulips", "Burst into laughter", "He's off to the bridal chamber", "The king groom"],
-   ["Yes, it's raining", "Flowers are falling", "Hand in hand", "One by one", "The king groom", "How lovely she is", "Her braided hair", "How long it is", "The new bride"],
-   ["How lovely she is", "How bright her colors", "Every color", "Like a peacock", "How lucky he is", "The king groom"],
-   ["Beat the daf", "And celebrate", "Make a wish to be wed", "too. Clap your hands", "And celebrate", "Make a wish to be wed too"]
+   [
+    "Bring out the wedding trays",
+    "Plant the tulips",
+    "Burst into laughter",
+    "He's off to the bridal chamber",
+    "The king groom"
+   ],
+   [
+    "Yes, it's raining",
+    "Flowers are falling",
+    "Hand in hand",
+    "One by one",
+    "The king groom",
+    "How lovely she is",
+    "Her braided hair",
+    "How long it is",
+    "The new bride"
+   ],
+   [
+    "How lovely she is",
+    "How bright her colors",
+    "Every color",
+    "Like a peacock",
+    "How lucky he is",
+    "The king groom"
+   ],
+   [
+    "Beat the daf",
+    "And celebrate",
+    "Make a wish to be wed",
+    "too. Clap your hands",
+    "And celebrate",
+    "Make a wish to be wed too"
+   ]
+  ]
+ },
+ "soosan-khanoom": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Beautiful lady, with arched brows and honey-colored eyes,",
+    "Miss Soosan!",
+    "Beautiful lady, with arched brows and honey-colored eyes,",
+    "Miss Soosan!"
+   ],
+   [
+    "I want to come to your house,",
+    "(No need to come!)",
+    "And speak with your father,",
+    "(Oh, no need, sir!)"
+   ],
+   [
+    "I want to come to your house,",
+    "And speak with your father,",
+    "Tell him I've fallen in love with his daughter,",
+    "And that I want to become his son-in-law."
+   ],
+   [
+    "",
+    "Come on, I want to ask for your hand in marriage,",
+    "Don't say no, don't say it can't happen.",
+    "My heart is in love, and it's only going to fall",
+    "Even deeper.",
+    "Beautiful lady, with arched brows and honey-colored eyes,",
+    "Miss Soosan!",
+    "I want to come to your house,",
+    "And speak with your father,",
+    "Tell him I've fallen in love with his daughter,",
+    "And that I want to become his son-in-law.",
+    "",
+    "I'd give anything for you,",
+    "I'm in love with your eyes,",
+    "I'll lay at your feet",
+    "Whatever you desire.",
+    "",
+    "Now, gently, gently, come into my arms,",
+    "Miss Soosan, yes, you're my crowning glory.",
+    "Oh, gently, gently, come into my arms,",
+    "Miss Soosan, yes, you're my crowning glory."
+   ]
+  ]
+ },
+ "gole-sangam": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "I am a flower of stone, a flower of stone.",
+    "What can I say about this longing heart of mine?",
+    "If you don't shine on me like the sun,",
+    "I grow cold and lose my color."
+   ],
+   [
+    "I am nothing but sighs and sorrow,",
+    "Like a storm, filled with dust.",
+    "I'm a wild wind in the desert,",
+    "Swirling and circling around you."
+   ],
+   [
+    "If you don't fall like rain,",
+    "You'll never know what I'm going through.",
+    "Without you, I'll wither in two days,",
+    "And even your heart of stone will ache for me."
+   ]
+  ]
+ },
+ "soltane-ghalbam": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Part of me says, go, go,",
+    "Another part says, stay, stay.",
+    "My heart just can't bear it,",
+    "What would I do without you?",
+    "Compared with such beautiful love,",
+    "The world seems so small.",
+    "Wherever I go, you're in my thoughts,",
+    "I'll never leave you."
+   ],
+   [
+    "You are the sovereign of my heart, you are!",
+    "You've broken down the gates of my heart.",
+    "You've bound my heart with a promise of love,",
+    "And joined your life with mine.",
+    "Now, wherever I may be, however far from you,",
+    "I'll never give my heart to another.",
+    "I'm overflowing with hopes and longing,",
+    "Oh, my beautiful beloved."
+   ],
+   [
+    "Part of me says, go, go,",
+    "Another part says, stay, stay.",
+    "My heart just can't bear it.",
+    "Compared with such beautiful love,",
+    "The world seems so small.",
+    "Wherever I go, you're in my thoughts,",
+    "I'll never leave you."
+   ],
+   [
+    "You are the sovereign of my heart, you are!",
+    "You've broken down the gates of my heart.",
+    "And joined your life with mine.",
+    "Now, wherever I may be, however far from you,",
+    "I'll never give my heart to another.",
+    "I'm overflowing with hopes and longing,",
+    "Oh, my beautiful beloved."
+   ]
+  ]
+ },
+ "khodaye-asemoon": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "God of the heavens,",
+    "God of the galaxies,",
+    "Come to the rescue of",
+    "Our young hearts in love."
+   ],
+   [
+    "Hands feel like those of strangers,",
+    "Hearts are empty,",
+    "Words are lies,",
+    "Love is hollow and false."
+   ],
+   [
+    "All those declarations of love",
+    "Are nothing but words,",
+    "They last no longer than a snowball."
+   ],
+   [
+    "",
+    "God of the heavens,",
+    "God of the galaxies,",
+    "Come to the rescue of",
+    "Our young hearts in love."
+   ],
+   [
+    "Everyone in this world,",
+    "When morning comes,",
+    "With the excitement of some love,",
+    "Rises from sleep."
+   ],
+   [
+    "But a love",
+    "That lasts from today until tomorrow,",
+    "That stays within our hearts,",
+    "Is nowhere to be found."
+   ],
+   [
+    "",
+    "God of the heavens,",
+    "God of the galaxies,",
+    "Come to the rescue of",
+    "Our young hearts in love."
+   ],
+   [
+    "Everyone in this world,",
+    "When morning comes,",
+    "With the excitement of some love,",
+    "Rises from sleep."
+   ],
+   [
+    "But a love",
+    "That lasts from today until tomorrow,",
+    "That stays within our hearts,",
+    "Is nowhere to be found."
+   ],
+   [
+    "God of the heavens,",
+    "God of the galaxies,",
+    "Come to the rescue of",
+    "Our young hearts in love."
+   ]
+  ]
+ },
+ "begoo-ey-yar-begoo": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Speak, my beloved, speak,",
+    "Tell me, my faithful one.",
+    "Speak of love that holds its head high,",
+    "Even upon the gallows."
+   ],
+   [
+    "Speak, my beloved, speak,",
+    "Tell me, my faithful one.",
+    "Speak of love that holds its head high,",
+    "Even upon the gallows."
+   ],
+   [
+    "Tell me about home,",
+    "Tell me about the pennyroyal flowers,",
+    "Tell me of the night endured by those lost in darkness,",
+    "Tell me that it will not last."
+   ],
+   [
+    "Tell me of the night-blooming flowers,",
+    "Of violet-colored wild roses,",
+    "Of meals shared with open hearts,",
+    "Spread out upon the green meadow."
+   ],
+   [
+    "Speak, my beloved, speak, for",
+    "My heart aches with longing.",
+    "There's no place for me on earth,",
+    "And the sky has turned to stone."
+   ],
+   [
+    "Tell me of the alleys at night,",
+    "Of wandering without a destination,",
+    "Of garden lanes filled with waiting,",
+    "Of the scent of rain and grass."
+   ],
+   [
+    "Tell me of the old crow that",
+    "Never made it home.",
+    "Of the springtime of fairy tales that",
+    "Withered away on the branch."
+   ],
+   [
+    "Tell me about home,",
+    "Tell me about the pennyroyal flowers,",
+    "Tell me of the night endured by those lost in darkness,",
+    "Tell me that it will not last."
+   ],
+   [
+    "Tell me of the night-blooming flowers,",
+    "Of violet-colored wild roses,",
+    "Of meals shared with open hearts, spread across",
+    "The green meadow."
+   ],
+   [
+    "Speak, my beloved, speak, for",
+    "My heart aches with longing.",
+    "There's no place for me on earth,",
+    "And the sky has turned to stone."
+   ]
+  ]
+ },
+ "age-ye-rooz": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "If one day you go away,",
+    "Leaving me without a word,",
+    "I'll become a prisoner of my dreams,",
+    "And find myself alone again.",
+    "I'll ask the night to stay with me,",
+    "And the wind to sing until morning,",
+    "To sing of the land of my beloved:",
+    "Why are you leaving me alone?"
+   ],
+   [
+    "If one day you forget me,",
+    "And leave my embrace,",
+    "I'll become a bird of the sea,",
+    "Set free in the grasp of the waves.",
+    "I'll tell my heart to remain silent,",
+    "I'll leave, so everyone will know.",
+    "I'll head toward that distant land",
+    "Where you would never leave me alone."
+   ],
+   [
+    "If one day your name",
+    "Echoes in my ears,",
+    "And the sorrow of missing you returns,",
+    "Taking hold of me again,",
+    "I'll tell my heart not to fight it,",
+    "To let the pain of loving you find its cure,",
+    "To let it fill my entire being,",
+    "So I can sing for you again."
+   ],
+   [
+    "If you still wish",
+    "For us to be each other's beloved,",
+    "Just like the old days,",
+    "To sit together until dawn,",
+    "Your heart must find its color again,",
+    "And find its melody once more,",
+    "Taking on the colors of that land",
+    "Where you would never leave me alone."
+   ],
+   [
+    "If you want to stay with me,",
+    "Come, while we still have our youth.",
+    "Come, before I'm worn down to skin and bone,",
+    "Don't let my heart remain alone.",
+    "Let my night regain its color,",
+    "And find its melody once more,",
+    "Taking on the colors of that land",
+    "Where you would never leave me alone."
+   ]
+  ]
+ },
+ "cheshmaye-nazet": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "My darling, my springtime,",
+    "Stay beside me once again.",
+    "I want to gaze at you,",
+    "And call you my sweetheart.",
+    "To tell you that I love you,",
+    "That I love you more than words can say.",
+    "Even if I spent every moment with you,",
+    "It still wouldn't be enough, never enough."
+   ],
+   [
+    "I still remember your beautiful eyes,",
+    "I can't bear being away from you.",
+    "It's nearly sunset, and my heart is heavy,",
+    "Your beautiful eyes have captured me."
+   ],
+   [
+    "You who understand me, you who are so kind,",
+    "I want to ask you to stay with me.",
+    "My beautiful one, the one I need,",
+    "My precious one, my god,",
+    "My little white dove,",
+    "With you, my heart knows no sorrow.",
+    "It's hard to be apart from you,",
+    "Don't tell me there's no way for us."
+   ],
+   [
+    "I still remember your beautiful eyes,",
+    "I can't bear being away from you.",
+    "It's nearly sunset, and my heart is heavy,",
+    "Your beautiful eyes have captured me.",
+    "Your beautiful eyes have captured me."
+   ],
+   [
+    "You're the first, you're the last,",
+    "To me, you're the very best.",
+    "You're my love, you're my poetry,",
+    "You're the story written in my book."
+   ]
+  ]
+ },
+ "shaakhe-ghol": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "A gentle drizzle",
+    "Fell upon the street,",
+    "But my precious flower never came.",
+    "The sky became my shelter,",
+    "And the moon rose into the sky,",
+    "But my precious flower never came.",
+    "Oh, all the flowers know that if you",
+    "Don't come, spring will never arrive.",
+    "Without you, the garden of my heart's dreams",
+    "Will never bloom with tulips.",
+    "Oh, all the flowers know that if you",
+    "Don't come, spring will never arrive."
+   ],
+   [
+    "A gentle drizzle",
+    "Fell upon the street,",
+    "But my precious flower never came.",
+    "The sky became my shelter,",
+    "And the moon rose into the sky,",
+    "But my precious flower never came."
+   ],
+   [
+    "Once again I broke down, sat alone, and drove my heart",
+    "To madness.",
+    "Once again, upon the shoulders of separation,",
+    "I poured out my heart's blood.",
+    "I myself am a world of pain,",
+    "A world of pain.",
+    "Upon the rooftop of my imagination,",
+    "I saw a shadow once again.",
+    "For my beloved, I gathered a pot of red poppies",
+    "From the garden.",
+    "I've endured the pain of this love,",
+    "I've endured the pain of this love."
+   ]
+  ]
+ },
+ "zadeh-baroon": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "The rain has fallen",
+    "Upon that lovely",
+    "Moonlike face of yours.",
+    "They've gotten a little wet,",
+    "Those straight locks of your hair.",
+    "I'm usually quite talkative,",
+    "But whenever I see you,",
+    "I become intoxicated by your eyes,",
+    "Completely captivated,",
+    "And sit there in silence."
+   ],
+   [
+    "Our hearts have a way of finding each other,",
+    "You're irresistible, my love.",
+    "My one wish is",
+    "To always have you before my eyes.",
+    "I've taken a leap of faith,",
+    "I'm in love, my darling.",
+    "Don't do this",
+    "To my heart,",
+    "Don't keep winking at me like that."
+   ],
+   [
+    "My proud and irresistible one,",
+    "My beautiful sweetheart.",
+    "Your eyes are so big and lovely,",
+    "You've got my heart in your hands.",
+    "My proud and irresistible one,",
+    "My beautiful sweetheart.",
+    "Your eyes are so big and lovely,",
+    "You've got my heart in your hands.",
+    "You've got my heart in your hands."
+   ]
+  ]
+ },
+ "emshab-shabe-shabbat-eh": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "O moonlight of the night, pass gently over the heart.",
+    "O bright day, pass on and make way for another.",
+    "A week has passed, and all I am waiting for",
+    "Is another Shabbat to come through the door.",
+    "Tonight is Shabbat; let us gather together.",
+    "Your family is with you; come, let us be together.",
+    "Let us hear the joyful cries of celebration together.",
+    "Tonight is Shabbat; let us gather together.",
+    "Let us turn toward the synagogue and surround it with kisses.",
+    "Let us sing of the Shekhinah from our hearts and behold its light.",
+    "You are in our blood, you are in our souls.",
+    "May you be protected, night and day.",
+    "May you never be forgotten."
+   ]
+  ]
+ },
+ "baba-karam": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Cupbearer, tonight, as every night, my fate is in your hands.",
+    "One eye is on your eyes, the other watches your hands.",
+    "Tonight I'm utterly drunk; I've tied sorrow hand and foot.",
+    "Tonight I'm completely wasted; don't ask me who I am.",
+    "Cupbearer, pour me wine tonight, cup after cup.",
+    "Sorrow cannot reach this corner of the tavern.",
+    "Make me so drunk that I can once again see",
+    "Every sensible person as mad as I am.",
+    "Cupbearer, don't make me leave this corner of the tavern.",
+    "It's my house of hope; let me stay.",
+    "May the chandelier of your tavern always shine.",
+    "May you live long, and may I remain under your shelter.",
+    "Cupbearer, tonight, as every night, my fate is in your hands.",
+    "One eye is on your eyes, the other watches your hands.",
+    "Tonight I'm utterly drunk; I've tied sorrow hand and foot.",
+    "Tonight I'm completely wasted; don't ask me who I am.",
+    "Who knows how to wink? Me, me, me, me!",
+    "Who knows how to shake their hips? Me, me, me, me!",
+    "Who knows how to dance, to shake and sway?",
+    "Who knows how to dance, to shake and sway?",
+    "Give it a lovely twist and turn, a lovely twist and turn!",
+    "Fire brigade! Yes, yes!",
+    "No matter how fiercely the fire burns,",
+    "However coy you may be, you're still my sweetheart.",
+    "No matter how much, no matter how much you flirt,",
+    "However you charm me, you're still my thornless rose.",
+    "Now, at last, you're still mine.",
+    "You're my love; don't break my bottle!",
+    "Baba Karam, Baba Karam, I love you.",
+    "I love you, and you love me.",
+    "Oh, alas, I've been caught in love without realizing it.",
+    "Oh, alas, I've been caught in love without realizing it.",
+    "At the very beginning of love and happiness, I was humbled before you.",
+    "Baba Karam, Baba Karam, I love you.",
+    "Baba Karam, Baba Karam, I love you, I love you."
+   ]
+  ]
+ },
+ "shab-ke-misheh": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Ah, once upon a time,",
+    "There was a lover who one day",
+    "Told you that he loved you.",
+    "Oh, he still loves you even now."
+   ],
+   [
+    "My heart has gone mad,",
+    "It still troubles you.",
+    "Don't be afraid of this crazy heart,",
+    "Oh, it still loves you.",
+    "Oh, how it still loves you!"
+   ],
+   [
+    "When night falls, for the love of you,",
+    "I become a voice singing poem after poem,",
+    "I become the singer of the story",
+    "Of every heart in love."
+   ],
+   [
+    "When night falls, for the love of you,",
+    "I become a voice singing poem after poem,",
+    "I become the singer of the story",
+    "Of every heart in love."
+   ],
+   [
+    "You told me to be faithful,",
+    "You're my share of faithfulness,",
+    "You're the part of me that belongs to me,",
+    "You're my share of God's blessings."
+   ],
+   [
+    "You told me not to long for you,",
+    "Oh, how could I not, my darling?",
+    "You haven't seen how distraught I am,",
+    "Oh, come and see for yourself."
+   ],
+   [
+    "When night falls, for the love of you,",
+    "I become a voice singing poem after poem,",
+    "I become the singer of the story",
+    "Of every heart in love.",
+    "When night falls, for the love of you,",
+    "I become a voice singing poem after poem,",
+    "I become the singer of the story",
+    "Of every heart in love."
+   ]
+  ]
+ },
+ "atre-to": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Just tonight, only",
+    "Tonight, share the sorrow caught in my throat.",
+    "Just tonight, only tonight,",
+    "Be the very feeling of falling in love.",
+    "Amid the ruins of every mirror, be the reflection",
+    "Of me.",
+    "Just tonight, be the key to the sorrow of this",
+    "Prison.",
+    "The scorpion of your curved locks is close to the moon",
+    "In conjunction with it.",
+    "As long as the moon is in Scorpio, our fate",
+    "Will remain like this.",
+    "Who is it, who is knocking at the door? My heart",
+    "Is trembling.",
+    "They're pounding heavily at the door; my heart",
+    "Is trembling.",
+    "O heavenly beauty, come and sit beside me.",
+    "Do not torment this weary soul.",
+    "Do not leave my side or become my life's enemy,",
+    "So that I may give my life for you.",
+    "Do not leave my side or become my life's enemy,",
+    "So that I may give my life for you.",
+    "Your intoxicating, narcissus-like eyes and my fortune",
+    "Are both undone.",
+    "My fortune is ruined by you, while your eyes",
+    "Are intoxicated by wine.",
+    "Who is it, who is knocking at the door? My heart",
+    "Is trembling.",
+    "They're pounding heavily at the door; my heart",
+    "Is trembling.",
+    "O heavenly beauty, come and sit beside me.",
+    "Do not torment this weary soul.",
+    "Do not leave my side or become my life's enemy,",
+    "So that I may give my life for you."
+   ],
+   [
+    "Do not leave my side or become my life's enemy,",
+    "So that I may give my life for you."
+   ]
+  ]
+ },
+ "bibi-gol": {
+  "by": "the Zemirots family",
+  "basis": "English translation written for this site by a family member of the project.",
+  "stanzas": [
+   [
+    "Tell them not to send flowers to my home,",
+    "For the fragrance of your memory has already filled my dwelling.",
+    "You're the chandelier of happiness, the light of my good fortune.",
+    "In place of the moon,",
+    "In place of the moon, shine your light upon my home.",
+    "My darling, my darling."
+   ],
+   [
+    "By day, with you, I see life filled with beauty.",
+    "By night, thinking of you, I dream in vivid colors.",
+    "Your eyes are the color of honey.",
+    "Look into my eyes, like the king among love poems.",
+    "Your lips are like a half-open flower bud in the garden.",
+    "Your body is like a blazing, burning fire.",
+    "Your figure is tall and graceful like a poplar tree.",
+    "Your heart is softer than the finest silk.",
+    "Softer than the finest silk, softer than the finest silk."
+   ],
+   [
+    "No colored pencil can match the redness of your lips.",
+    "Look at yourself in the mirror; no color could be this beautiful.",
+    "The flower in our courtyard boasts of its lovely colors,",
+    "But when you're home, it pales beside you.",
+    "By day, with you, I see life filled with beauty.",
+    "By night, thinking of you, I dream in vivid colors.",
+    "Your eyes are the color of honey.",
+    "Look into my eyes, like the king among love poems.",
+    "Your lips are like a half-open flower bud in the garden.",
+    "Your body is like a blazing, burning fire.",
+    "Your figure is tall and graceful like a poplar tree.",
+    "Your heart is softer than the finest silk.",
+    "Softer than the finest silk, softer than the finest silk."
+   ],
+   [
+    "No colored pencil can match the redness of your lips.",
+    "Look at yourself in the mirror; no color could be this beautiful.",
+    "The flower in our courtyard boasts of its lovely colors,",
+    "But when you're home, it pales beside you."
+   ]
   ]
  }
 }

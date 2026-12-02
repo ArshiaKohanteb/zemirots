@@ -633,6 +633,7 @@ body.reading .site-foot { display: none; }
   /* phones: translation sits under each line instead of beside it */
   .side-lines .ln { display: block; text-align: center; }
   .side-lines .ln .he, .side-lines .ln .tr, .side-lines .ln-pair .txt { text-align: center; }
+  .side-lines .ln-latin.ln-pair { display: block; }
   .side-lines .ln .en { margin: 2px 0 4px; font-size: calc(14px * var(--fs)); color: var(--muted); }
   .side-block { display: block; }
   .side-block .col-en { border-right: 0; padding: 18px 0 0; margin-top: 18px; border-top: 1px solid var(--line); }
