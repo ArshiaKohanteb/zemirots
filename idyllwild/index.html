@@ -122,102 +122,145 @@ ul.bring{margin:0;padding-left:20px}ul.bring li{padding:3px 0}
 .err{color:var(--ember);font-weight:600;min-height:24px}
 .orgs{margin-top:28px;text-align:center;color:var(--mute);font-size:14px}.orgs a{color:var(--mute)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
-/* ---- guest page ---- */
-.g-hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:var(--snow);overflow:hidden;background:#13202e}
-.g-hero .scene,.g-hero .photo{position:absolute;inset:0;width:100%;height:100%}
-.g-hero .photo{background-size:cover;background-position:center}
-.g-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,28,.1) 30%,rgba(10,18,28,.82) 100%)}
-.g-hero .in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,18px) clamp(28px,5vw,56px)}
-.kicker{font-weight:600;color:#ffd79a;margin:0 0 8px;font-size:17px}
-.g-hero h1{font-size:clamp(44px,8vw,92px);line-height:.98;margin:0;max-width:12ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.g-hero .when{font-size:clamp(18px,2.4vw,22px);margin:14px 0 22px;color:#e6eef5}
-.cdrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.cdb{background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;min-width:78px;text-align:center}
-.cdb b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1}
-.cdb span{font-size:13px;color:#cfdbe6}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.btn.light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.menu{position:relative;display:inline-block}
-.menu-list{position:absolute;left:0;bottom:calc(100% + 8px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:6px;min-width:230px;z-index:4}
-.menu-list a,.menu-list button{display:flex;width:100%;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;font:500 16px Figtree,sans-serif;cursor:pointer;text-align:left}
-.menu-list a:hover,.menu-list button:hover{background:var(--bg)}
-.g-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;position:relative;z-index:2}
-.g-strip .fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(10,20,30,.12)}
-.fact small{display:block;color:var(--mute);font-weight:600;font-size:14px}.fact b{display:block;font-size:20px;line-height:1.25;margin-top:2px}
-.g-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:22px}
-.g-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,26px)}
-.g-card h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
-.tl .day{font-family:'Zilla Slab',Georgia,serif;font-size:20px;font-weight:700;margin:18px 0 6px;color:var(--ink)}.tl .day:first-of-type{margin-top:0}
-.tl .ev3{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
-.tl .ev3 .tm{font-weight:700;color:light-dark(#9a5d00,#ffcf86);white-space:nowrap}.tl .ev3 .ds{color:var(--mute);font-size:15px;display:block}
-.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.wxd{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
-.wxd svg{width:46px;height:46px;display:block;margin:4px auto}
-.wxd .hi{font-family:'Zilla Slab',Georgia,serif;font-size:26px;font-weight:700}.wxd .lo{color:var(--mute)}
-.wxd small{display:block;color:var(--mute);font-size:13px}
-.bring2 label{display:flex;gap:10px;align-items:center;min-height:42px;border-top:1px solid var(--line);cursor:pointer}
-.bring2 label:first-child{border-top:0}.bring2 input{width:20px;height:20px;accent-color:var(--pine)}
-.bring2 input:checked+span{text-decoration:line-through;color:var(--mute)}
-.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.meal2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.meal2 b{font-family:'Zilla Slab',Georgia,serif;font-size:19px}.meal2 small{display:block;color:var(--mute)}
-.meal2 ul{margin:8px 0 0;padding-left:18px;font-size:15px}
-.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.times div{background:var(--bg);border-radius:14px;padding:12px 14px}.times b{font-family:'Zilla Slab',Georgia,serif;font-size:26px;display:block}
-.g-foot{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 60px}
-#corner{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);opacity:.55;cursor:pointer;display:grid;place-items:center;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-#corner:hover{opacity:1}
-.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(20px,780px,0)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
-
-body.guest{background:var(--bg)}
-.g-body{padding:0 max(5vw,16px)}
-.g-hero .photo.fallback{background:radial-gradient(120% 80% at 70% 10%,#3b5b78,#101c29 70%)}
+/* ---- shared bits ---- */
 .ph{background-size:cover;background-position:center;position:relative;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .ph-guard{position:absolute;inset:0}
-.g-hero .ph.photo{background-position:center 38%;animation:kb 26s ease-out both}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-.cdl{display:flex;flex-direction:column;justify-content:center;text-align:left;min-width:150px}.cdl b.sm{font-size:24px}
-.jump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.jump .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(5vw,16px)}
-.jump button{flex:none;background:none;border:0;color:var(--mute);font:600 15px Figtree,sans-serif;padding:0 12px;min-height:40px;border-radius:999px;cursor:pointer}
-.jump button:hover{background:var(--card);color:var(--ink)}
-.g-strip{margin-top:22px}
-.g-sec{margin-top:clamp(34px,5vw,56px);scroll-margin-top:64px}.g-card{scroll-margin-top:64px}
-.g-sec>h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.dayc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px 14px;position:relative;overflow:hidden}
-.dayc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--pine),#4d8a7a)}
-.dayh{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 8px}.dayh b{font-family:'Zilla Slab',Georgia,serif;font-size:24px}.dayh span{color:var(--mute);font-weight:600}
-.ev4{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.ev4 .tm{font-weight:700;color:light-dark(#9a5d00,#ffcf86);font-size:14px;white-space:nowrap}.ev4 b{display:block;font-weight:600;line-height:1.35}.ev4 small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.there{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.there-img .ph{height:100%;min-height:280px}
-.there-txt{padding:clamp(20px,3vw,34px)}.there-txt h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
-.addr{font-size:18px;margin:0 0 14px}
-.callout{background:light-dark(#fff4e0,#2c2414);border-left:4px solid var(--ember);padding:10px 14px;border-radius:10px;font-weight:600;margin:16px 0 10px}
-.muted{color:var(--mute)}.muted a{color:inherit}
-.shab{text-align:left}.menorah{width:150px;display:block;margin:0 0 10px}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.menu{position:relative;display:inline-block}
+.menu-list{position:absolute;left:0;bottom:calc(100% + 8px);background:#fff;color:#1e2a33;border:1px solid #e7e3d8;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:6px;min-width:230px;z-index:4}
+.menu-list a,.menu-list button{display:flex;width:100%;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:inherit;text-decoration:none;background:none;border:0;font:500 16px Figtree,sans-serif;cursor:pointer;text-align:left}
+.menu-list a:hover,.menu-list button:hover{background:#f1f0ea}
+.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(24px,820px,0)}}
 .flame{transform-origin:center bottom;animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(.86) skewX(3deg)}}
-.times small{display:block;color:var(--mute);font-size:13px;font-weight:600}
-.gal{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,20vw,240px)}
-.gi{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
-.gi .ph{position:absolute;inset:0;transition:transform .6s}.gi:hover .ph{transform:scale(1.04)}
-.gi figcaption{position:absolute;left:10px;bottom:10px;background:rgba(10,18,28,.6);color:#fff;font-size:14px;padding:4px 10px;border-radius:999px}
-.gal .gi0{grid-column:span 2;grid-row:span 2}.gal.n1 .gi0{grid-column:1/-1}.gal.n2 .gi1{grid-column:span 2;grid-row:span 2}.gal.n3 .gi1,.gal.n3 .gi2{grid-column:span 2}.gal.n4 .gi1{grid-column:span 2}
-.pinbox{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#24405a,#0d151e 70%)}
-.pincard{width:min(380px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:24px;padding:28px;text-align:center;color:#eef3f7}
-.pincard h2{margin:8px 0 4px;font-size:30px}.pincard p{color:#b8c6d3;margin:0 0 16px}
+.menorah{width:150px;display:block}
+.pinbox{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#2e5546,#13201b 70%)}
+.pincard{width:min(380px,100%);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);border-radius:24px;padding:28px;text-align:center;color:#eef3f0}
+.pincard h2{margin:8px 0 4px;font-size:30px}.pincard p{color:#bfd0c6;margin:0 0 16px}
 .pincard .pin{background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.2)}
-.linkbtn{background:none;border:0;color:#b8c6d3;font:500 15px Figtree,sans-serif;margin-top:14px;min-height:44px;cursor:pointer;text-decoration:underline}
+.linkbtn{background:none;border:0;color:#bfd0c6;font:500 15px Figtree,sans-serif;margin-top:14px;min-height:44px;cursor:pointer;text-decoration:underline}
 .phgrid{display:grid;gap:8px}.phrow{display:grid;grid-template-columns:72px 150px minmax(0,1fr) 36px;gap:8px;align-items:center}
 .ph.thumb{width:72px;height:48px;border-radius:8px}
-@media(max-width:760px){.there{grid-template-columns:minmax(0,1fr)}.there-img .ph{min-height:200px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .gi0,.gal.n2 .gi1,.gal.n3 .gi1,.gal.n3 .gi2,.gal.n4 .gi1{grid-column:span 2;grid-row:span 1}.phrow{grid-template-columns:60px minmax(0,1fr) 36px}.phrow input{grid-column:1/-1}}
-@media(max-width:520px){.cdb{min-width:64px;padding:8px 10px}.cdl{min-width:0;flex-basis:100%}.ev4{grid-template-columns:76px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.g-hero .ph.photo,.flame{animation:none}}
-@media(max-width:860px){.g-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.tl .ev3{grid-template-columns:minmax(0,1fr)}.wx{gap:6px}.wxd{padding:10px 6px}}
+#corner{position:fixed;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);opacity:.6;cursor:pointer;display:grid;place-items:center;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#corner:hover{opacity:1}
+@media(max-width:760px){.phrow{grid-template-columns:60px minmax(0,1fr) 36px}.phrow input{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.h2o .ph.photo,.flame{animation:none}}
+/* ---- guest page (light, calm) ---- */
+body.guest{--g-bg:#f6f5f0;--g-card:#ffffff;--g-ink:#1e2a33;--g-mute:#66737d;--g-line:#e7e3d8;--g-pine:#2e5546;--g-pine-2:#3f6e5c;--g-amber:#a85f12;--g-gold:#f1b544;--g-soft:#eef1ea;background:var(--g-bg);color:var(--g-ink);color-scheme:light;font-size:17px;line-height:1.65}
+body.guest #banner{max-width:1100px}
+.gp .wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+.gp h2{font-family:'Zilla Slab',Georgia,serif;font-weight:600;font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0 0 6px;color:var(--g-ink)}
+.gp .lead{color:var(--g-mute);margin:0 0 22px;max-width:60ch}
+.gp .sec{padding:clamp(40px,6vw,72px) 0 0;scroll-margin-top:70px}
+.gp .card{background:var(--g-card);border:1px solid var(--g-line);border-radius:22px;box-shadow:0 1px 2px rgba(30,42,51,.04),0 8px 28px rgba(30,42,51,.05)}
+.gp .btn{background:var(--g-gold);color:#2b1a00;border-radius:999px;padding:0 22px;height:48px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.gp .btn.out{background:transparent;color:var(--g-ink);border:1.5px solid var(--g-line)}
+.gp .btn.glass{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.gp .btn:hover{filter:brightness(1.04)}
+.gp a{color:var(--g-pine)}
+/* hero */
+.h2o{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2b25}
+.h2o .ph.photo{position:absolute;inset:0;background-position:center 40%;animation:kb 30s ease-out both}
+.h2o .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,18,.05) 0%,rgba(12,20,18,.15) 45%,rgba(12,20,18,.78) 100%)}
+.h2o .wrap{position:relative;width:100%;padding-bottom:clamp(30px,6vw,70px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:16px}
+.h2o h1{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:clamp(42px,7vw,80px);line-height:1;margin:0;max-width:13ch;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.h2o .sub{font-size:clamp(17px,2vw,20px);margin:14px 0 24px;color:#eef2ef;max-width:40ch}
+.cd2{display:flex;gap:8px;align-items:stretch;margin-bottom:26px;flex-wrap:wrap}
+.cd2 .u{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:16px;min-width:76px;padding:8px 12px;text-align:center}
+.cd2 .u b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:34px;line-height:1.05}.cd2 .u span{font-size:13px;color:#dfe7e2}
+.cd2 .lbl2{align-self:center;padding-left:6px;font-size:15px;color:#eef2ef;line-height:1.35}
+.cta2{display:flex;flex-wrap:wrap;gap:10px}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* nav */
+.jump2{position:sticky;top:0;z-index:5;background:rgba(246,245,240,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--g-line)}
+.jump2 .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.jump2 button{flex:none;background:none;border:0;color:var(--g-mute);font:600 15px Figtree,sans-serif;padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.jump2 button:hover{color:var(--g-ink)}.jump2 button.on{background:var(--g-ink);color:#fff}
+/* facts */
+.facts2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.fct{display:flex;gap:12px;align-items:center;padding:16px 18px}
+.fct .ic{width:42px;height:42px;border-radius:12px;background:var(--g-soft);display:grid;place-items:center;flex:none;color:var(--g-pine)}
+.fct small{display:block;color:var(--g-mute);font-size:13px;font-weight:600}.fct b{display:block;font-size:17px;line-height:1.3}
+/* drive */
+.drive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden}
+.drive .l{padding:clamp(22px,3vw,34px)}
+.drive .r{background:linear-gradient(160deg,#2e5546,#1f3d33);color:#f2f5f2;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center;min-height:300px}
+.addr2{position:relative;margin:14px 0 10px}
+.addr2 input{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--g-line);background:#fbfaf7;padding:0 16px;font:500 17px Figtree,sans-serif;color:var(--g-ink)}
+.addr2 input:focus{outline:none;border-color:var(--g-pine);box-shadow:0 0 0 4px rgba(46,85,70,.12)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--g-line);border-radius:14px;box-shadow:0 14px 40px rgba(30,42,51,.14);overflow:hidden;z-index:4}
+.sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 16px;font:500 16px Figtree,sans-serif;color:var(--g-ink);cursor:pointer;border-top:1px solid var(--g-line)}
+.sugg button:first-child{border-top:0}.sugg button:hover,.sugg button:focus{background:var(--g-soft);outline:none}.sugg small{display:block;color:var(--g-mute);font-size:13px}
+.linky{background:none;border:0;color:var(--g-pine);font:600 15px Figtree,sans-serif;cursor:pointer;padding:6px 0;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.drive .r .k{font-size:15px;color:#c9d8cf;font-weight:600}
+.drive .r .big{font-family:'Zilla Slab',Georgia,serif;font-size:clamp(46px,6vw,66px);line-height:1;margin:4px 0 6px;color:#ffd58a}
+.drive .r .meta{color:#dfe8e2;margin:0 0 16px}
+.tline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:6px 0 18px;position:relative}
+.tline::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:rgba(255,255,255,.25)}
+.tline div{position:relative;padding-top:24px;font-size:14px;color:#dfe8e2}.tline div::before{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#2e5546;border:2px solid #ffd58a}
+.tline div:last-child::before{border-color:#fff;background:#fff}
+.tline b{display:block;color:#fff;font-size:16px}
+.drive .r .btn{align-self:flex-start}
+.drive .r .fine{font-size:13px;color:#b9cbc0;margin:14px 0 0}
+.drive .r.empty{align-items:flex-start}.drive .r.empty p{color:#dfe8e2;max-width:34ch}
+/* weekend */
+.daytabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.daytabs button{border:1.5px solid var(--g-line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:600 15px Figtree,sans-serif;color:var(--g-ink);cursor:pointer}
+.daytabs button span{color:var(--g-mute);font-weight:500;margin-left:6px}
+.daytabs button[aria-selected=true]{background:var(--g-pine);border-color:var(--g-pine);color:#fff}.daytabs button[aria-selected=true] span{color:#cfe0d6}
+.tl2{padding:8px clamp(18px,3vw,30px)}
+.tl2 .row{display:grid;grid-template-columns:130px 22px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--g-line)}
+.tl2 .row:first-child{border-top:0}
+.tl2 .tm{font-weight:700;color:var(--g-amber);font-size:15px;padding-top:1px}
+.tl2 .dot{width:12px;height:12px;border-radius:50%;background:var(--g-pine);margin-top:7px;box-shadow:0 0 0 4px var(--g-soft)}
+.tl2 .row.key .dot{background:var(--g-gold);box-shadow:0 0 0 4px #fbefd6}
+.tl2 b{display:block;font-weight:600;font-size:17px}.tl2 small{display:block;color:var(--g-mute);font-size:15px;margin-top:2px}
+/* two up */
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pad2{padding:clamp(20px,3vw,30px)}
+.wx2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.wx2 .d{background:var(--g-soft);border-radius:16px;padding:14px 10px;text-align:center}
+.wx2 svg{width:44px;height:44px;display:block;margin:6px auto}
+.wx2 .t{font-family:'Zilla Slab',Georgia,serif;font-size:26px;font-weight:600}.wx2 .t span{color:var(--g-mute);font-size:18px}
+.wx2 small{display:block;color:var(--g-mute);font-size:13px;line-height:1.4}
+.shab2{display:flex;gap:16px;align-items:center;margin:10px 0 14px}
+.shab2 .menorah{width:132px;flex:none;margin:0}
+.tm2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tm2 div{background:var(--g-soft);border-radius:14px;padding:12px 14px}.tm2 small{display:block;color:var(--g-mute);font-size:13px;font-weight:600}.tm2 b{font-family:'Zilla Slab',Georgia,serif;font-size:26px;font-weight:600}
+/* there */
+.there2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden}
+.there2 .ph{min-height:320px;height:100%}
+.there2 .txt{padding:clamp(22px,3vw,34px)}
+.note2{background:#fbf1de;border-radius:14px;padding:12px 14px;font-weight:600;color:#6b4300;margin:14px 0}
+/* menu */
+.menu2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.menu2 .m{padding:18px}.menu2 .m b{font-family:'Zilla Slab',Georgia,serif;font-size:21px;font-weight:600;display:block;line-height:1.2}
+.menu2 .m small{color:var(--g-amber);font-weight:600;font-size:14px}.menu2 ul{margin:10px 0 0;padding-left:18px;color:var(--g-ink)}.menu2 .soon{color:var(--g-mute);margin:10px 0 0;font-size:15px}
+/* gallery */
+.gal2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,19vw,230px);gap:12px}
+.gal2 figure{margin:0;position:relative;border-radius:20px;overflow:hidden;cursor:zoom-in;background:#dfe3dc}
+.gal2 .ph{position:absolute;inset:0;transition:transform .7s ease}.gal2 figure:hover .ph{transform:scale(1.04)}
+.gal2 figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);color:var(--g-ink);font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px}
+.gal2 .g0{grid-column:span 2;grid-row:span 2}.gal2.n2 .g1{grid-column:span 2;grid-row:span 2}.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2}.gal2.n1 .g0{grid-column:1/-1}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(15,20,18,.9);display:grid;place-items:center;padding:20px}
+.lb .ph{width:min(1100px,100%);aspect-ratio:16/10;background-size:contain;background-repeat:no-repeat;border-radius:12px}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+/* pack */
+.pack2{padding:clamp(20px,3vw,30px)}
+.prog{height:8px;border-radius:4px;background:var(--g-soft);overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--g-pine);transition:width .3s}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.plist label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--g-line);cursor:pointer}
+.plist input{width:22px;height:22px;accent-color:var(--g-pine);flex:none}
+.plist input:checked+span{text-decoration:line-through;color:var(--g-mute)}
+.foot2{text-align:center;color:var(--g-mute);padding:56px 18px 70px;font-size:15px}
+.foot2 b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:26px;color:var(--g-ink);font-weight:600;margin-bottom:4px}
+body.guest #corner{background:#fff;border-color:var(--g-line);color:#9aa3a9}
+body.guest :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
+@media(max-width:900px){.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.drive,.two2,.there2{grid-template-columns:minmax(0,1fr)}.there2 .ph{min-height:220px}}
+@media(max-width:600px){.tl2 .row{grid-template-columns:84px 16px minmax(0,1fr);gap:8px}.plist{grid-template-columns:minmax(0,1fr)}.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal2 .g0,.gal2.n2 .g1,.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2;grid-row:span 1}.cd2 .u{min-width:64px}.cd2 .lbl2{flex-basis:100%;padding:4px 0 0}.fct{padding:12px}.fct .ic{width:36px;height:36px}.fct b{font-size:15px}}
+
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  .guest{grid-template-columns:minmax(0,1fr) auto 36px;grid-template-areas:"n o x" "s s s" "p d d" "nt nt nt"}
@@ -367,7 +410,7 @@ function vPlan(){
 ${inp('plan',e.id,'time',e.time,'placeholder="Time" aria-label="Time"')}
 <span class="tt">${inp('plan',e.id,'title',e.title,'bare placeholder="What" aria-label="What"')}</span>
 <span class="ctl">${ctl('plan',e.id,i,n)}</span>
-<span class="nt">${inp('plan',e.id,'note',e.note,'placeholder="Details" aria-label="Details" style="height:36px;font-size:14px;color:var(--mute)"')}</span></div>`}).join('')||'<p class="empty">Nothing scheduled yet.</p>'}</div>`;
+<span class="nt">${inp('plan',e.id,'note',e.note,'placeholder="Details" aria-label="Details" style="height:36px;font-size:14px;color:var(--mute)"')}<label class="chk"><input type="checkbox" ${A('plan',e.id,'hidden')} ${e.hidden?'checked':''}>Organizers only (hide from guests)</label></span></div>`}).join('')||'<p class="empty">Nothing scheduled yet.</p>'}</div>`;
 }
 
 function taskRow(t,mini){
@@ -429,84 +472,139 @@ function vGuestPage(){const I=D.info;
 </div></div>`}
 /* ---------- guest page ---------- */
 const DAYFULL={Thu:['Thursday','Dec 3'],Fri:['Friday','Dec 4'],Sat:['Shabbat','Dec 5'],Sun:['Sunday','Dec 6']};
+const DEST={lat:33.7580,lon:-116.7024};
 let WX=null,WXerr=false;
 const IMG=s=>/^\/idyllwild\/img\/[a-z0-9-]+\.(jpg|png|webp)$/.test(String(s||''))?s:'';
 const ph=(src,cls='',label='')=>IMG(src)?`<div class="ph ${cls}" role="img" aria-label="${esc(label)}" style="background-image:url('${IMG(src)}')"><span class="ph-guard"></span></div>`:'';
+const ICON={car:'<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/>',candle:'<path d="M12 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6zM9 11h6v10H9z"/>',stars:'<path d="M12 3l1.8 3.9 4.2.5-3.1 2.9.8 4.2L12 12.4 8.3 14.5l.8-4.2L6 7.4l4.2-.5zM5 20h14"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>'};
+const ico=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 function wxIcon(code){const c=+code;
-  const sun='<circle cx="24" cy="24" r="9" fill="#ffc861"/><g stroke="#ffc861" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g>';
-  const cloud='<path d="M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0 1 18z" fill="#c9d6e2"/>';
-  const rain='<g stroke="#6fb3ff" stroke-width="3" stroke-linecap="round"><path d="M17 40l-2 5M25 40l-2 5M33 40l-2 5"/></g>';
-  const snow='<g fill="#fff" stroke="#9fc2e0"><circle cx="16" cy="43" r="2.4"/><circle cx="25" cy="45" r="2.4"/><circle cx="34" cy="43" r="2.4"/></g>';
+  const sun='<circle cx="24" cy="24" r="9" fill="#f1b544"/><g stroke="#f1b544" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g>';
+  const cloud='<path d="M14 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0 1 18z" fill="#b8c4cc"/>';
+  const rain='<g stroke="#4f8fd6" stroke-width="3" stroke-linecap="round"><path d="M17 40l-2 5M25 40l-2 5M33 40l-2 5"/></g>';
+  const snow='<g fill="#fff" stroke="#8fb0c9"><circle cx="16" cy="43" r="2.4"/><circle cx="25" cy="45" r="2.4"/><circle cx="34" cy="43" r="2.4"/></g>';
   let b=c===0?sun:c<=2?'<g transform="translate(-6 -6) scale(.8)">'+sun+'</g>'+cloud:cloud;
   if((c>=51&&c<=67)||(c>=80&&c<=82)||c>=95)b+=rain;if((c>=71&&c<=77)||c===85||c===86)b+=snow;
   return `<svg viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`}
 function wxWord(c){c=+c;return c===0?'Clear':c<=2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow showers':'Storms'}
 async function loadWx(){
   const s=(D.info.calStart||'2026-12-04').slice(0,10),e=(D.info.calEnd||'2026-12-06').slice(0,10);
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=33.74&longitude=-116.72&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FLos_Angeles&start_date=${s}&end_date=${e}`);
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${DEST.lat}&longitude=${DEST.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FLos_Angeles&start_date=${s}&end_date=${e}`);
     const j=await r.json();if(!j.daily)throw 0;WX=j.daily.time.map((t,i)=>({t,code:j.daily.weather_code[i],hi:Math.round(j.daily.temperature_2m_max[i]),lo:Math.round(j.daily.temperature_2m_min[i]),pp:j.daily.precipitation_probability_max[i],sn:j.daily.snowfall_sum[i]}))}
   catch(x){WXerr=true}
   if(tab()==='home')render();
 }
 function menorah(lit){
   let cs='';const xs=[20,38,56,74,110,128,146,164];
-  xs.forEach((x,i)=>{const on=i>=8-lit;cs+=`<rect x="${x-4}" y="52" width="8" height="34" rx="2" fill="${on?'#f3e6c8':'#8b98a6'}" opacity="${on?1:.45}"/>${on?`<path d="M${x} 36c5 6 5 12 0 15c-5-3-5-9 0-15z" fill="#ffbf47" class="flame"/>`:''}`});
-  return `<svg class="menorah" viewBox="0 0 184 130" aria-hidden="true"><rect x="88" y="34" width="8" height="52" rx="2" fill="#f3e6c8"/><path d="M92 16c6 7 6 14 0 18c-6-4-6-11 0-18z" fill="#ffbf47" class="flame"/>${cs}<path d="M16 86h152" stroke="#c99a3c" stroke-width="5" stroke-linecap="round"/><path d="M92 86v26M66 118h52" stroke="#c99a3c" stroke-width="6" stroke-linecap="round"/></svg>`;
+  xs.forEach((x,i)=>{const on=i>=8-lit;cs+=`<rect x="${x-4}" y="52" width="8" height="34" rx="2" fill="${on?'#f6e7c4':'#d9d4c7'}"/>${on?`<path d="M${x} 36c5 6 5 12 0 15c-5-3-5-9 0-15z" fill="#f1a23a" class="flame"/>`:''}`});
+  return `<svg class="menorah" viewBox="0 0 184 130" aria-hidden="true"><rect x="88" y="34" width="8" height="52" rx="2" fill="#f6e7c4"/><path d="M92 16c6 7 6 14 0 18c-6-4-6-11 0-18z" fill="#f1a23a" class="flame"/>${cs}<path d="M16 86h152" stroke="#b98a35" stroke-width="5" stroke-linecap="round"/><path d="M92 86v26M66 118h52" stroke="#b98a35" stroke-width="6" stroke-linecap="round"/></svg>`;
 }
+/* --- drive planner --- */
+const fmtT=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'});
+const fmtDur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h} hr${r?` ${r} min`:''}`:`${r} min`};
+function laTime(hhmm){/* 'YYYY-MM-DDTHH:MM' Pacific -> Date */const s=String(hhmm||'');if(!s)return null;return new Date(s+':00-08:00')}
+function driveCalc(){const r=ui.drive&&ui.drive.res;if(!r)return null;
+  const fri=Math.round(r.min*1.25+20);const arrive=laTime(D.info.calStart||'2026-12-04T15:30'),candles=laTime(D.info.start||'2026-12-04T16:20');
+  return {fri,leave:new Date(arrive-fri*6e4),latest:new Date(candles-(fri+15)*6e4),arrive,candles}}
+function driveHTML(){const d=ui.drive||{},c=driveCalc();
+  if(d.loading)return `<div class="r empty"><p class="k">Working out your route…</p></div>`;
+  if(d.err)return `<div class="r empty"><p class="k">Couldn't plan that route</p><p>${esc(d.err)}</p></div>`;
+  if(!c)return `<div class="r empty"><p class="k">Your departure time</p><div class="big" style="color:#fff;opacity:.85">--:--</div><p>Type the address you're driving from and we'll tell you when to leave so you arrive before Shabbat, in daylight.</p></div>`;
+  const maps='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(d.origin.lat+','+d.origin.lon)+'&destination='+encodeURIComponent(D.info.address||(DEST.lat+','+DEST.lon))+'&travelmode=driving';
+  return `<div class="r"><p class="k">From ${esc(d.origin.short||'your address')}, leave by</p><div class="big">${fmtT(c.leave)}</div>
+<p class="meta">${d.res.mi} miles · about ${fmtDur(d.res.min)} with no traffic · plan on ${fmtDur(c.fri)} on a Friday</p>
+<div class="tline"><div><b>${fmtT(c.leave)}</b>Leave</div><div><b>${fmtT(c.arrive)}</b>Arrive &amp; set up</div><div><b>${fmtT(c.candles)}</b>Candle lighting</div></div>
+<a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Open route in Google Maps</a>
+<p class="fine">Absolute latest: leave by ${fmtT(c.latest)} to make candle lighting. The estimate adds time for Friday traffic, rain and the mountain road. Check live traffic in Maps before you go.</p></div>`}
+function paintDrive(){const el=document.getElementById('driveR');if(el)el.outerHTML=driveHTML().replace('<div class="r','<div id="driveR" class="r')}
+function paintSugg(){const box=document.getElementById('sugg');if(!box)return;const s=(ui.drive&&ui.drive.sugg)||[];
+  box.hidden=!s.length;box.innerHTML=s.map((f,i)=>`<button type="button" data-sg="${i}">${esc(f.label)}<small>${esc(f.sub)}</small></button>`).join('')}
+let sgT=null,sgN=0;
+async function suggest(q){const n=++sgN;if(q.trim().length<3){ui.drive.sugg=[];paintSugg();return}
+  try{const r=await fetch('https://photon.komoot.io/api/?limit=5&lat=34.05&lon=-118.25&q='+encodeURIComponent(q));const j=await r.json();if(n!==sgN)return;
+    ui.drive.sugg=(j.features||[]).map(f=>{const p=f.properties||{},st=[p.housenumber,p.street].filter(Boolean).join(' ');const label=p.name&&p.name!==p.street?p.name:(st||p.city||p.name||'');
+      return {label,sub:[label===st?'':st,p.city,p.state].filter(Boolean).join(', '),short:p.city||label,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}}).filter(x=>x.label);
+    paintSugg()}catch(e){}}
+async function route(o){ui.drive.origin=o;ui.drive.sugg=[];ui.drive.err='';ui.drive.loading=true;paintSugg();paintDrive();
+  try{localStorage.setItem('idy-origin',JSON.stringify(o))}catch(e){}
+  try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${o.lon},${o.lat};${DEST.lon},${DEST.lat}?overview=false`);const j=await r.json();
+    if(j.code!=='Ok'||!j.routes||!j.routes[0])throw 0;ui.drive.res={mi:Math.round(j.routes[0].distance/1609.34),min:j.routes[0].duration/60}}
+  catch(e){ui.drive.res=null;ui.drive.err='Try a nearby street address or a city name.'}
+  ui.drive.loading=false;paintDrive()}
+ui.drive=ui.drive||{q:'',sugg:[]};
+try{const o=JSON.parse(localStorage.getItem('idy-origin')||'null');if(o&&o.lat){ui.drive.q=o.label||'';setTimeout(()=>route(o),300)}}catch(e){}
+
 function vHome(c){
   const I=D.info,photos=Array.isArray(I.photos)?I.photos:[],hero=photos.find(p=>p.role==='hero'),peaks=photos.find(p=>p.role==='directions');
   const gal=photos.filter(p=>p.role==='gallery');
   const maps=I.address?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(I.address):'';
-  const P=L('plan'),days=DAYS.filter(d=>P.some(e=>e.day===d));
+  const P=L('plan').filter(e=>!e.hidden),days=DAYS.filter(d=>P.some(e=>e.day===d));
+  if(!ui.day||!days.includes(ui.day))ui.day=days.includes('Fri')?'Fri':days[0];
   const meals=L('food').filter(m=>!/^catering/i.test(m.meal||''));
   const bring=String(I.bring||'').split('\n').map(x=>x.trim()).filter(Boolean);
   let ticks={};try{ticks=JSON.parse(localStorage.getItem('idy-bring')||'{}')}catch(e){}
-  const flakes=ui.flakes||(ui.flakes=Array.from({length:46},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(9+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*20).toFixed(1)}s;opacity:${(.35+Math.random()*.5).toFixed(2)};transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join(''));
-  const wxDays=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="wxd"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<span class="hi">${d.hi}°</span> <span class="lo">${d.lo}°</span><small>${wxWord(d.code)}${d.pp!=null?` · ${d.pp}% precip`:''}${d.sn>0.05?` · ${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
-  const fri=(WX||[])[0];
-  return `<section class="g-hero">${hero?ph(hero.src,'photo','The Ranch gate'):'<div class="photo fallback"></div>'}<div class="shade"></div><div class="snow" aria-hidden="true">${flakes}</div>
-<div class="in"><p class="kicker">${esc(I.dates||'')}</p><h1>${esc(I.headline||I.title||'Idyllwild Shabbaton')}</h1>
-<p class="when">${esc(I.house||'Idyllwild')}${I.address?' · '+esc(I.address.split(',').slice(1).join(',').trim()||I.address):''}</p>
-<div class="cdrow" aria-label="Countdown to candle lighting"><div class="cdb"><b id="cdD">–</b><span>days</span></div><div class="cdb"><b id="cdH">–</b><span>hours</span></div><div class="cdb"><b id="cdM">–</b><span>minutes</span></div><div class="cdb cdl"><span>until candle lighting</span><b class="sm">${esc((I.candle||'').split('(')[0].trim())}</b></div></div>
-<div class="ctas"><div class="menu"><button class="btn" data-act="cal" aria-expanded="${!!ui.cal}">Add to calendar</button>${ui.cal?`<div class="menu-list"><button data-act="ics">Apple or Outlook calendar</button><a href="${esc(gcal())}" target="_blank" rel="noopener">Google Calendar</a></div>`:''}</div>
-${maps?`<a class="btn light" href="${esc(maps)}" target="_blank" rel="noopener">Get directions</a>`:''}<button class="btn light" data-act="go" data-v="plan">See the weekend</button></div></div></section>
-<nav class="jump" aria-label="Sections"><div class="wrap">${[['plan','The weekend'],['there','Getting there'],['wx','Weather'],['shabbat','Shabbat & Chanukah'],['food','Food'],['ranch','The Ranch'],['pack','What to bring']].map(([k,l])=>`<button data-act="go" data-v="${k}">${l}</button>`).join('')}</div></nav>
-<div class="wrap g-body">
-<div class="g-strip">
-<div class="fact"><small>Arrive by</small><b>${esc(I.arriveBy)||'TBD'}</b></div>
-<div class="fact"><small>Candle lighting</small><b>${esc((I.candle||'TBD').replace(/^Fri\s*/,'Fri '))}</b></div>
-<div class="fact"><small>Havdalah</small><b>${esc(I.havdalah)||'TBD'}</b></div>
-<div class="fact"><small>Friday up there</small><b>${fri?`${fri.hi}° / ${fri.lo}° · ${wxWord(fri.code)}`:WXerr?'See forecast':'Loading…'}</b></div>
+  const packed=bring.filter((b,i)=>ticks[i]).length;
+  const flakes=ui.flakes||(ui.flakes=Array.from({length:28},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(12+Math.random()*14).toFixed(1)}s;animation-delay:-${(Math.random()*24).toFixed(1)}s;opacity:${(.3+Math.random()*.4).toFixed(2)};transform:scale(${(.5+Math.random()*.8).toFixed(2)})"></i>`).join(''));
+  const fri=(WX||[])[0],candleT=(I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim(),havT=(I.havdalah||'').replace(/^Sat\s*/,'');
+  const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
+  const dd=ui.drive||{};
+  const navs=[['drive','Plan your drive'],['plan','The weekend'],['wx','Weather'],['there','Getting there'],['food','Food'],...(gal.length?[['ranch','The Ranch']]:[]),['pack','What to bring']];
+  return `<div class="gp">
+<section class="h2o">${hero?ph(hero.src,'photo','The Ranch'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
+<div class="wrap"><span class="eyebrow">${esc(I.dates||'')}</span>
+<h1>${esc(I.headline||I.title||'Idyllwild Shabbaton')}</h1>
+<p class="sub">${esc(I.house||'Idyllwild')}, Idyllwild. Chanukah begins Friday night.</p>
+<div class="cd2" aria-label="Countdown to candle lighting"><div class="u"><b id="cdD">–</b><span>days</span></div><div class="u"><b id="cdH">–</b><span>hours</span></div><div class="u"><b id="cdM">–</b><span>min</span></div><div class="lbl2">until candle lighting<br><b>${esc(candleT)} Friday</b></div></div>
+<div class="cta2"><button class="btn" data-act="go" data-v="drive">Plan your drive</button>
+<div class="menu"><button class="btn glass" data-act="cal" aria-expanded="${!!ui.cal}">Add to calendar</button>${ui.cal?`<div class="menu-list"><button data-act="ics">Apple or Outlook calendar</button><a href="${esc(gcal())}" target="_blank" rel="noopener">Google Calendar</a></div>`:''}</div>
+${maps?`<a class="btn glass" href="${esc(maps)}" target="_blank" rel="noopener">Directions</a>`:''}</div></div></section>
+<nav class="jump2" aria-label="Sections"><div class="wrap">${navs.map(([k,l])=>`<button data-act="go" data-v="${k}" data-nav="${k}">${l}</button>`).join('')}</div></nav>
+<div class="wrap">
+<div class="facts2">
+<div class="card fct"><span class="ic">${ico('car')}</span><div><small>Arrive by</small><b>${esc(I.arriveBy)||'TBD'}</b></div></div>
+<div class="card fct"><span class="ic">${ico('candle')}</span><div><small>Candle lighting</small><b>Fri ${esc(candleT)||'TBD'}</b></div></div>
+<div class="card fct"><span class="ic">${ico('stars')}</span><div><small>Havdalah</small><b>Sat ${esc(havT)||'TBD'}</b></div></div>
+<div class="card fct"><span class="ic">${ico('cloud')}</span><div><small>Friday up there</small><b>${fri?`${fri.hi}° / ${fri.lo}°, ${wxWord(fri.code).toLowerCase()}`:WXerr?'See forecast':'Loading…'}</b></div></div>
 </div>
 
-<section id="sec-plan" class="g-sec"><h2>The weekend</h2>
-<div class="days">${days.map(d=>`<div class="dayc"><div class="dayh"><b>${DAYFULL[d][0]}</b><span>${DAYFULL[d][1]}</span></div>${P.filter(e=>e.day===d).map(e=>`<div class="ev4"><span class="tm">${esc(e.time)||'&nbsp;'}</span><div><b>${esc(e.title)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div></div>`).join('')}</div>`).join('')||'<p class="empty">Schedule coming soon.</p>'}</div></section>
+<section class="sec" id="sec-drive"><h2>Plan your drive</h2><p class="lead">Shabbat starts at ${esc(candleT)} on Friday and there's no driving after that, or up the mountain in the dark. Enter where you're leaving from.</p>
+<div class="card drive"><div class="l"><label for="addrIn" style="font-weight:600">Where are you driving from?</label>
+<div class="addr2"><input id="addrIn" type="text" autocomplete="street-address" placeholder="Street address or city" value="${esc(dd.q||'')}" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" hidden></div></div>
+<button class="linky" data-act="geo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Use my current location</button>
+<p class="lead" style="margin:10px 0 0;font-size:15px">Your address stays on your phone. It's only used to work out the route.</p></div>
+${driveHTML().replace('<div class="r','<div id="driveR" class="r')}</div></section>
 
-<section id="sec-there" class="g-sec there"><div class="there-img">${peaks?ph(peaks.src,'','Mountains above Idyllwild'):''}</div><div class="there-txt">
-<h2>Getting there</h2><p class="addr"><b>${esc(I.house||'')}</b><br>${I.address?esc(I.address):'Address coming soon'}</p>
+<section class="sec" id="sec-plan"><h2>The weekend</h2><p class="lead">Tap a day to see the plan.</p>
+<div class="daytabs" role="tablist">${days.map(d=>`<button role="tab" aria-selected="${ui.day===d}" data-act="day" data-v="${d}">${DAYFULL[d][0]}<span>${DAYFULL[d][1]}</span></button>`).join('')}</div>
+<div class="card tl2">${P.filter(e=>e.day===ui.day).map(e=>`<div class="row ${/candle|havdalah|shabbat/i.test(e.title)?'key':''}"><span class="tm">${esc(e.time)||''}</span><span class="dot"></span><div><b>${esc(e.title)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div></div>`).join('')||'<p class="lead" style="padding:16px 0">Nothing planned yet.</p>'}</div></section>
+
+<section class="sec" id="sec-wx"><div class="two2">
+<div class="card pad2"><h2>Weather</h2><p class="lead" style="margin:0">Idyllwild sits at 5,400 feet, so nights are cold.</p>${WX?`<div class="wx2">${wx}</div>`:`<p class="lead">${WXerr?"The forecast isn't available right now.":'Loading the forecast…'}</p>`}</div>
+<div class="card pad2" id="sec-shabbat"><h2>Shabbat &amp; Chanukah</h2><div class="shab2">${menorah(1)}<p class="lead" style="margin:0">Chanukah begins Friday night. Light the menorah before the Shabbat candles, with candles or oil that last past nightfall.</p></div>
+<div class="tm2"><div><small>Candle lighting · Fri</small><b>${esc(candleT)||'TBD'}</b></div><div><small>Havdalah · Sat</small><b>${esc(havT)||'TBD'}</b></div></div>
+<p class="lead" style="margin:0;font-size:15px">Saturday night it's two candles after Havdalah.</p></div></div></section>
+
+<section class="sec" id="sec-there"><div class="card there2">${peaks?ph(peaks.src,'','Mountains above Idyllwild'):'<div></div>'}<div class="txt"><h2>Getting there</h2>
+<p style="margin:0 0 4px;font-weight:700">${esc(I.house||'')}</p><p style="margin:0 0 16px">${I.address?esc(I.address):'Address coming soon'}</p>
 ${maps?`<a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}
-${I.leaveBy?`<p class="callout">${esc(I.leaveBy)}</p>`:''}${I.route?`<p>${esc(I.route)}</p>`:''}${I.parking?`<p class="muted">Parking: ${esc(I.parking)}</p>`:''}
-<p class="muted">Rain or snow on the mountain? Check road conditions on <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you leave.</p></div></section>
+${I.leaveBy?`<div class="note2">${esc(I.leaveBy)}</div>`:''}${I.route?`<p style="margin:0 0 10px">${esc(I.route)}</p>`:''}${I.parking?`<p style="margin:0 0 10px">Parking: ${esc(I.parking)}</p>`:''}
+<p class="lead" style="margin:0;font-size:15px">Rain or snow? Check road conditions on <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you leave.</p></div></div></section>
 
-<div class="g-grid">
-<section id="sec-wx" class="g-card"><h2>Weather in Idyllwild</h2>${WX?`<div class="wx">${wxDays}</div><p class="muted" style="margin:10px 0 0">Forecast from Open-Meteo. It gets cold at night, so bring layers.</p>`:`<p class="muted">${WXerr?"The forecast isn't available right now.":'Loading the forecast…'}</p>`}</section>
-<section id="sec-shabbat" class="g-card shab"><h2>Shabbat &amp; Chanukah</h2>${menorah(1)}
-<div class="times"><div><small>Candle lighting · Fri</small><b>${esc((I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim()||'TBD')}</b></div><div><small>Havdalah · Sat</small><b>${esc((I.havdalah||'').replace(/^Sat\s*/,'')||'TBD')}</b></div></div>
-<p class="muted" style="margin:0">Chanukah starts Friday night. Light the menorah before the Shabbat candles, with candles or oil that last past nightfall. Saturday night it's two candles after Havdalah.</p></section>
+<section class="sec" id="sec-food"><h2>On the menu</h2><p class="lead">What we're eating all weekend.</p><div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div></section>
+
+${gal.length?`<section class="sec" id="sec-ranch"><h2>The Ranch</h2><p class="lead">Where we're staying.</p><div class="gal2 n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="g${i}" data-act="lb" data-v="${i}" tabindex="0" role="button" aria-label="View ${esc(p.caption||'photo')}">${ph(p.src,'',p.caption||'The Ranch')}${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:''}
+
+<section class="sec" id="sec-pack"><div class="card pack2"><h2>What to bring</h2><p class="lead" style="margin:0">${packed} of ${bring.length} packed. Your checklist saves on this phone.</p><div class="prog"><i style="width:${bring.length?packed/bring.length*100:0}%"></i></div>
+<div class="plist">${bring.map((b,i)=>`<label><input type="checkbox" data-bring="${i}" ${ticks[i]?'checked':''}><span>${esc(b)}</span></label>`).join('')}</div></div></section>
 </div>
-
-<section id="sec-food" class="g-sec"><h2>On the menu</h2><div class="meals">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="meal2"><b>${esc(m.meal)}</b><small>${esc(m.when)}</small>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted" style="margin:8px 0 0">Details coming soon</p>'}</div>`}).join('')||'<p class="empty">Menu coming soon.</p>'}</div></section>
-
-${gal.length?`<section id="sec-ranch" class="g-sec"><h2>The Ranch</h2><div class="gal n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="gi gi${i}">${ph(p.src,'',p.caption||'The Ranch')}${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:''}
-
-<section id="sec-pack" class="g-card" style="margin-top:22px"><h2>What to bring</h2><p class="muted" style="margin:-4px 0 10px">Tick things off as you pack. It's saved on your phone.</p>
-<div class="bring2">${bring.map((b,i)=>`<label><input type="checkbox" data-bring="${i}" ${ticks[i]?'checked':''}><span>${esc(b)}</span></label>`).join('')||'<p class="empty">List coming soon.</p>'}</div></section>
-<footer class="g-foot">See you on the mountain.</footer></div>`;
+<footer class="foot2"><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
+${ui.lb!=null&&gal[ui.lb]?`<div class="lb" data-act="lbx" role="dialog" aria-label="Photo">${ph(gal[ui.lb].src,'',gal[ui.lb].caption||'')}<button data-act="lbx" aria-label="Close">×</button></div>`:''}
+</div>`;
 }
 function calTimes(){const f=s=>String(s||'').replace(/[-:]/g,'').slice(0,13)+'00';return [f(D.info.calStart||'2026-12-04T15:30'),f(D.info.calEnd||'2026-12-06T12:00')]}
-function gcal(){const I=D.info,[a,b]=calTimes();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(I.headline||I.title||'Idyllwild Shabbaton')+'&dates='+a+'/'+b+'&ctz=America/Los_Angeles&location='+encodeURIComponent(I.address||'Idyllwild, CA')+'&details='+encodeURIComponent('Trip page: '+location.origin+'/idyllwild')}
+function gcal(){const I=D.info,[a,b]=calTimes();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(I.headline||I.title||'Idyllwild Shabbaton')+'&dates='+a+'/'+b+'&ctz=America/Los_Angeles&location='+encodeURIComponent(I.address||'Idyllwild, CA')+'&details='+encodeURIComponent('Trip page: '+location.origin+'/idyllwild/')}
 function ics(){const I=D.info,[a,b]=calTimes(),x=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
-  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zemirots//Idyllwild//EN','BEGIN:VEVENT','UID:idyllwild-shabbaton-'+a+'@zemirots.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+a,'DTEND;TZID=America/Los_Angeles:'+b,'SUMMARY:'+x(I.headline||I.title),'LOCATION:'+x(I.address||'Idyllwild, CA'),'DESCRIPTION:'+x('Trip page: '+location.origin+'/idyllwild'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zemirots//Idyllwild//EN','BEGIN:VEVENT','UID:idyllwild-shabbaton-'+a+'@zemirots.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+a,'DTEND;TZID=America/Los_Angeles:'+b,'SUMMARY:'+x(I.headline||I.title),'LOCATION:'+x(I.address||'Idyllwild, CA'),'DESCRIPTION:'+x('Trip page: '+location.origin+'/idyllwild/'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download='idyllwild-shabbaton.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1000)}
 
 const ADMIN={overview:vOverview,people:vPeople,money:vMoney,food:vFood,plan:vPlan,todo:vTodo,rides:vRides,guestpage:vGuestPage};
@@ -515,6 +613,7 @@ const tab=()=>{let h=location.hash.slice(1);if(h==='lock'){lock();return 'home'}
 function render(){
   const a=document.activeElement,key=a&&a.dataset&&a.dataset.f?[a.dataset.s,a.dataset.i,a.dataset.f]:null;
   let sel=null;try{sel=key&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null}catch(e){}
+  const addrFocus=document.activeElement&&document.activeElement.id==='addrIn'?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
   const c=calc(),t=tab(),openD=[...view.querySelectorAll('details[open][data-d]')].map(d=>d.dataset.d);
   view.innerHTML=TABS[t](c);
   openD.forEach(k=>{const d=view.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
@@ -526,6 +625,8 @@ function render(){
   $('meta').textContent=[D.info.dates,D.info.house].filter(Boolean).join(' · ');
   document.title=D.info.title||'Idyllwild Shabbaton';
   if(key){const el=view.querySelector(`[data-s="${key[0]}"][data-i="${CSS.escape(key[1])}"][data-f="${key[2]}"]`);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
+  if(addrFocus){const a=$('addrIn');if(a){a.focus({preventScroll:true});try{a.setSelectionRange(addrFocus[0],addrFocus[1])}catch(e){}}}
+  watchNav();
   tick();
 }
 function tick(){
@@ -592,6 +693,10 @@ view.addEventListener('click',async e=>{
   if(a==='cal'){ui.cal=!ui.cal;render();return}
   if(a==='ics'){ui.cal=false;ics();render();return}
   if(a==='home'){location.hash='home';return}
+  if(a==='day'){ui.day=b.dataset.v;render();return}
+  if(a==='lb'){ui.lb=+b.dataset.v;render();return}
+  if(a==='lbx'){ui.lb=null;render();return}
+  if(a==='geo'){if(!navigator.geolocation){ui.drive.err='Location isn\'t available on this device.';paintDrive();return}ui.drive.loading=true;paintDrive();navigator.geolocation.getCurrentPosition(p=>{const o={lat:p.coords.latitude,lon:p.coords.longitude,label:'My location',short:'your location'};ui.drive.q='My location';const i=$('addrIn');if(i)i.value='My location';route(o)},()=>{ui.drive.loading=false;ui.drive.err='Location was blocked. Type your address instead.';paintDrive()},{timeout:10000});return}
   if(a==='go'){const el=document.getElementById('sec-'+b.dataset.v);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
   if(a==='phdel'&&unlocked){remember('info','Removed photo');D.info.photos=(D.info.photos||[]).filter(p=>p.id!==b.dataset.v);touch('info');render();return}
   if(a==='hide'){ui.hideDone=!ui.hideDone;render();return}
@@ -625,10 +730,21 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
 render();
 load(true).then(loadWx);
 $('corner').addEventListener('click',()=>{location.hash='admin'});
+view.addEventListener('input',e=>{if(e.target.id!=='addrIn')return;ui.drive.q=e.target.value;clearTimeout(sgT);sgT=setTimeout(()=>suggest(e.target.value),320)});
+view.addEventListener('keydown',e=>{if(e.target.id==='addrIn'&&e.key==='Enter'){e.preventDefault();const s=ui.drive.sugg||[];if(s[0]){pick(0)}else if(e.target.value.trim().length>2){suggest(e.target.value).then(()=>{if((ui.drive.sugg||[])[0])pick(0)})}}
+  if(e.target.id==='addrIn'&&e.key==='ArrowDown'){const f=document.querySelector('#sugg button');if(f){e.preventDefault();f.focus()}}
+  if(e.target.matches&&e.target.matches('#sugg button')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const n=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;(n||$('addrIn')).focus()}
+  if(e.key==='Escape'){if(ui.lb!=null){ui.lb=null;render()}ui.drive.sugg=[];paintSugg()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-act="lb"]')){e.preventDefault();ui.lb=+e.target.dataset.v;render()}});
+function pick(i){const f=ui.drive.sugg[i];if(!f)return;ui.drive.q=f.label+(f.sub?', '+f.sub:'');const el=$('addrIn');if(el)el.value=ui.drive.q;route({lat:f.lat,lon:f.lon,label:ui.drive.q,short:f.short||f.label})}
+view.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)pick(+b.dataset.sg);else if(!e.target.closest('.addr2')&&(ui.drive.sugg||[]).length){ui.drive.sugg=[];paintSugg()}});
+var navObs=null;function watchNav(){if(navObs){navObs.disconnect();navObs=null}const btns=[...document.querySelectorAll('[data-nav]')];if(!btns.length||!('IntersectionObserver' in window))return;
+  navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=en.target.id.replace('sec-','');btns.forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}})},{rootMargin:'-45% 0px -50% 0px'});
+  btns.forEach(b=>{const el=document.getElementById('sec-'+b.dataset.nav);if(el)navObs.observe(el)})}
 document.addEventListener('click',e=>{if(ui.cal&&!e.target.closest('.menu')){ui.cal=false;render()}});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.ph'))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.closest('.ph'))e.preventDefault()});
-view.addEventListener('change',e=>{const c=e.target.closest('[data-bring]');if(!c)return;let t={};try{t=JSON.parse(localStorage.getItem('idy-bring')||'{}')}catch(x){}t[c.dataset.bring]=c.checked;try{localStorage.setItem('idy-bring',JSON.stringify(t))}catch(x){}});
+view.addEventListener('change',e=>{const c=e.target.closest('[data-bring]');if(!c)return;let t={};try{t=JSON.parse(localStorage.getItem('idy-bring')||'{}')}catch(x){}t[c.dataset.bring]=c.checked;try{localStorage.setItem('idy-bring',JSON.stringify(t))}catch(x){}render()});
 view.addEventListener('input',e=>{const el=e.target;if(!el.dataset.ph||!unlocked)return;const p=(D.info.photos||[]).find(x=>x.id===el.dataset.ph);if(!p)return;p[el.dataset.pf]=el.value;touch('info');if(el.tagName==='SELECT')render()});
 view.addEventListener('change',async e=>{if(e.target.id!=='photoIn'||!unlocked)return;const files=[...e.target.files];const msg=$('upMsg');D.info.photos=D.info.photos||[];
   for(const [i,f] of files.entries()){msg.textContent=`Uploading ${i+1} of ${files.length}…`;
