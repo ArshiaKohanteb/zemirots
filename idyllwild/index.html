@@ -147,8 +147,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:760px){.phrow{grid-template-columns:60px minmax(0,1fr) 36px}.phrow input{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}.h2o .ph.photo,.flame{animation:none}}
 /* ---- guest page (light, calm) ---- */
-body.guest{--g-bg:#f6f5f0;--g-card:#ffffff;--g-ink:#1e2a33;--g-mute:#66737d;--g-line:#e7e3d8;--g-pine:#2e5546;--g-pine-2:#3f6e5c;--g-amber:#a85f12;--g-gold:#f1b544;--g-soft:#eef1ea;background:var(--g-bg);color:var(--g-ink);color-scheme:light;font-size:17px;line-height:1.65}
-body.guest #banner{max-width:1100px}
+body.gmode{--g-bg:#f6f5f0;--g-card:#ffffff;--g-ink:#1e2a33;--g-mute:#66737d;--g-line:#e7e3d8;--g-pine:#2e5546;--g-pine-2:#3f6e5c;--g-amber:#a85f12;--g-gold:#f1b544;--g-soft:#eef1ea;background:var(--g-bg);color:var(--g-ink);color-scheme:light;font-size:17px;line-height:1.65}
+body.gmode #banner{max-width:1100px}
 .gp .wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
 .gp h2{font-family:'Zilla Slab',Georgia,serif;font-weight:600;font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0 0 6px;color:var(--g-ink)}
 .gp .lead{color:var(--g-mute);margin:0 0 22px;max-width:60ch}
@@ -160,8 +160,8 @@ body.guest #banner{max-width:1100px}
 .gp .btn:hover{filter:brightness(1.04)}
 .gp a{color:var(--g-pine)}
 /* hero */
-.h2o{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2b25}
-.h2o .ph.photo{position:absolute;inset:0;background-position:center 40%;animation:kb 30s ease-out both}
+.h2o{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2b25}
+.h2o .ph.photo{position:absolute;inset:0;background-position:center 55%;animation:kb 30s ease-out both}
 .h2o .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,18,.05) 0%,rgba(12,20,18,.15) 45%,rgba(12,20,18,.78) 100%)}
 .h2o .wrap{position:relative;width:100%;padding-bottom:clamp(30px,6vw,70px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:16px}
@@ -256,8 +256,8 @@ body.guest #banner{max-width:1100px}
 .plist input:checked+span{text-decoration:line-through;color:var(--g-mute)}
 .foot2{text-align:center;color:var(--g-mute);padding:56px 18px 70px;font-size:15px}
 .foot2 b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:26px;color:var(--g-ink);font-weight:600;margin-bottom:4px}
-body.guest #corner{background:#fff;border-color:var(--g-line);color:#9aa3a9}
-body.guest :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
+body.gmode #corner{background:#fff;border-color:var(--g-line);color:#9aa3a9}
+body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 @media(max-width:900px){.drive .r{border-radius:0 0 22px 22px}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.drive,.two2,.there2{grid-template-columns:minmax(0,1fr)}.there2 .ph{min-height:220px}}
 @media(max-width:600px){.tl2 .row{grid-template-columns:84px 16px minmax(0,1fr);gap:8px}.plist{grid-template-columns:minmax(0,1fr)}.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal2 .g0,.gal2.n2 .g1,.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2;grid-row:span 1}.cd2 .u{min-width:64px}.cd2 .lbl2{flex-basis:100%;padding:4px 0 0}.fct{padding:12px}.fct .ic{width:36px;height:36px}.fct b{font-size:15px}}
 
@@ -618,7 +618,7 @@ function render(){
   view.innerHTML=TABS[t](c);
   openD.forEach(k=>{const d=view.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
   document.querySelectorAll('nav a').forEach(x=>{if(x.getAttribute('href')==='#'+t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('guest',!adm);
+  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
   if(RO&&adm)view.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
   if(t==='pin'){const pi=view.querySelector('.pin');if(pi)pi.focus()}
   $('title').textContent=(D.info.title||'Idyllwild Shabbaton')+' · Admin';
