@@ -58,7 +58,7 @@ button.pill{cursor:pointer;color:var(--ink);font-family:inherit;min-height:34px}
 .chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px}.chk input{width:18px;height:18px;accent-color:var(--ember)}
 .rows>*{border-bottom:1px solid var(--line)}.rows>*:last-child{border-bottom:0}
 .guest{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto auto 70px 36px;grid-template-areas:"n s p d o x" "nt nt nt nt nt nt";gap:4px 10px;align-items:center;padding:8px 12px}
-.guest .nm{grid-area:n}.guest .seg{grid-area:s}.guest .cp{grid-area:p}.guest .cd2{grid-area:d}.guest .owe{grid-area:o}.guest .x{grid-area:x}.guest .nt{grid-area:nt}
+.guest .nm{grid-area:n}.guest .seg{grid-area:s}.guest .cp{grid-area:p}.guest .pd{grid-area:d}.guest .owe{grid-area:o}.guest .x{grid-area:x}.guest .nt{grid-area:nt}
 .guest .nt .f{height:34px;font-size:14px;border-color:transparent;background:transparent;color:var(--mute)}.guest .nt .f:focus,.guest .nt .f:hover{border-color:var(--line);background:var(--bg)}
 .guest.out .nm{text-decoration:line-through;opacity:.6}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -322,7 +322,7 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 @media(max-width:720px){
  header.band{padding:12px 16px 14px;padding-top:max(12px,env(safe-area-inset-top))}
  .hd{flex-wrap:nowrap;align-items:center;gap:10px}
- #title{font-size:20px;line-height:1.15}.meta{font-size:13px;margin-top:2px}
+ #title{font-size:18px;line-height:1.2}.meta{display:none}
  .cd{padding:6px 10px;border-radius:12px;flex:none}.cd b{font-size:16px}.cd span{font-size:11px;display:block}
  #nav{display:none!important}
  #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.08)}
@@ -346,7 +346,7 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
  .two,.grid{gap:12px}
  .pad{padding:14px}
  .pills.fl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}.pills.fl .pill{flex:none;min-height:38px}
- .guest{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n o x" "s cp cd" "nt nt nt";gap:4px 10px;padding:10px 12px}
+ .guest{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n o x" "s p d" "nt nt nt";gap:4px 10px;padding:10px 12px}
  .guest .seg{justify-self:start}.guest .seg button{height:36px;padding:0 11px}
  .guest .nm .f{font-size:17px;padding-left:4px}
  .guest .nt .f{padding-left:4px}
@@ -436,7 +436,7 @@ function vOverview(c){
 <div class="two">
  <div class="grid">
   <div class="card pad"><div class="head" style="margin-bottom:10px"><h3 style="margin:0">Waiting on payment</h3>${c.p?`<span class="pill">${usd(c.ven)} each</span>`:''}</div>
-   ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}">${esc(g.name)}<span>Paid ✓</span></button>`).join('')}</div><p class="note" style="margin-top:10px">Tap a name when their money comes in.</p>`:'<p class="empty" style="padding:8px 0">Everyone has paid.</p>'}
+   ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}">${esc(g.name)}<span>Mark paid</span></button>`).join('')}</div><p class="note" style="margin-top:10px">Tap a name when their money comes in.</p>`:'<p class="empty" style="padding:8px 0">Everyone has paid.</p>'}
    <div class="foot"><button class="btn" data-act="copy">Copy group chat update</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div>
   <div class="card pad"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">Next up</h3><a href="#todo" class="pill">All to-dos</a></div>
    <div class="rows">${open.length?open.map(t=>taskRow(t,true)).join(''):c.T.length?'<p class="empty">Everything on the list is done.</p>':'<p class="empty">No to-dos yet. <a href="#todo">Add one</a></p>'}</div></div>
@@ -462,7 +462,7 @@ function vPeople(c){
  <span class="nm">${inp('guests',g.id,'name',g.name,'bare aria-label="Name"')}</span>
  <div class="seg" role="group" aria-label="Status">${['in','maybe','out'].map(v=>`<button data-act="gstat" data-i="${esc(g.id)}" data-v="${v}" aria-pressed="${g.status===v}">${v==='in'?'In':v==='maybe'?'Maybe':'Out'}</button>`).join('')}</div>
  <label class="chk cp"><input type="checkbox" ${A('guests',g.id,'pays')} ${g.pays!==false?'checked':''}>Pays</label>
- <label class="chk cd2"><input type="checkbox" ${A('guests',g.id,'paid')} ${g.paid?'checked':''} ${g.pays===false?'disabled':''}>Paid</label>
+ <label class="chk pd"><input type="checkbox" ${A('guests',g.id,'paid')} ${g.paid?'checked':''} ${g.pays===false?'disabled':''}>Paid</label>
  <span class="owe ${g.paid?'paid':''}">${!c.counted(g)?'—':g.pays===false?'covered':g.paid?'✓ '+usd(c.ven):usd(c.ven)}</span>
  <button class="ib x needw" data-act="del" data-s="guests" data-i="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button>
  <span class="nt">${inp('guests',g.id,'note',g.note,'placeholder="Add a note" aria-label="Note"')}</span></div>`).join(''):(G.length?'<p class="empty">Nobody in this filter.</p>':'<p class="empty">No one yet. Add the first name above.</p>')}</div>`;
