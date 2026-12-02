@@ -342,12 +342,15 @@
 
     const ex = $("#extras");
     let extras = "";
-    if (data.video && data.video.length) extras += `<section class="extra"><h3>Watch</h3><div class="videos">${data.video.map((v) =>
-      `<button type="button" class="yt" data-yt="${esc(v.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg)" aria-label="Play video"><span>▶</span></button>`).join("")}</div></section>`;
+    if (data.video && data.video.length) extras += `<section class="extra extra-watch"><h3>Watch</h3>
+      <div class="videos${data.video.length > 1 ? " videos-many" : ""}">${data.video.map((v, i) =>
+      `<button type="button" class="yt" data-yt="${esc(v.yt)}" aria-label="Play video ${i + 1}">
+        <img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy">
+        <span class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>`).join("")}</div></section>`;
     if (data.info) extras += `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>`;
     ex.innerHTML = extras;
     $$(".yt", ex).forEach((b) => b.addEventListener("click", () => {
-      b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>`;
+      b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
     }));
   }
 
