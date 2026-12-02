@@ -157,3 +157,10 @@ lib.sort((a, b) => (a.tr || "").localeCompare(b.tr || "", "en", { sensitivity: "
 writeFileSync(join(OUT, "index.json"), JSON.stringify({ songs: [...index, ...lib], redirects }));
 const withheld = [...index, ...lib].filter((s) => s.wh).length;
 console.log(`${index.length} book songs, ${lib.length} library songs; words shown for ${index.length + lib.length - withheld}, withheld for ${withheld}`);
+
+// bump the cache key the site uses for assets/db, so browsers fetch the new data
+{
+  const p = join(ROOT, "assets", "data.js");
+  const v = new Date().toISOString().replace(/\D/g, "").slice(0, 12);
+  writeFileSync(p, readFileSync(p, "utf8").replace(/"dbVersion":"\d*"/, `"dbVersion":"${v}"`));
+}
