@@ -584,7 +584,7 @@ function vHome(c){
   const fri=(WX||[])[0],candleT=(I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim(),havT=(I.havdalah||'').replace(/^Sat\s*/,'');
   const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
   const dd=ui.drive||{};
-  const navs=[['vibe','The weekend'],['info','Essentials'],['drive','Getting there'],['plan','Schedule'],['food','Food'],...(gal.some(p=>!/creek|river|hero-ranch/i.test(p.src))?[['ranch','The Ranch']]:[])];
+  const navs=[['vibe','The weekend'],['info','Essentials'],['drive','Getting there'],...(gal.some(p=>!/creek|river|hero-ranch/i.test(p.src))?[['ranch','The Ranch']]:[])];
   const hl=String(I.headline||I.title||'Shabbat Chanukah').trim(),hw=hl.split(/\s+/),hlHTML=esc(hw[0])+(hw.length>1?`<em>${esc(hw.slice(1).join(' '))}</em>`:'');
   const going=L('guests').filter(g=>g.status==='in'),gn=going.length,gNames=going.map(g=>String(g.name||'').replace(/\s*\d+$/,'')).filter((n,i,a)=>n&&a.indexOf(n)===i);
   const river=photos.find(p=>/creek|river/i.test(p.src)),night=photos.find(p=>/hero-ranch/i.test(p.src))||photos.find(p=>/courtyard/i.test(p.src));
@@ -642,17 +642,6 @@ ${driveHTML().replace('<div class="r','<div id="driveR" class="r')}</div>
 ${maps?`<a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}
 ${I.parking?`<p style="margin:14px 0 0">Parking: ${esc(I.parking)}</p>`:''}
 <p class="lead" style="margin:14px 0 0;font-size:15px">Rain or snow? Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you go.</p></div></div>
-</div></section>
-
-<section class="zone z-plan" id="sec-plan"><div class="wrap">
-<span class="kick">Schedule</span><h2>Hour by hour</h2>
-<div class="daytabs" role="tablist">${days.map(d=>`<button role="tab" aria-selected="${ui.day===d}" data-act="day" data-v="${d}">${DAYFULL[d][0]}<span>${DAYFULL[d][1]}</span></button>`).join('')}</div>
-<div class="card tl2">${P.filter(e=>e.day===ui.day).map(e=>`<div class="row ${/candle|havdalah|shabbat|oneg|river|hookah/i.test(e.title)?'key':''}"><span class="tm">${esc(e.time)||''}</span><span class="dot"></span><div><b>${esc(e.title)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div></div>`).join('')||'<p class="lead" style="padding:16px 0">Nothing planned yet.</p>'}</div>
-</div></section>
-
-<section class="zone z-food" id="sec-food"><div class="wrap">
-<span class="kick">Food</span><h2>On the menu</h2>
-<div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div>
 </div></section>
 
 ${gal2.length?`<section class="zone z-ranch" id="sec-ranch"><div class="wrap"><span class="kick">Where we're staying</span><h2>${esc(I.house||'The Ranch')}</h2><div class="gal2 n${Math.min(gal2.length,4)}">${gal2.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></div></section>`:''}
