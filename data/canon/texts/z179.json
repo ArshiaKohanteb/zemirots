@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Psalms 42",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_42",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "כאיל תערג על אפיקי מים כן נפשי תערג אליך אלהים",
+   "צמאה נפשי לאלהים לאל חי מתי אבוא ואראה פני אלהים"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 42",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_42",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "As the hart panteth after the water brooks, so panteth my soul after Thee, O God.",
+   "My soul thirsteth for God, for the living God: 'When shall I come and appear before God?'"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Edot HaMizrach, Rosh Hodesh, Hallel",
+  "edition": " Shaliehsaboo Edition",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach%2C_Rosh_Hodesh%2C_Hallel",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "אוֹדְךָ כִּי עֲנִיתָנִי וַתְּהִי־לִי לִישׁוּעָה אוֹדְךָ כִּי עֲנִיתָנִי וַתְּהִי־לִי לִישׁוּעָה אֶבֶן מָאֲסוּ הַבּוֹנִים הָיְתָה לְרֹאשׁ פִּנָּה אֶבֶן מָאֲסוּ הַבּוֹנִים הָיְתָה לְרֹאשׁ פִּנָּה מֵאֵת יְהֹוָה הָיְתָה זֹּאת הִיא נִפְלָאת בְּעֵינֵינוּ מֵאֵת יְהֹוָה הָיְתָה זֹּאת הִיא נִפְלָאת בְּעֵינֵינוּ זֶה־הַיּוֹם עָשָׂה יְהֹוָה נָגִילָה וְנִשְׂמְחָה בוֹ זֶה־הַיּוֹם עָשָׂה יְהֹוָה נָגִילָה וְנִשְׂמְחָה בוֹ"
+  ]
+ },
+ "en": {
+  "ref": "Hallel",
+  "edition": "Sefaria Community Translation",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Hallel",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "I will thank You, since You answered me and You have become my salvation. The stone that was left by the builders has become the main cornerstone. From the Lord was this, it is wondrous in our eyes. This is the day of the Lord, let us exult and rejoice upon it. (Psalms 118:21-24)"
+  ]
+ }
+}

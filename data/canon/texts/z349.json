@@ -1,0 +1,29 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Reading from Sefer, Birkat HaTorah",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Torah_Reading%2C_Reading_from_Sefer%2C_Birkat_HaTorah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "בָּרְכוּ אֶת יְהֹוָה הַמְּבֹרָךְ:",
+   "בָּרוּךְ יְהֹוָה הַמְּבֹרָךְ לְעוֹלָם וָעֶד:",
+   "בָּרוּךְ אַתָּה יְהֹוָה אֱלֺהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים וְנָתַן לָנוּ אֶת תּוֹרָתוֹ: בָּרוּךְ אַתָּה יְהֹוָה נוֹתֵן הַתּוֹרָה:",
+   "בָּרוּךְ אַתָּה יְהֹוָה אֱלֺהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר נָתַן לָנוּ תּוֹרַת אֱמֶת וְחַיֵּי עוֹלָם נָטַע בְּתוֹכֵנוּ: בָּרוּךְ אַתָּה יְהֹוָה נוֹתֵן הַתּוֹרָה:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Reading from Sefer, Birkat HaTorah",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Torah_Reading%2C_Reading_from_Sefer%2C_Birkat_HaTorah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Blessed Adonoy, who is blessed.",
+   "The Congregation responds and the Kohein repeats:",
+   "Blessed is Adonoy, Who is blessed, forever and ever.",
+   "Blessed are You, Adonoy our God, King of the Universe, Who chose us from among all the peoples and gave us His Torah. Blessed are You, Adonoy, Giver of the Torah.",
+   "Blessed are You, Adonoy our God, King of the Universe Who gave us the Torah of truth, and implanted eternal life within us. Blessed are You, Adonoy, Giver of the Torah."
+  ]
+ }
+}

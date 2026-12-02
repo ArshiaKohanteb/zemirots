@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "הוֹדוּ לַיהוָֹה כִּי טוֹב כִּי לְעוֹלָם חַסְדּוֹ:",
+   "מִזְמוֹר לְתוֹדָה הָרִיעוּ לַיהוָֹה כָּל־הָאָרֶץ: עִבְדוּ אֶת יְהֹוָה בְּשִׂמְחָה בֹּאוּ לְפָנָיו בִּרְנָנָה: דְּעוּ כִּי־יְהֹוָה הוּא אֱלֹהִים הוּא עָשָׂנוּ וְלוֹ (וְלֹא) אֲנַחְנוּ עַמּוֹ וְצֹאן מַרְעִיתוֹ: בֹּאוּ שְׁעָרָיו בְּתוֹדָה חֲצֵרֹתָיו בִּתְהִלָּה הוֹדוּ לוֹ בָּרְכוּ שְׁמוֹ: כִּי־טוֹב יְהֹוָה לְעוֹלָם חַסְדּוֹ וְעַד־דֹּר וָדֹר אֱמוּנָתוֹ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "A psalm of thanksgiving: Shout for joy to Adonoy, everyone on earth. Serve Adony with joy, come before Him with exultation. Know that Adonoy is God, He has made us, and we are His, His people and the sheep of His pasturing. Enter His gates with thanksgiving, His courtyards with praise. Give thanks to Him, bless His Name for Adonoy is good, His loving kindness is eternal, and to every generation His faithfulness [extends.]"
+  ]
+ }
+}

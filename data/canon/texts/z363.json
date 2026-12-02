@@ -1,0 +1,36 @@
+{
+ "he": {
+  "ref": "Psalms 114",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_114",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "בצאת ישראל ממצרים בית יעקב מעם לעז",
+   "היתה יהודה לקדשו ישראל ממשלותיו",
+   "הים ראה וינס הירדן יסב לאחור",
+   "ההרים רקדו כאילים גבעות כבני צאן",
+   "מה לך הים כי תנוס הירדן תסב לאחור",
+   "ההרים תרקדו כאילים גבעות כבני צאן",
+   "מלפני אדון חולי ארץ מלפני אלוה יעקב",
+   "ההפכי הצור אגם מים חלמיש למעינו מים"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 114",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_114",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "When Israel came forth out of Egypt, The house of Jacob from a people of strange language;",
+   "Judah became His sanctuary, Israel His dominion.",
+   "The sea saw it, and fled; The Jordan turned backward.",
+   "The mountains skipped like rams, The hills like young sheep.",
+   "What aileth thee, O thou sea, that thou fleest? Thou Jordan, that thou turnest backward?",
+   "Ye mountains, that ye skip like rams; Ye hills, like young sheep?",
+   "Tremble, thou earth, at the presence of the Lord, At the presence of the God of Jacob;",
+   "Who turned the rock into a pool of water, The flint into a fountain of waters."
+  ]
+ }
+}

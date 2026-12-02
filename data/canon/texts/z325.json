@@ -1,0 +1,26 @@
+{
+ "he": {
+  "ref": "Shabbat Siddur Sefard Linear, Songs for Seudah Shelishis",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - HE",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Songs_for_Seudah_Shelishis",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "אֵלֶּה חָמְדָה לִבִּי",
+   "וְחוּסָה נָא וְאַל תִּתְעַלֵּם:"
+  ]
+ },
+ "en": {
+  "ref": "Shabbat Siddur Sefard Linear, Songs for Seudah Shelishis",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - EN",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Songs_for_Seudah_Shelishis",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "and please have pity",
+   "These my heart has desired,",
+   "please have pity and do not conceal Yourself.",
+   "Reveal Yourself, please"
+  ]
+ }
+}

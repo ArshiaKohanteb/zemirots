@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Amos 8",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Amos_8",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "הנה ימים באים נאם אדני יהוה והשלחתי רעב בארץ לא רעב ללחם ולא צמא למים כי אם לשמע את דברי יהוה"
+  ]
+ },
+ "en": {
+  "ref": "Amos 8",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Amos_8",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Behold, the days come, saith the Lord GOD, That I will send a famine in the land, Not a famine of bread, nor a thirst for water, But of hearing the words of the LORD."
+  ]
+ }
+}

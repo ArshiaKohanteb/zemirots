@@ -1,0 +1,39 @@
+{
+ "he": {
+  "ref": "Weekday Siddur Sefard Linear, Birkas Hamazon",
+  "edition": "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Weekday_Siddur_Sefard_Linear%2C_Birkas_Hamazon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "נַעַר הָיִיתִי גַם זָקַנְתִּי",
+   "וְלֺא רָאִיתִי",
+   "צַדִּיק נֶעֱזָב,",
+   "וְזַרְעוֹ מְבַקֵּשׁ לָחֶם:",
+   "יְהֹוָה עוֹז לְעַמּוֹ יִתֵּן,",
+   "יְהֹוָה יְבָרֵךְ אֶת עַמּוֹ בַּשָּׁלוֹם:"
+  ]
+ },
+ "en": {
+  "ref": "Shabbat Siddur Sefard Linear, Birchas Hamazon, Birchas Hamazon",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - EN",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Birchas_Hamazon%2C_Birchas_Hamazon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "When Adonoy brings about",
+   "You will bless Adonoy, your God,",
+   "nor humiliated",
+   "Adonoy, our God,",
+   "nor before us",
+   "Fear Adonoy, [you] His holy ones,",
+   "but those who seek Adonoy,",
+   "I was young and I have grown old,",
+   "yet I have never seen",
+   "a righteous man forsaken,",
+   "nor his children begging for bread.",
+   "Adonoy will give strength to His people,",
+   "Adonoy will bless His people with peace."
+  ]
+ }
+}

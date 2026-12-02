@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "רוֹמְמוּ יְהֹוָה אֱלֹהֵינוּ וְהִשְׁתַּחֲווּ לְהַר קָדְשׁוֹ כִּי קָדוֹשׁ יְהֹוָה אֱלֹהֵינוּ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Shacharit, Hodu",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_Hodu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Exalt Adonoy, our God, and prostrate yourselves at His footstool. Holy is He! Exalt Adonoy, our God, and prostrate yourselves at His holy mountain, for Adonoy our God is holy."
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Berachot, Birkat HaMazon",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Berachot%2C_Birkat_HaMazon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "הָרַחֲמָן הוּא יִשְׁלַח לָנוּ אֶת־אֵלִיָּהוּ הַנָּבִיא זָכוּר לַטּוֹב, וִיבַשֶּׂר־לָנוּ בְּשׂוֹרוֹת טוֹבוֹת יְשׁוּעוֹת וְנֶחָמוֹת:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Berachot, Birkat HaMazon",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Berachot%2C_Birkat_HaMazon",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "May the Merciful One maintain us with honor.",
+   "The Merciful One will send us Elijah the prophet, who is remembered for good, who will announce to us good tidings, deliverances, and consolations."
+  ]
+ }
+}

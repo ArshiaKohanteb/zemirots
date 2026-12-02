@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Musaf LeShabbat, Amidah, Sanctity of the Day, For Shabbat",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Musaf_LeShabbat%2C_Amidah%2C_Sanctity_of_the_Day%2C_For_Shabbat",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "יִשמְחוּ בְמַלְכוּתְךָ שׁומְרֵי שַׁבָּת וְקורְאֵי ענֶג. עַם מְקַדְּשֵׁי שְׁבִיעִי. כֻּלָּם יִשבְּעוּ וְיִתְעַנְּגוּ מִטּוּבֶךָ. וּבַשְּׁבִיעִי רָצִיתָ בּו וְקִדַּשְׁתּו חֶמְדַּת יָמִים אותו קָרָאתָ. זֵכֶר לְמַעֲשה בְרֵאשִׁית:"
+  ]
+ },
+ "en": {
+  "ref": "Machzor Rosh Hashanah Ashkenaz, Musaf, First Day of Rosh Hashana, Amidah",
+  "edition": "The Metsudah Machzor. Metsudah Publications, New York -- en (paragraph ed.)",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz%2C_Musaf%2C_First_Day_of_Rosh_Hashana%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH000996925",
+  "segments": [
+   "(They will rejoice in Your Kingship— those who preserve the Sabbath— and call it a delight. The people who sanctify the seventh [day] will all be satisfied and delighted with Your goodness. And the seventh [day]— You took pleasure in it, and You hallowed it. “Most desirable of days,” You called it—",
+   "a commemoration of the work of creation.)"
+  ]
+ }
+}

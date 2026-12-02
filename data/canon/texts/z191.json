@@ -1,0 +1,46 @@
+{
+ "he": {
+  "ref": "Psalms 96",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_96",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "שירו ליהוה שיר חדש שירו ליהוה כל הארץ",
+   "שירו ליהוה ברכו שמו בשרו מיום ליום ישועתו",
+   "ספרו בגוים כבודו בכל העמים נפלאותיו",
+   "כי גדול יהוה ומהלל מאד נורא הוא על כל אלהים",
+   "כי כל אלהי העמים אלילים ויהוה שמים עשה",
+   "הוד והדר לפניו עז ותפארת במקדשו",
+   "הבו ליהוה משפחות עמים הבו ליהוה כבוד ועז",
+   "הבו ליהוה כבוד שמו שאו מנחה ובאו לחצרותיו",
+   "השתחוו ליהוה בהדרת קדש חילו מפניו כל הארץ",
+   "אמרו בגוים יהוה מלך אף תכון תבל בל תמוט ידין עמים במישרים",
+   "ישמחו השמים ותגל הארץ ירעם הים ומלאו",
+   "יעלז שדי וכל אשר בו אז ירננו כל עצי יער",
+   "לפני יהוה כי בא כי בא לשפט הארץ ישפט תבל בצדק ועמים באמונתו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 96",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_96",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "O sing unto the LORD a new song; Sing unto the LORD, all the earth.",
+   "Sing unto the LORD, bless His name; Proclaim His salvation from day to day.",
+   "Declare His glory among the nations, His marvellous works among all the peoples.",
+   "For great is the LORD, and highly to be praised; He is to be feared above all gods. .",
+   "For all the gods of the peoples are things of nought; But the LORD made the heavens.",
+   "Honour and majesty are before Him; Strength and beauty are in His sanctuary.",
+   "Ascribe unto the LORD, ye kindreds of the peoples, Ascribe unto the LORD glory and strength.",
+   "Ascribe unto the LORD the glory due unto His name; Bring an offering, and come into His courts.",
+   "O worship the LORD in the beauty of holiness; Tremble before Him, all the earth.",
+   "Say among the nations: 'The LORD reigneth.' The world also is established that it cannot be moved; He will judge the peoples with equity.",
+   "Let the heavens be glad, and let the earth rejoice; Let the sea roar, and the fulness thereof;",
+   "Let the field exult; and all that is therein; Then shall all the trees of the wood sing for joy;",
+   "Before the LORD, for He is come; For He is come to judge the earth; He will judge the world with righteousness, And the peoples in His faithfulness."
+  ]
+ }
+}

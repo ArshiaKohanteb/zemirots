@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Post_Amidah%2C_Avinu_Malkenu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "אָבִינוּ מַלְכֵּנוּ תְּהֵא הַשָּׁעָה הַזֹּאת שְׁעַת רַחֲמִים וְעֵת רָצוֹן מִלְּפָנֶיךָ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Amidah, Avinu Malkenu",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Post_Amidah%2C_Avinu_Malkenu",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Our Father, Our King! let this hour be an hour of compassion and a time of favor before You."
+  ]
+ }
+}

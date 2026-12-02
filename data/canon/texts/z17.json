@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Psalms 133",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_133",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "שיר המעלות לדוד הנה מה טוב ומה נעים שבת אחים גם יחד"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 133",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_133",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "A Song of Ascents; of David. Behold, how good and how pleasant it is For brethren to dwell together in unity!"
+  ]
+ }
+}

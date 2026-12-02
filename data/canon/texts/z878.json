@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Proverbs 1",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Proverbs_1",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "שמע בני מוסר אביך ואל תטש תורת אמך"
+  ]
+ },
+ "en": {
+  "ref": "Proverbs 1",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Proverbs_1",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Hear, my son, the instruction of thy father, And forsake not the teaching of thy mother;"
+  ]
+ }
+}

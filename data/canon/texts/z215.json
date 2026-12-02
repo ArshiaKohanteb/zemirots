@@ -1,0 +1,24 @@
+{
+ "he": {
+  "ref": "Ecclesiastes 3",
+  "edition": "Tanach with Ta'amei Hamikra",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Ecclesiastes_3",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "לַכֹּל זְמָן וְעֵת לְכָל־חֵפֶץ תַּחַת הַשָּׁמָיִם (ס)",
+   "עֵת לֶאֱהֹב וְעֵת לִשְׂנֹא עֵת מִלְחָמָה וְעֵת שָׁלוֹם (ס)"
+  ]
+ },
+ "en": {
+  "ref": "Ecclesiastes 3",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Ecclesiastes_3",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "To every thing there is a season, and a time to every purpose under the heaven:",
+   "A time to love, and a time to hate; A time for war, and a time for peace."
+  ]
+ }
+}

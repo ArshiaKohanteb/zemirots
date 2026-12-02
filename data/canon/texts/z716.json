@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Song of Songs 2",
+  "edition": "Tanach with Ta'amei Hamikra",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Song_of_Songs_2",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "כְּתַפּוּחַ בַּעֲצֵי הַיַּעַר כֵּן דּוֹדִי בֵּין הַבָּנִים בְּצִלּוֹ חִמַּדְתִּי וְיָשַׁבְתִּי וּפִרְיוֹ מָתוֹק לְחִכִּי"
+  ]
+ },
+ "en": {
+  "ref": "Song of Songs 2",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Song_of_Songs_2",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "As an apple-tree among the trees of the wood, So is my beloved among the sons. Under its shadow I delighted to sit, And its fruit was sweet to my taste."
+  ]
+ }
+}

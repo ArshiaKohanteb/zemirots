@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Weekday Siddur Sefard Linear, The Morning Prayers, Shemoneh Esrei",
+  "edition": "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Weekday_Siddur_Sefard_Linear%2C_The_Morning_Prayers%2C_Shemoneh_Esrei",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "אֱלֹהַי נְצוֹר לְשׁוֹנִי מֵרָע"
+  ]
+ },
+ "en": {
+  "ref": "Shabbat Siddur Sefard Linear, Maariv Service for the Conclusion of Shabbos, Amidah",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - EN",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Maariv_Service_for_the_Conclusion_of_Shabbos%2C_Amidah",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "My God, guard my tongue from evil",
+   "my God in Whom I trust."
+  ]
+ }
+}

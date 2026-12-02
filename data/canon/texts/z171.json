@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Song of Songs 5",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Song_of_Songs_5",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "אני ישנה ולבי ער קול דודי דופק פתחי לי אחתי רעיתי יונתי תמתי שראשי נמלא טל קוצותי רסיסי לילה"
+  ]
+ },
+ "en": {
+  "ref": "Song of Songs 5",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Song_of_Songs_5",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "I sleep, but my heart waketh; Hark! my beloved knocketh: ‘Open to me, my sister, my love, my dove, my undefiled; For my head is filled with dew, My locks with the drops of the night.’"
+  ]
+ }
+}

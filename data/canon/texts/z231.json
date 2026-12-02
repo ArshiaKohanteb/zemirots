@@ -1,0 +1,47 @@
+{
+ "he": {
+  "ref": "Weekday Siddur Sefard Linear, The Morning Prayers, Psalm of the Day",
+  "edition": "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Weekday_Siddur_Sefard_Linear%2C_The_Morning_Prayers%2C_Psalm_of_the_Day",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "יְהֹוָה",
+   "מִקֹּלוֹת מַיִם רַבִּים",
+   "אַדִּירִים מִשְׁבְּרֵי יָם",
+   "אַדִּיר בַּמָּרוֹם יְהֹוָה:",
+   "עֵדֹתֶיךָ נֶאֶמְנוּ מְאֹד",
+   "לְבֵיתְךָ נָאֲוָה קֹדֶשׁ",
+   "יְהֹוָה לְאֹרֶךְ יָמִים:"
+  ]
+ },
+ "en": {
+  "ref": "Machzor Rosh Hashanah Ashkenaz Linear, Musaf, Second Day of Rosh Hashana, Song of the Day",
+  "edition": "The Metsudah Machzor. Metsudah Publications, New York -- en",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz_Linear%2C_Musaf%2C_Second_Day_of_Rosh_Hashana%2C_Song_of_the_Day",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH000996925",
+  "segments": [
+   "and in the lifetime",
+   "and life",
+   "the earth is Adonoy’s",
+   "Adonoy Tzevaos,",
+   "Adonoy—",
+   "Adonoy has begun His reign",
+   "Adonoy clothed Himself,",
+   "More than the roar of many waters,",
+   "mightier than the breakers of the sea,",
+   "mighty on high are You “Adonoy.”",
+   "Your testimonies are extremely faithful;",
+   "holiness is becoming to Your House,",
+   "Adonoy,—for the length of days.",
+   "and in the lifetime",
+   "and life",
+   "Adonoy is the strength of my life,",
+   "You have been my help;",
+   "Adonoy will gather me up.",
+   "the goodness of Adonoy",
+   "in the land of living."
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "he": {
+  "ref": "Siddur Ashkenaz, Shabbat, Shacharit, Blessings of the Shema, First Blessing before Shema",
+  "edition": "Daat Siddur Ashkenaz",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Siddur_Ashkenaz%2C_Shabbat%2C_Shacharit%2C_Blessings_of_the_Shema%2C_First_Blessing_before_Shema",
+  "editionSource": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+  "segments": [
+   "אֶל בָּרוּךְ גְּדוֹל דֵּעָה.",
+   "הֵכִין וּפָעַל זָהֳרֵי חַמָּה.",
+   "טוֹב יָצַר כָּבוֹד לִשְׁמוֹ.",
+   "מְאוֹרוֹת נָתַן סְבִיבוֹת עֻזּוֹ.",
+   "פִּנּוֹת צְבָאָיו קְדושִׁים.",
+   "רוֹמְמֵי שַׁדַּי.",
+   "תָּמִיד מְסַפְּרִים כְּבוֹד אֶל וּקְדֻשָּׁתו:"
+  ]
+ },
+ "en": {
+  "ref": "Machzor Rosh Hashanah Ashkenaz, The Morning Prayers, First Day of Rosh Hashana, Yishtabach",
+  "edition": "The Metsudah Machzor. Metsudah Publications, New York -- en (paragraph ed.)",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz%2C_The_Morning_Prayers%2C_First_Day_of_Rosh_Hashana%2C_Yishtabach",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH000996925",
+  "segments": [
+   "The blessed Almighty, great in knowledge, prepared and made the rays of the sun. [The] Good [One] created [everything] for the glory of His Name: the luminaries He set around His strength (His throne). The chiefs of His hosts are holy beings, the exalters of Shadai continually recount the glory of the Almighty and His holiness."
+  ]
+ }
+}

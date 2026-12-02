@@ -1,0 +1,23 @@
+{
+ "he": {
+  "ref": "Siddur Sefard, Weekday Shacharit, For Monday & Thursday",
+  "edition": "The Metsudah siddur, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_For_Monday_&_Thursday",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "הַבֵּט מִשָּׁמַיִם וּרְאֵה כִּי הָיִינוּ לַעַג וָקֶלֶס בַּגּוֹיִם: נֶחְשַׁבְנוּ כַּצֹּאן לָטֶבַח יוּבָל, לַהֲרוֹג וּלְאַבֵּד וּלְמַכָּה וּלְחֶרְפָּה: וּבְכָל־זֹאת שִׁמְךָ לֺא שָׁכָחְנוּ נָא אַל־תִּשְׁכָּחֵנוּ:",
+   "וּבְכָל־זֹאת שִׁמְךָ לֺא שָׁכָחְנוּ נָא אַל תִּשְׁכָּחֵנוּ:"
+  ]
+ },
+ "en": {
+  "ref": "Siddur Sefard, Weekday Shacharit, For Monday & Thursday",
+  "edition": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Siddur_Sefard%2C_Weekday_Shacharit%2C_For_Monday_&_Thursday",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "Look from heaven and behold that we have become [an object] of scorn and derision among the nations; we are considered as the sheep led to the slaughter to be slain and destroyed, tortured and humiliated. And yet despite all this, we have not forgotten Your Name; please, do not forget us."
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+# build inputs that must never be published
+local/
+vendor-local/
+.cache/
+COPYRIGHT-AUDIT.md
+.DS_Store
+__pycache__/

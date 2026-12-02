@@ -1,0 +1,39 @@
+{
+ "he": {
+  "ref": "Weekday Siddur Sefard Linear, Prayer Before Retiring at Night",
+  "edition": "The Metsudah siddur: a new linear siddur with English translation by Avrohom Davis, 1981",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Weekday_Siddur_Sefard_Linear%2C_Prayer_Before_Retiring_at_Night",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "בְּיָדְךָ אַפְקִיד רוּחִי",
+   "וְהוּא אֵלִי וְחַי גּוֹאֲלִי.",
+   "וְצוּר חֶבְלִי בְּעֵת צָרָה:",
+   "וְהוּא נִסִּי וּמָנוֹס לִי.",
+   "מְנָת כּוֹסִי בְּיוֹם אֶקְרָא:",
+   "בְּיָדוֹ אַפְקִיד רוּחִי.",
+   "בְּעֵת אִישַׁן וְאָעִירָה:",
+   "וְעִם רוּחִי גְּוִיָּתִי.",
+   "יְהֹוָה לִי וְלֺא אִירָא:"
+  ]
+ },
+ "en": {
+  "ref": "Shabbat Siddur Sefard Linear, Prayer Before Retiring at Night",
+  "edition": "The Metsudah Siddur, Metsudah Publications, 1981 - EN",
+  "license": "CC-BY",
+  "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear%2C_Prayer_Before_Retiring_at_Night",
+  "editionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+  "segments": [
+   "(as it is written): For in His hand",
+   "In Your hand, I commit my spirit;",
+   "He is my God and my ever-living Redeemer,",
+   "the Rock of my destiny in times of distress.",
+   "He is my flag and my refuge;",
+   "He is the portion of my cup on the day I call.",
+   "Into His hand I entrust my spirit",
+   "[both] when I sleep and when I awaken.",
+   "And with my spirit my body [too],",
+   "Adonoy is with me, I shall not fear."
+  ]
+ }
+}

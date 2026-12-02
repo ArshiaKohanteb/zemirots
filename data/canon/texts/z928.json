@@ -1,0 +1,36 @@
+{
+ "he": {
+  "ref": "Psalms 130",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_130",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "שיר המעלות ממעמקים קראתיך יהוה",
+   "אדני שמעה בקולי תהיינה אזניך קשבות לקול תחנוני",
+   "אם עונות תשמר יה אדני מי יעמד",
+   "כי עמך הסליחה למען תורא",
+   "קויתי יהוה קותה נפשי ולדברו הוחלתי",
+   "נפשי לאדני משמרים לבקר שמרים לבקר",
+   "יחל ישראל אל יהוה כי עם יהוה החסד והרבה עמו פדות",
+   "והוא יפדה את ישראל מכל עונתיו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 130",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_130",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "A Song of Ascents. Out of the depths have I called Thee, O LORD.",
+   "Lord, hearken unto my voice; let Thine ears be attentive to the voice of my supplications.",
+   "If Thou, LORD, shouldest mark iniquities, O Lord, who could stand?",
+   "For with Thee there is forgiveness, that Thou mayest be feared.",
+   "I wait for the LORD, my soul doth wait, and in His word do I hope.",
+   "My soul waiteth for the Lord, more than watchmen for the morning; yea, more than watchmen for the morning.",
+   "O Israel, hope in the LORD; for with the LORD there is mercy, and with Him is plenteous redemption.",
+   "And He will redeem Israel from all his iniquities."
+  ]
+ }
+}

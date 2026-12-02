@@ -6,7 +6,7 @@ So instead of trusting the PDF's text strings we read every character with its
 position, put each vowel back on its letter, and order the letters
 right-to-left ourselves.
 
-    .venv/bin/python tools/booktext.py zemirot-book.pdf   ->  data/book-text.json
+    .venv/bin/python tools/booktext.py zemirot-book.pdf   ->  local/book-text.json (local only)
 
 Each song becomes a list of stanzas; each stanza a list of lines:
     {"he": "...", "lead": "first bold word or ''", "note": true?}   (Hebrew)
@@ -298,14 +298,14 @@ def _skeleton(w):
 
 
 def load_vocab():
-    """Pointed spellings of every word in the Zemirot Database, by bare letters."""
+    """Pointed spellings of words in our cleared public-domain / openly licensed
+    texts (data/canon/texts), keyed by bare letters."""
     import glob
     from collections import Counter, defaultdict
     seen = defaultdict(Counter)
-    base = os.path.join(ROOT, "data", "zemirotdb")
-    for f in glob.glob(os.path.join(base, "songs", "*.json")) + glob.glob(os.path.join(base, "baqashot", "songs", "*.json")):
+    for f in glob.glob(os.path.join(ROOT, "data", "canon", "texts", "*.json")):
         d = json.load(open(f, encoding="utf-8"))
-        for w in re.findall(r"[\u05D0-\u05EA\u0591-\u05C7]+", d.get("vocalizedHe") or d.get("hebrew") or ""):
+        for w in re.findall(r"[\u05D0-\u05EA\u0591-\u05C7]+", " ".join((d.get("he") or {}).get("segments", []))):
             if any("\u05B0" <= c <= "\u05BC" for c in w) and not _bad_word(w):
                 seen[_skeleton(w)][unicodedata.normalize("NFC", w)] += 1
     return {k: v.most_common(1)[0][0] for k, v in seen.items()}
@@ -412,10 +412,10 @@ def main():
         if s["section"] != "persian":
             stanzas = reflow(stanzas)
         out[s["id"]] = stanzas
-    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-    with open(os.path.join(ROOT, "data", "book-text.json"), "w", encoding="utf-8") as f:
+    os.makedirs(os.path.join(ROOT, "local"), exist_ok=True)
+    with open(os.path.join(ROOT, "local", "book-text.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f"text for {len(out)} songs -> data/book-text.json")
+    print(f"text for {len(out)} songs -> local/book-text.json")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+{
+  "_about": "Rules the rights pipeline applies. Change a value here and re-run tools/rights/build_rights.py and tools/songdb.mts.",
+  "allowedLicenses": ["Public Domain", "CC0", "CC-BY", "CC-BY-SA"],
+  "minCoverage": 0.85,
+  "shortPhraseMaxWords": 15,
+  "videos": "all-embeddable",
+  "_videosOptions": "\"all-embeddable\" keeps every video whose uploader allows embedding; \"official-only\" keeps only official and YouTube Topic channels.",
+  "bookTextPath": "local/book-text.json"
+}

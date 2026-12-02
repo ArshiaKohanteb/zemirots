@@ -1,0 +1,37 @@
+{
+ "he": {
+  "ref": "Selichot Edot HaMizrach",
+  "edition": "Selichot Edot HaMizrach - Torat Emet",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Selichot_Edot_HaMizrach",
+  "editionSource": "http://www.toratemetfreeware.com/online/f_01821.html",
+  "segments": [
+   "אֵל רַחוּם שִׁמְךָ.",
+   "אֵל חַנּוּן שִׁמְךָ.",
+   "(בעשרת ימי תשובה יש מוסיפים:) אֵל רַחוּם שְׁמָךְ. אֵל חַנּוּן שְׁמָךְ. רְאֵה בָּעֳנִי עַמָּךְ. רַחֵם עַל עוֹלָמָךְ:",
+   "אֵל אַדִּיר שְׁמָךְ. אֵל בָּרוּךְ שְׁמָךְ. אֵל גָּדוֹל שְׁמָךְ. אֵל דָּגוּל שְׁמָךְ: ראה:",
+   "אֵל הָדוּר שְׁמָךְ. אֵל וָתִיק שְׁמָךְ. אֵל זַכָּאי שְׁמָךְ. אֵל חוֹנֵן שְׁמָךְ: ראה:",
+   "אֵל טָהוֹר שְׁמָךְ. אֵל יָחִיד שְׁמָךְ. אֵל כַּבִּיר שְׁמָךְ. אֵל לָעַד שְׁמָךְ: ראה:",
+   "אֵל מֶלֶךְ שְׁמָךְ. אֵל נוֹרָא שְׁמָךְ. אֵל סוֹמֵךְ שְׁמָךְ. אֵל עוֹזֵר שְׁמָךְ: ראה:",
+   "אֵל פּוֹדֶה שְׁמָךְ. אֵל צַדִּיק שְׁמָךְ. אֵל קָדוֹשׁ שְׁמָךְ. אֵל רַחְמָן שְׁמָךְ: ראה:",
+   "אֵל שַׁדַּי שְׁמָךְ. אֵל שׁוֹמֵר שְׁמָךְ. אֵל תּוֹמֵךְ שְׁמָךְ. אֵל תָּמִים שְׁמָךְ: ראה:"
+  ]
+ },
+ "en": {
+  "ref": "Selichot Edot HaMizrach",
+  "edition": "Sefaria Edition 2020, Translated by Rabbi Francis Nataf",
+  "license": "CC0",
+  "url": "https://www.sefaria.org/Selichot_Edot_HaMizrach",
+  "editionSource": "https://www.sefaria.org",
+  "segments": [
+   "Our God in the heavens, see the poverty of Your people, Israel.",
+   "(On the Ten Days of Repentance, we add:) Merciful God is Your name, Gracious God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "Mighty God is Your name, Blessed God is Your name, Great God is Your name, Outstanding God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "Splendid God is Your name, Ancient God is Your name, Virtuous God is Your name, Clement God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "Pure God is Your name, Unique God is Your name, Powerful God is Your name, Everlasting God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "King God is Your name, Awesome God is Your name, Supporting God is Your name, Helping God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "Redeeming God is Your name, Righteous God is Your name, Holy God is Your name, Forbearing God is Your name; look at the poverty of Your people, have mercy upon Your world.",
+   "Omnipotent God is Your name, Protecting God is Your name, Sustaining God is Your name, Perfect God is Your name; look at the poverty of Your people, have mercy upon Your world."
+  ]
+ }
+}

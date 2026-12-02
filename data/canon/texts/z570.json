@@ -1,0 +1,33 @@
+{
+ "he": {
+  "ref": "Psalms 55",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_55",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "פדה בשלום נפשי מקרב לי כי ברבים היו עמדי",
+   "ישמע אל ויענם וישב קדם סלה אשר אין חליפות למו ולא יראו אלהים",
+   "שלח ידיו בשלמיו חלל בריתו",
+   "חלקו מחמאת פיו וקרב לבו רכו דבריו משמן והמה פתחות",
+   "השלך על יהוה יהבך והוא יכלכלך לא יתן לעולם מוט לצדיק",
+   "ואתה אלהים תורדם לבאר שחת אנשי דמים ומרמה לא יחצו ימיהם ואני אבטח בך"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 55",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_55",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "As for me, I will call upon God; And the LORD shall save me.",
+   "He hath redeemed my soul in peace so that none came nigh me; For they were many that strove with me.",
+   "God shall hear, and humble them, even He that is enthroned of old, Selah, such as have no changes, and fear not God.",
+   "He hath put forth his hands against them that were at peace with him; He hath profaned his covenant.",
+   "Smoother than cream were the speeches of his mouth, But his heart was war; His words were softer than oil, Yet were they keen-edged swords.",
+   "Cast thy burden upon the LORD, and He will sustain thee; He will never suffer the righteous to be moved.",
+   "But Thou, O God, wilt bring them down into the nethermost pit; Men of blood and deceit shall not live out half their days; But as for me, I will trust in Thee."
+  ]
+ }
+}

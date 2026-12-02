@@ -1,0 +1,38 @@
+{
+ "he": {
+  "ref": "Psalms 137",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_137",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "על נהרות בבל שם ישבנו גם בכינו בזכרנו את ציון",
+   "על ערבים בתוכה תלינו כנרותינו",
+   "כי שם שאלונו שובינו דברי שיר ותוללינו שמחה שירו לנו משיר ציון",
+   "איך נשיר את שיר יהוה על אדמת נכר",
+   "אם אשכחך ירושלם תשכח ימיני",
+   "תדבק לשוני לחכי אם לא אזכרכי אם לא אעלה את ירושלם על ראש שמחתי",
+   "זכר יהוה לבני אדום את יום ירושלם האמרים ערו ערו עד היסוד בה",
+   "בת בבל השדודה אשרי שישלם לך את גמולך שגמלת לנו",
+   "אשרי שיאחז ונפץ את עלליך אל הסלע"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 137",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_137",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "By the rivers of Babylon, There we sat down, yea, we wept, When we remembered Zion.",
+   "Upon the willows in the midst thereof We hanged up our harps.",
+   "For there they that led us captive asked of us words of song, And our tormentors asked of us mirth: ‘Sing us one of the songs of Zion.'",
+   "How shall we sing the LORD’S song In a foreign land?",
+   "If I forget thee, O Jerusalem, Let my right hand forget her cunning.",
+   "Let my tongue cleave to the roof of my mouth, If I remember thee not; If I set not Jerusalem Above my chiefest joy.",
+   "Remember, O LORD, against the children of Edom The day of Jerusalem; Who said: 'Rase it, rase it, Even to the foundation thereof.'",
+   "O daughter of Babylon, that art to be destroyed; Happy shall he be, that repayeth thee As thou hast served us.",
+   "Happy shall he be, that taketh and dasheth thy little ones Against the rock."
+  ]
+ }
+}

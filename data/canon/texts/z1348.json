@@ -1,0 +1,22 @@
+{
+ "he": {
+  "ref": "Psalms 71",
+  "edition": "Tanach with Nikkud",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_71",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "תְּרַנֵּנָּה שְׂפָתַי כִּי אֲזַמְּרָה־לָּךְ וְנַפְשִׁי אֲשֶׁר פָּדִיתָ"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 71",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_71",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "My lips shall greatly rejoice when I sing praises unto Thee; And my soul, which Thou hast redeemed."
+  ]
+ }
+}

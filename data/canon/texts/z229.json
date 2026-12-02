@@ -1,0 +1,28 @@
+{
+ "he": {
+  "ref": "Psalms 34",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_34",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "לכו בנים שמעו לי יראת יהוה אלמדכם",
+   "מי האיש החפץ חיים אהב ימים לראות טוב",
+   "נצר לשונך מרע ושפתיך מדבר מרמה",
+   "סור מרע ועשה טוב בקש שלום ורדפהו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 34",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_34",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "Come, ye children, hearken unto me; I will teach you the fear of the LORD.",
+   "Who is the man that desireth life, and loveth days, That he may see good therein?",
+   "Keep thy tongue from evil, And thy lips from speaking guile.",
+   "Depart from evil, and do good; Seek peace, and pursue it."
+  ]
+ }
+}

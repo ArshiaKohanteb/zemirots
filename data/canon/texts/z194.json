@@ -1,0 +1,38 @@
+{
+ "he": {
+  "ref": "Psalms 99",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_99",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "יהוה מלך ירגזו עמים ישב כרובים תנוט הארץ",
+   "יהוה בציון גדול ורם הוא על כל העמים",
+   "יודו שמך גדול ונורא קדוש הוא",
+   "ועז מלך משפט אהב אתה כוננת מישרים משפט וצדקה ביעקב אתה עשית",
+   "רוממו יהוה אלהינו והשתחוו להדם רגליו קדוש הוא",
+   "משה ואהרן בכהניו ושמואל בקראי שמו קראים אל יהוה והוא יענם",
+   "בעמוד ענן ידבר אליהם שמרו עדתיו וחק נתן למו",
+   "יהוה אלהינו אתה עניתם אל נשא היית להם ונקם על עלילותם",
+   "רוממו יהוה אלהינו והשתחוו להר קדשו כי קדוש יהוה אלהינו"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 99",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_99",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The LORD reigneth; let the peoples tremble; He is enthroned upon the cherubim; let the earth quake.",
+   "The LORD is great in Zion; And He is high above all the peoples.",
+   "Let them praise Thy name as great and awful; Holy is He.",
+   "The strength also of the king who loveth justice— Thou hast established equity, Thou hast executed justice and righteousness in Jacob.",
+   "Exalt ye the LORD our God, And prostrate yourselves at His footstool; Holy is He.",
+   "Moses and Aaron among His priests, And Samuel among them that call upon His name, Did call upon the LORD, and He answered them.",
+   "He spoke unto them in the pillar of cloud; They kept His testimonies, and the statute that He gave them.",
+   "O LORD our God, Thou didst answer them; A forgiving God wast Thou unto them, Though Thou tookest vengeance of their misdeeds.",
+   "Exalt ye the LORD our God, And worship at His holy hill; For the LORD our God is holy."
+  ]
+ }
+}

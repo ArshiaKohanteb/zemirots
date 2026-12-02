@@ -1,0 +1,34 @@
+{
+ "he": {
+  "ref": "Psalms 115",
+  "edition": "Tanach with Text Only",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_115",
+  "editionSource": "http://www.tanach.us/Tanach.xml",
+  "segments": [
+   "יהוה זכרנו יברך יברך את בית ישראל יברך את בית אהרן",
+   "יברך יראי יהוה הקטנים עם הגדלים",
+   "יסף יהוה עליכם עליכם ועל בניכם",
+   "ברוכים אתם ליהוה עשה שמים וארץ",
+   "השמים שמים ליהוה והארץ נתן לבני אדם",
+   "לא המתים יהללו יה ולא כל ירדי דומה",
+   "ואנחנו נברך יה מעתה ועד עולם הללו יה"
+  ]
+ },
+ "en": {
+  "ref": "Psalms 115",
+  "edition": "The Holy Scriptures: A New Translation (JPS 1917)",
+  "license": "Public Domain",
+  "url": "https://www.sefaria.org/Psalms_115",
+  "editionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+  "segments": [
+   "The LORD hath been mindful of us, He will bless— He will bless the house of Israel; He will bless the house of Aaron.",
+   "He will bless them that fear the LORD, Both small and great.",
+   "The LORD increase you more and more, You and your children.",
+   "Blessed be ye of the LORD Who made heaven and earth.",
+   "The heavens are the heavens of the LORD; But the earth hath He given to the children of men.",
+   "The dead praise not the LORD, Neither any that go down into silence;",
+   "But we will bless the LORD From this time forth and for ever. Hallelujah."
+  ]
+ }
+}
