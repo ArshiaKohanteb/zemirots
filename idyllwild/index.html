@@ -240,13 +240,9 @@ body.gmode #banner{max-width:1100px}
 .menu2 .m small{color:var(--g-amber);font-weight:600;font-size:14px}.menu2 ul{margin:10px 0 0;padding-left:18px;color:var(--g-ink)}.menu2 .soon{color:var(--g-mute);margin:10px 0 0;font-size:15px}
 /* gallery */
 .gal2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,19vw,230px);gap:12px}
-.gal2 figure{margin:0;position:relative;border-radius:20px;overflow:hidden;cursor:zoom-in;background:#dfe3dc}
+.gal2 figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:#dfe3dc}
 .gal2 .ph{position:absolute;inset:0;transition:transform .7s ease}.gal2 figure:hover .ph{transform:scale(1.04)}
-.gal2 figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);color:var(--g-ink);font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px}
 .gal2 .g0{grid-column:span 2;grid-row:span 2}.gal2.n2 .g1{grid-column:span 2;grid-row:span 2}.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2}.gal2.n1 .g0{grid-column:1/-1}
-.lb{position:fixed;inset:0;z-index:20;background:rgba(15,20,18,.9);display:grid;place-items:center;padding:20px}
-.lb .ph{width:min(1100px,100%);aspect-ratio:16/10;background-size:contain;background-repeat:no-repeat;border-radius:12px}
-.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 /* pack */
 .pack2{padding:clamp(20px,3vw,30px)}
 .prog{height:8px;border-radius:4px;background:var(--g-soft);overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--g-pine);transition:width .3s}
@@ -466,7 +462,7 @@ function vGuestPage(){const I=D.info;
 <label class="lbl" style="grid-column:1/-1">Welcome message<textarea class="f" ${A('info','','welcome')}>${esc(I.welcome)}</textarea></label>
 <label class="lbl" style="grid-column:1/-1">What to bring (one per line)<textarea class="f" ${A('info','','bring')}>${esc(I.bring)}</textarea></label>
 <div style="grid-column:1/-1"><h3 style="margin:8px 0 6px">Photos</h3><p class="hint" style="margin:0 0 10px">Cover is the big photo at the top, Directions sits beside Getting there, Gallery shows under The Ranch.</p>
-<div class="phgrid">${(I.photos||[]).map(p=>`<div class="phrow">${ph(p.src,'thumb','')}<select class="f" data-ph="${esc(p.id)}" data-pf="role" aria-label="Where it shows">${[['hero','Cover'],['directions','Directions'],['gallery','Gallery'],['hidden','Hidden']].map(([v,l])=>`<option value="${v}"${p.role===v?' selected':''}>${l}</option>`).join('')}</select><input class="f" data-ph="${esc(p.id)}" data-pf="caption" value="${esc(p.caption)}" placeholder="Caption" aria-label="Caption"><button class="ib x" data-act="phdel" data-v="${esc(p.id)}" aria-label="Remove photo">×</button></div>`).join('')}</div>
+<div class="phgrid">${(I.photos||[]).map(p=>`<div class="phrow">${ph(p.src,'thumb','')}<select class="f" data-ph="${esc(p.id)}" data-pf="role" aria-label="Where it shows">${[['hero','Cover'],['directions','Directions'],['gallery','Gallery'],['hidden','Hidden']].map(([v,l])=>`<option value="${v}"${p.role===v?' selected':''}>${l}</option>`).join('')}</select><button class="ib x" data-act="phdel" data-v="${esc(p.id)}" aria-label="Remove photo">×</button></div>`).join('')}</div>
 <label class="btn ghost" style="display:inline-flex;align-items:center;margin-top:10px;cursor:pointer">Upload photos<input id="photoIn" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label> <span id="upMsg" class="muted"></span></div>
 <label class="lbl" style="grid-column:1/-1">Organizer notes (admin only)<textarea class="f" ${A('info','','notes')}>${esc(I.notes)}</textarea></label>
 </div></div>`}
@@ -592,13 +588,12 @@ ${I.leaveBy?`<div class="note2">${esc(I.leaveBy)}</div>`:''}${I.route?`<p style=
 
 <section class="sec" id="sec-food"><h2>On the menu</h2><p class="lead">What we're eating all weekend.</p><div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div></section>
 
-${gal.length?`<section class="sec" id="sec-ranch"><h2>The Ranch</h2><p class="lead">Where we're staying.</p><div class="gal2 n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="g${i}" data-act="lb" data-v="${i}" tabindex="0" role="button" aria-label="View ${esc(p.caption||'photo')}">${ph(p.src,'',p.caption||'The Ranch')}${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`).join('')}</div></section>`:''}
+${gal.length?`<section class="sec" id="sec-ranch"><h2>The Ranch</h2><p class="lead">Where we're staying.</p><div class="gal2 n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></section>`:''}
 
 <section class="sec" id="sec-pack"><div class="card pack2"><h2>What to bring</h2><p class="lead" style="margin:0">${packed} of ${bring.length} packed. Your checklist saves on this phone.</p><div class="prog"><i style="width:${bring.length?packed/bring.length*100:0}%"></i></div>
 <div class="plist">${bring.map((b,i)=>`<label><input type="checkbox" data-bring="${i}" ${ticks[i]?'checked':''}><span>${esc(b)}</span></label>`).join('')}</div></div></section>
 </div>
 <footer class="foot2"><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
-${ui.lb!=null&&gal[ui.lb]?`<div class="lb" data-act="lbx" role="dialog" aria-label="Photo">${ph(gal[ui.lb].src,'',gal[ui.lb].caption||'')}<button data-act="lbx" aria-label="Close">×</button></div>`:''}
 </div>`;
 }
 function calTimes(){const f=s=>String(s||'').replace(/[-:]/g,'').slice(0,13)+'00';return [f(D.info.calStart||'2026-12-04T15:30'),f(D.info.calEnd||'2026-12-06T12:00')]}
@@ -694,8 +689,6 @@ view.addEventListener('click',async e=>{
   if(a==='ics'){ui.cal=false;ics();render();return}
   if(a==='home'){location.hash='home';return}
   if(a==='day'){ui.day=b.dataset.v;render();return}
-  if(a==='lb'){ui.lb=+b.dataset.v;render();return}
-  if(a==='lbx'){ui.lb=null;render();return}
   if(a==='geo'){if(!navigator.geolocation){ui.drive.err='Location isn\'t available on this device.';paintDrive();return}ui.drive.loading=true;paintDrive();navigator.geolocation.getCurrentPosition(p=>{const o={lat:p.coords.latitude,lon:p.coords.longitude,label:'My location',short:'your location'};ui.drive.q='My location';const i=$('addrIn');if(i)i.value='My location';route(o)},()=>{ui.drive.loading=false;ui.drive.err='Location was blocked. Type your address instead.';paintDrive()},{timeout:10000});return}
   if(a==='go'){const el=document.getElementById('sec-'+b.dataset.v);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
   if(a==='phdel'&&unlocked){remember('info','Removed photo');D.info.photos=(D.info.photos||[]).filter(p=>p.id!==b.dataset.v);touch('info');render();return}
@@ -734,8 +727,8 @@ view.addEventListener('input',e=>{if(e.target.id!=='addrIn')return;ui.drive.q=e.
 view.addEventListener('keydown',e=>{if(e.target.id==='addrIn'&&e.key==='Enter'){e.preventDefault();const s=ui.drive.sugg||[];if(s[0]){pick(0)}else if(e.target.value.trim().length>2){suggest(e.target.value).then(()=>{if((ui.drive.sugg||[])[0])pick(0)})}}
   if(e.target.id==='addrIn'&&e.key==='ArrowDown'){const f=document.querySelector('#sugg button');if(f){e.preventDefault();f.focus()}}
   if(e.target.matches&&e.target.matches('#sugg button')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const n=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;(n||$('addrIn')).focus()}
-  if(e.key==='Escape'){if(ui.lb!=null){ui.lb=null;render()}ui.drive.sugg=[];paintSugg()}
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-act="lb"]')){e.preventDefault();ui.lb=+e.target.dataset.v;render()}});
+  if(e.key==='Escape'){ui.drive.sugg=[];paintSugg()}
+});
 function pick(i){const f=ui.drive.sugg[i];if(!f)return;ui.drive.q=f.label+(f.sub?', '+f.sub:'');const el=$('addrIn');if(el)el.value=ui.drive.q;route({lat:f.lat,lon:f.lon,label:ui.drive.q,short:f.short||f.label})}
 view.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)pick(+b.dataset.sg);else if(!e.target.closest('.addr2')&&(ui.drive.sugg||[]).length){ui.drive.sugg=[];paintSugg()}});
 var navObs=null;function watchNav(){if(navObs){navObs.disconnect();navObs=null}const btns=[...document.querySelectorAll('[data-nav]')];if(!btns.length||!('IntersectionObserver' in window))return;
