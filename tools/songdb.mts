@@ -22,6 +22,9 @@ const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const dataJs = readFileSync(join(ROOT, "assets", "data.js"), "utf8");
 const book = JSON.parse(dataJs.slice(dataJs.indexOf("{"), dataJs.lastIndexOf("}") + 1));
 const bookText: Record<string, Line[][]> = readJson(join(ROOT, "data", "book-text.json"));
+// "About this song" notes are our own writing, keyed by song id (book ids and z<id> for the library).
+const NOTES_FILE = join(ROOT, "data", "notes.json");
+const notes: Record<string, string> = existsSync(NOTES_FILE) ? readJson(NOTES_FILE) : {};
 
 // ---------------------------------------------------------------- helpers
 const FINALS: Record<string, string> = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
@@ -155,9 +158,9 @@ for (const s of book.songs) {
     const bookCount = words(text.flat().map((l) => l.he || "").join(" ")).length;
     const dbCount = words(dbText(d)).length;
     if (d.translation && dbCount <= bookCount * 2.2) extra.translation = cleanInfo(d.translation);
-    if (cleanInfo(d.information)) extra.info = cleanInfo(d.information);
     if (videosOf(d).length) extra.video = videosOf(d);
   }
+  if (notes[s.id]) extra.info = notes[s.id];
   const song = {
     id: s.id, kind: "book", section: s.section, num: s.num, he: s.he, tr: s.tr, en: s.en, fa: s.fa,
     page: s.page, bookPage: s.bookPage, stanzas, ...extra,
@@ -182,7 +185,7 @@ for (const d of dbSongs) {
   const song: any = {
     id, kind: "library", he: d.titleHe || "", tr, en: d.titleEn && d.titleEn !== tr ? d.titleEn : "",
     occasions: d.occasions || [], traditions: d.traditions || [], language: d.language,
-    stanzas, info: cleanInfo(d.information), video: videosOf(d),
+    stanzas, info: notes[id] || "", video: videosOf(d),
   };
   if (d.translation && !aligned) song.translation = cleanInfo(d.translation);
   writeFileSync(join(OUT, "songs", `${id}.json`), JSON.stringify(song));
