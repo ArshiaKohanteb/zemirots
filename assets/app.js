@@ -10,21 +10,51 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const sections = new Map(D.sections.map((s) => [s.id, s]));
-  const songs = D.songs;
+  const LIB = { id: "library", he: "עוֹד זְמִירוֹת", en: "More Zemirot", blurb: "Hundreds more zemirot, niggunim and baqashot beyond the book." };
+  const OCC = { "erev-shabbat": "Friday night", "yom-shabbat": "Shabbat day", "seudah-shelishit": "Seudah Shelishit",
+    "motzei-shabbat": "Motzei Shabbat", baqashot: "Baqashot", pesach: "Pesach", sukkot: "Sukkot", shavuot: "Shavuot",
+    "high-holiday": "High Holidays", purim: "Purim", chanukah: "Chanukah", "tisha-bav": "Tisha B'Av",
+    "simchat-torah": "Simchat Torah", weddings: "Weddings" };
+  const songs = D.songs; // the book, in book order
+  for (const s of songs) s.k = "book";
+  let lib = []; // the wider library, alphabetical
+  let all = songs.slice();
   const byId = new Map(songs.map((s, i) => ((s.index = i), [s.id, s])));
+  let redirects = {};
   for (const sec of D.sections) sec.count = songs.filter((s) => s.section === sec.id).length;
 
   /* ------------------------------------------------------------------ search */
-  const normHe = (s) => (s || "").normalize("NFD").replace(/[֑-ׇ]/g, "").replace(/[׳״'"\-–־]/g, "").replace(/\s+/g, " ").trim();
-  const normLat = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`·.,!?()]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
+  const normHe = (s) => (s || "").normalize("NFD").replace(/[֑-ׇ]/g, "").replace(/[׳״'"\-–־]/g, "").replace(/[ךםןףץ]/g, (c) => "כמנפצ"["ךםןףץ".indexOf(c)]).replace(/\s+/g, " ").trim();
+  const normLat = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`·.,!?():]/g, "").replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
   const skeleton = (s) => normLat(s).replace(/kh|ch/g, "h").replace(/tz|ts/g, "z").replace(/ph/g, "f").replace(/w/g, "v").replace(/q/g, "k").replace(/ /g, "").replace(/(.)\1+/g, "$1").replace(/[aeiouy]/g, "");
 
-  for (const s of songs) {
+  function prep(s) {
     s._tr = normLat([s.tr, s.en, s.aka].join(" "));
     s._he = normHe(s.he);
-    s._sk = skeleton([s.tr, s.aka].join(" "));
-    s._sec = normLat(sections.get(s.section).en);
+    s._first = normHe(s.first);
+    s._sk = skeleton([s.tr, s.en, s.aka].join(" "));
+    s._sec = s.k === "book" ? normLat(sections.get(s.section).en) : normLat([LIB.en, ...(s.occ || []).map((o) => OCC[o] || o)].join(" "));
   }
+  songs.forEach(prep);
+
+  // load the full library in the background; the book works without it
+  fetch(`assets/db/index.json?v=${D.dbVersion || ""}`).then((r) => r.json()).then((ix) => {
+    redirects = ix.redirects || {};
+    for (const row of ix.songs) {
+      if (row.k === "book") {
+        const s = byId.get(row.id);
+        if (s) Object.assign(s, { first: row.first, au: row.au, tl: row.tl, occ: row.occ }), prep(s);
+      } else {
+        row.index = lib.length;
+        lib.push(row);
+        byId.set(row.id, row);
+        prep(row);
+      }
+    }
+    all = songs.concat(lib);
+    LIB.count = lib.length;
+    onLibrary();
+  }).catch(() => {});
 
   function search(q) {
     q = (q || "").trim();
@@ -35,15 +65,17 @@
     const fa = /[؀-ۿ]/.test(q);
     const qh = normHe(q), ql = normLat(q), qs = skeleton(q);
     const words = ql.split(" ").filter(Boolean);
-    for (const s of songs) {
+    for (const s of all) {
       let sc = 0;
       if (num) {
+        if (s.k !== "book") continue;
         const n = +num[1];
         if (s.num === n) sc = 100;
         else if (s.bookPage === String(n)) sc = 30;
       } else if (heb) {
         const i = s._he.indexOf(qh);
         if (i === 0) sc = 90; else if (i > 0) sc = s._he.includes(" " + qh) ? 75 : 60;
+        else if (qh.length >= 3 && s._first.includes(qh)) sc = 45;
       } else if (fa) {
         if (s.fa && s.fa.includes(q.trim())) sc = 80;
       } else {
@@ -55,7 +87,7 @@
         else if (qs.length >= 3 && s._sk.includes(qs)) sc = 40;
         else if (ql.length >= 4 && s._sec.includes(ql)) sc = 20;
       }
-      if (sc) out.push([sc - s.index / 1000, s]);
+      if (sc) out.push([sc + (s.k === "book" ? 3 : 0) - s.index / 10000, s]);
     }
     return out.sort((a, b) => b[0] - a[0]).map((r) => r[1]);
   }
@@ -69,20 +101,20 @@
     return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
   }
 
+  const NOTE_ICON = `<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>`;
   const badge = (s) =>
-    s.num ? `<span class="num${s.num <= 10 ? " top" : ""}" title="Number ${s.num} in the book">${s.num}</span>`
-          : `<span class="num pg" title="Book page ${esc(s.bookPage)}">p.${esc(s.bookPage)}</span>`;
+    s.k !== "book" ? `<span class="num lib" title="From the wider library">${NOTE_ICON}</span>`
+    : s.num ? `<span class="num${s.num <= 10 ? " top" : ""}" title="Number ${s.num} in the book">${s.num}</span>`
+    : `<span class="num pg" title="Book page ${esc(s.bookPage)}">p.${esc(s.bookPage)}</span>`;
   const heOrFa = (s, cls) =>
     s.he ? `<span class="${cls}-he" dir="rtl" lang="he">${esc(s.he)}</span>`
          : s.fa ? `<span class="${cls}-fa" dir="rtl" lang="fa">${esc(s.fa)}</span>` : "<span></span>";
+  const sectionName = (s) => (s.k === "book" ? sections.get(s.section).en : LIB.en);
+  const occLabel = (s) => (s.occ || []).slice(0, 2).map((o) => OCC[o] || o).join(" · ");
 
   /* ------------------------------------------------------------------ home */
-  function setupHome() {
-    $$("[data-count]").forEach((el) => (el.textContent = songs.length));
-    $$("[data-spotify]").forEach((el) => (el.href = D.links.spotify));
-    $$("[data-version]").forEach((el) => (el.textContent = D.version));
-
-    $("#section-grid").innerHTML = D.sections.map((sec) => {
+  function sectionCards() {
+    const cards = D.sections.map((sec) => {
       const sample = songs.filter((s) => s.section === sec.id).slice(0, 3).map((s) => s.tr).join(" · ");
       return `<a class="section-card" href="#/songs?s=${sec.id}">
         <span class="sc-he" lang="he">${esc(sec.he)}</span>
@@ -90,19 +122,30 @@
         <p class="sc-blurb">${esc(sec.blurb)}</p>
         <span class="sc-foot"><span>${sec.count} ${sec.count === 1 ? "song" : "songs"} · ${esc(sample)}</span>
         <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>`;
-    }).join("");
+    });
+    cards.push(`<a class="section-card section-card-lib" href="#/songs?s=library">
+        <span class="sc-he" lang="he">${esc(LIB.he)}</span>
+        <span class="sc-en">${esc(LIB.en)}</span>
+        <p class="sc-blurb">${esc(LIB.blurb)}</p>
+        <span class="sc-foot"><span>${LIB.count ? LIB.count + " songs beyond the book" : "Loading the library…"}</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>`);
+    $("#section-grid").innerHTML = cards.join("");
+  }
+
+  function setupHome() {
+    $$("[data-count]").forEach((el) => (el.textContent = all.length));
+    $$("[data-spotify]").forEach((el) => (el.href = D.links.spotify));
+    $$("[data-version]").forEach((el) => (el.textContent = D.version));
+    sectionCards();
 
     $("#ranked").innerHTML = songs.filter((s) => s.num && s.num <= 12).sort((a, b) => a.num - b.num).map((s) =>
       `<li><a href="#/song/${s.id}"><span class="rank-badge">${s.num}</span>
        <span><span class="r-tr">${esc(s.tr)}</span><br><span class="r-he" lang="he">${esc(s.he)}</span></span></a></li>`).join("");
 
-    // hero search with suggestions
     const input = $("#hero-search"), list = $("#hero-results");
     let sel = -1, results = [];
     const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); sel = -1; };
-    const paint = () => {
-      $$("a", list).forEach((a, i) => a.setAttribute("aria-selected", i === sel ? "true" : "false"));
-    };
+    const paint = () => $$("a", list).forEach((a, i) => a.setAttribute("aria-selected", i === sel ? "true" : "false"));
     input.addEventListener("input", () => {
       const q = input.value;
       results = search(q).slice(0, 6);
@@ -128,13 +171,25 @@
     list.addEventListener("click", close);
   }
 
+  function onLibrary() {
+    $$("[data-count]").forEach((el) => (el.textContent = all.length));
+    sectionCards();
+    paintChips();
+    if (current.view === "songs") renderList(false);
+    if (current.view === "song" && pendingSong) { const id = pendingSong; pendingSong = null; showSong(id, 0); }
+  }
+
   /* ------------------------------------------------------------------ song list */
   const listState = { q: "", s: "all" };
 
-  function setupList() {
-    const chips = [{ id: "all", en: "All", count: songs.length }, ...D.sections];
+  function paintChips() {
+    const chips = [{ id: "all", en: "All", count: all.length }, ...D.sections, ...(lib.length ? [{ ...LIB, count: lib.length }] : [])];
     $("#chips").innerHTML = chips.map((c) =>
-      `<button class="chip" role="tab" data-s="${c.id}" aria-selected="false">${esc(c.en)}<span class="n">${c.count}</span></button>`).join("");
+      `<button class="chip" role="tab" data-s="${c.id}" aria-selected="${c.id === listState.s}">${esc(c.en)}<span class="n">${c.count}</span></button>`).join("");
+  }
+
+  function setupList() {
+    paintChips();
     $("#chips").addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
       if (!b) return;
@@ -150,11 +205,15 @@
   }
 
   function row(s, q) {
-    const sub = [s.en, q && sections.get(s.section).en].filter(Boolean).join(" · ");
+    const sub = s.k === "book"
+      ? [s.en, q && sections.get(s.section).en].filter(Boolean).join(" · ")
+      : [s.en, occLabel(s)].filter(Boolean).join(" · ");
     return `<li class="row"><a href="#/song/${s.id}">${badge(s)}
       <span class="row-main"><span class="row-tr">${mark(s.tr, q)}</span>${sub ? `<span class="row-en">${esc(sub)}</span>` : ""}</span>
       ${heOrFa(s, "row")}</a></li>`;
   }
+
+  const inSection = (x, s) => s === "all" || (s === "library" ? x.k !== "book" : x.section === s);
 
   function renderList(updateUrl) {
     const { q, s } = listState;
@@ -163,9 +222,9 @@
     if (sel && updateUrl) sel.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     let html = "", count = 0;
     if (q.trim()) {
-      const res = search(q).filter((x) => s === "all" || x.section === s);
+      const res = search(q).filter((x) => inSection(x, s));
       count = res.length;
-      html = `<ul class="rows">${res.map((x) => row(x, q)).join("")}</ul>`;
+      html = `<ul class="rows">${res.slice(0, 200).map((x) => row(x, q)).join("")}</ul>`;
       $("#result-count").textContent = `${count} ${count === 1 ? "result" : "results"} for “${q.trim()}”`;
     } else {
       for (const sec of D.sections) {
@@ -175,7 +234,12 @@
         html += `<section class="group" id="g-${sec.id}"><div class="group-head"><h2>${esc(sec.en)}</h2>
           <span class="g-he" lang="he">${esc(sec.he)}</span></div><ul class="rows">${items.map((x) => row(x, "")).join("")}</ul></section>`;
       }
-      $("#result-count").textContent = s === "all" ? `${count} songs and prayers, in book order` : sections.get(s).blurb;
+      if ((s === "all" || s === "library") && lib.length) {
+        count += lib.length;
+        html += `<section class="group" id="g-library"><div class="group-head"><h2>${esc(LIB.en)}</h2>
+          <span class="g-he" lang="he">${esc(LIB.he)}</span></div><ul class="rows">${lib.map((x) => row(x, "")).join("")}</ul></section>`;
+      }
+      $("#result-count").textContent = s === "all" ? `${count} songs and prayers` : s === "library" ? LIB.blurb : sections.get(s).blurb;
     }
     $("#song-list").innerHTML = html;
     $("#no-results").hidden = count > 0;
@@ -189,58 +253,180 @@
   }
 
   /* ------------------------------------------------------------------ one song */
-  const ZOOMS = [1, 1.25, 1.5, 1.8, 2.2];
-  let zoomIdx = Math.max(0, ZOOMS.indexOf(+localStorage.getItem("zemirot-zoom") || 1));
-  let currentSong = null;
+  const PREFS_KEY = "zemirot-reading";
+  const prefs = Object.assign({ mode: "both", dialect: "modern", trans: false, fs: 1 }, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
+  const savePrefs = () => localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  const SIZES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+  const DIALECTS = [["modern", "Modern"], ["ashkenazi", "Ashkenazi"], ["mizrahi", "Sephardi"]];
+  const songCache = new Map();
+  let currentSong = null, pendingSong = null, songToken = 0;
 
-  function applyZoom() {
-    const sheet = $("#sheet");
-    sheet.style.setProperty("--zoom", ZOOMS[zoomIdx]);
-    sheet.classList.toggle("zoomed", zoomIdx > 0);
-    $("#zoom-out").disabled = zoomIdx === 0;
-    $("#zoom-in").disabled = zoomIdx === ZOOMS.length - 1;
-    localStorage.setItem("zemirot-zoom", ZOOMS[zoomIdx]);
-  }
+  const loadSong = (id) => {
+    if (!songCache.has(id)) songCache.set(id, fetch(`assets/db/songs/${encodeURIComponent(id)}.json?v=${D.dbVersion || ""}`).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }));
+    return songCache.get(id);
+  };
+
+  const neighbours = (s) => {
+    const list = s.k === "book" ? songs : lib;
+    return [list[s.index - 1], list[s.index + 1]];
+  };
 
   function pagerHTML(s, label) {
     if (!s) return "";
     return `<small>${label}</small><span class="p-tr">${esc(s.tr)}</span>${s.he ? `<span class="p-he" dir="rtl" lang="he">${esc(s.he)}</span>` : ""}`;
   }
 
-  function showSong(id, dir) {
-    const s = byId.get(id);
-    if (!s) { location.replace("#/songs"); return; }
-    const sec = sections.get(s.section);
-    const prev = songs[s.index - 1], next = songs[s.index + 1];
-    currentSong = s;
+  function lineHTML(l) {
+    if (l.text != null) return `<div class="ln ln-latin${l.note ? " ln-note" : ""}"><p class="txt">${esc(l.text)}</p></div>`;
+    let he = esc(l.he);
+    if (l.lead && l.he.startsWith(l.lead)) he = `<b>${esc(l.lead)}</b>${esc(l.he.slice(l.lead.length))}`;
+    const tr = l.tr ? l.tr[prefs.dialect] || l.tr.modern : "";
+    return `<div class="ln${l.note ? " ln-note" : ""}${l.lead && l.lead === l.he ? " ln-bold" : ""}">
+      <p class="he" dir="rtl" lang="he">${he}</p>${tr ? `<p class="tr">${esc(tr)}</p>` : ""}${l.en ? `<p class="en">${esc(l.en)}</p>` : ""}</div>`;
+  }
 
-    $("#song-crumb span").textContent = sec.en;
-    $("#song-crumb").href = `#/songs?s=${sec.id}`;
-    $("#song-kicker").textContent = [sec.en, s.num ? `No. ${s.num}` : "", /^\d+$/.test(s.bookPage) ? `Page ${s.bookPage}` : ""].filter(Boolean).join("  ·  ");
+  function paragraphs(text) {
+    return String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+      .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  }
+
+  function renderLyrics(data) {
+    const lyr = $("#lyrics");
+    const lines = data.stanzas.flat();
+    const heLines = lines.filter((l) => l.he);
+    const avg = heLines.length ? heLines.reduce((a, l) => a + l.he.length, 0) / heLines.length : 0;
+    const hasTr = heLines.some((l) => l.tr);
+    const aligned = lines.some((l) => l.en);
+    lyr.className = `lyrics mode-${hasTr ? prefs.mode : "he"}${avg > 95 ? " prose" : ""}${aligned && prefs.trans ? " show-en" : ""}`;
+    lyr.style.setProperty("--fs", SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(prefs.fs) === -1 ? 1 : SIZES.indexOf(prefs.fs)))]);
+    lyr.innerHTML = data.stanzas.map((st) => `<div class="stanza">${st.map(lineHTML).join("")}</div>`).join("")
+      || `<p class="empty">The words for this one aren't typed up yet. Tap “As printed” to see it in the book.</p>`;
+
+    // controls
+    const c = $("#reading-controls");
+    const seg = (val, label, title) => `<button type="button" data-mode="${val}" aria-pressed="${prefs.mode === val}" title="${title}">${label}</button>`;
+    c.innerHTML = `
+      ${hasTr ? `<div class="seg" role="group" aria-label="What to show">${seg("he", "עברית", "Hebrew only")}${seg("both", "Both", "Hebrew with transliteration")}${seg("tr", "Aa", "Transliteration only")}</div>
+      <label class="pick"><span>Style</span><select id="dialect">${DIALECTS.map(([v, l]) => `<option value="${v}" ${prefs.dialect === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}
+      ${aligned || data.translation ? `<button type="button" class="tog" id="tog-trans" aria-pressed="${prefs.trans}">English</button>` : ""}
+      ${data.kind === "book" ? `<button type="button" class="tog" id="tog-printed" aria-pressed="false">As printed</button>` : ""}
+      <button type="button" class="tog" id="tog-table" title="Big text for the table">Table mode</button>`;
+    $$(".seg button", c).forEach((b) => b.addEventListener("click", () => { prefs.mode = b.dataset.mode; savePrefs(); renderLyrics(data); }));
+    const dl = $("#dialect", c);
+    if (dl) dl.addEventListener("change", () => { prefs.dialect = dl.value; savePrefs(); renderLyrics(data); });
+    const tt = $("#tog-trans", c);
+    if (tt) tt.addEventListener("click", () => { prefs.trans = !prefs.trans; savePrefs(); renderLyrics(data); });
+    const tp = $("#tog-printed", c);
+    if (tp) tp.addEventListener("click", () => {
+      const pr = $("#printed");
+      pr.hidden = !pr.hidden;
+      tp.setAttribute("aria-pressed", String(!pr.hidden));
+      if (!pr.hidden) pr.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#tog-table", c).addEventListener("click", toggleTable);
+
+    // translation block when it isn't line by line
+    const ex = $("#extras");
+    let html = "";
+    if (data.translation && !aligned && prefs.trans) html += `<section class="extra"><h3>Translation</h3>${paragraphs(data.translation)}</section>`;
+    if (data.audio && data.audio.length) html += `<section class="extra"><h3>Listen</h3>${data.audio.map((a, i) =>
+      `<div class="track"><span>${esc(a.label || `Recording ${i + 1}`)}</span><audio controls preload="none" src="${esc(a.url)}"></audio></div>`).join("")}</section>`;
+    if (data.video && data.video.length) html += `<section class="extra"><h3>Watch</h3><div class="videos">${data.video.map((v) =>
+      `<button type="button" class="yt" data-yt="${esc(v.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg)" aria-label="Play video"><span>▶</span></button>`).join("")}</div></section>`;
+    if (data.info) html += `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>`;
+    ex.innerHTML = html;
+    $$(".yt", ex).forEach((b) => b.addEventListener("click", () => {
+      b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>`;
+    }));
+  }
+
+  function setSize(d) {
+    const i = Math.max(0, SIZES.indexOf(prefs.fs));
+    prefs.fs = SIZES[Math.min(SIZES.length - 1, Math.max(0, i + d))];
+    savePrefs();
+    $("#lyrics").style.setProperty("--fs", prefs.fs);
+    $("#zoom-out").disabled = prefs.fs === SIZES[0];
+    $("#zoom-in").disabled = prefs.fs === SIZES[SIZES.length - 1];
+  }
+
+  let wakeLock = null;
+  async function toggleTable() {
+    const on = !document.body.classList.contains("table-mode");
+    document.body.classList.toggle("table-mode", on);
+    try {
+      if (on) {
+        if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+      } else {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        if (wakeLock) { wakeLock.release(); wakeLock = null; }
+      }
+    } catch { /* fullscreen or wake lock not allowed here */ }
+  }
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && document.body.classList.contains("table-mode")) {
+      document.body.classList.remove("table-mode");
+      if (wakeLock) { wakeLock.release(); wakeLock = null; }
+    }
+  });
+
+  function showSong(id, dir) {
+    if (redirects[id]) { location.replace(`#/song/${redirects[id]}`); return; }
+    const s = byId.get(id);
+    if (!s) {
+      if (!lib.length && /^z\d+$/.test(id)) { pendingSong = id; $("#lyrics").innerHTML = `<p class="loading">Loading…</p>`; return; }
+      location.replace("#/songs"); return;
+    }
+    const [prev, next] = neighbours(s);
+    currentSong = s;
+    const token = ++songToken;
+
+    const crumbS = s.k === "book" ? s.section : "library";
+    $("#song-crumb span").textContent = sectionName(s);
+    $("#song-crumb").href = `#/songs?s=${crumbS}`;
+    $("#song-kicker").textContent = s.k === "book"
+      ? [sectionName(s), s.num ? `No. ${s.num}` : "", /^\d+$/.test(s.bookPage) ? `Page ${s.bookPage}` : ""].filter(Boolean).join("  ·  ")
+      : [LIB.en, occLabel(s)].filter(Boolean).join("  ·  ");
     $("#song-he").textContent = s.he || s.fa || "";
     $("#song-he").lang = s.he ? "he" : "fa";
     $("#song-tr").textContent = s.tr;
     $("#song-en").textContent = s.en || "";
-    $("#sheet").innerHTML = s.crops.map((c, i) =>
-      `<img src="${c.src}" width="${c.w}" height="${c.h}" style="--pw:${c.pw}" alt="${i === 0 ? esc(`${s.tr} as printed in the book`) : ""}" ${i ? 'loading="lazy"' : ""} decoding="async">`).join("");
-    $("#song-inbook").href = `#/book/${s.page}`;
+    $("#lyrics").innerHTML = `<p class="loading">Loading…</p>`;
+    $("#reading-controls").innerHTML = "";
+    $("#extras").innerHTML = "";
+    const pr = $("#printed");
+    pr.hidden = true;
+    pr.innerHTML = s.k === "book" ? s.crops.map((c, i) =>
+      `<img src="${c.src}" width="${c.w}" height="${c.h}" style="--pw:${c.pw}" alt="${i === 0 ? esc(`${s.tr} as printed in the book`) : ""}" loading="lazy" decoding="async">`).join("") : "";
+    $("#song-inbook").parentElement.hidden = s.k !== "book";
+    if (s.k === "book") $("#song-inbook").href = `#/book/${s.page}`;
     const pv = $("#song-prev"), nx = $("#song-next");
     pv.innerHTML = pagerHTML(prev, "Previous"); pv.href = prev ? `#/song/${prev.id}` : "#/songs";
     nx.innerHTML = pagerHTML(next, "Next"); nx.href = next ? `#/song/${next.id}` : "#/songs";
-    applyZoom();
+    setSize(0);
     document.title = `${s.tr}${s.he ? " · " + s.he : ""} · Zemirots`;
 
     const art = $("#song");
     art.classList.remove("enter-next", "enter-prev");
     if (dir) { void art.offsetWidth; art.classList.add(dir > 0 ? "enter-next" : "enter-prev"); }
 
-    // warm the neighbours so swiping feels instant
-    [prev, next].forEach((n) => n && n.crops.forEach((c) => { const im = new Image(); im.src = c.src; }));
+    loadSong(s.id).then((data) => {
+      if (token !== songToken) return;
+      renderLyrics(data);
+    }).catch(() => {
+      if (token !== songToken) return;
+      $("#lyrics").innerHTML = `<p class="empty">Couldn't load this song. Check your connection and try again.</p>`;
+    });
+    [prev, next].forEach((n) => n && loadSong(n.id).catch(() => {}));
   }
 
   function setupSong() {
-    $("#zoom-in").addEventListener("click", () => { zoomIdx = Math.min(zoomIdx + 1, ZOOMS.length - 1); applyZoom(); });
-    $("#zoom-out").addEventListener("click", () => { zoomIdx = Math.max(zoomIdx - 1, 0); applyZoom(); });
+    $("#table-exit").addEventListener("click", toggleTable);
+    $("#zoom-in").addEventListener("click", () => setSize(1));
+    $("#zoom-out").addEventListener("click", () => setSize(-1));
     $("#share").addEventListener("click", async () => {
       const url = location.href;
       const title = currentSong ? `${currentSong.tr} · Zemirots` : "Zemirots";
@@ -249,15 +435,14 @@
         else { await navigator.clipboard.writeText(url); toast("Link copied"); }
       } catch { /* user closed the share sheet */ }
     });
-    // swipe between songs
     let sx = 0, sy = 0, st = 0;
     const area = $("#view-song");
     area.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) { st = 0; return; }
+      if (e.touches.length !== 1 || e.target.closest("audio, select, iframe, .seg")) { st = 0; return; }
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     }, { passive: true });
     area.addEventListener("touchend", (e) => {
-      if (!st || zoomIdx > 0 || (window.visualViewport && visualViewport.scale > 1.05)) return;
+      if (!st || (window.visualViewport && visualViewport.scale > 1.05)) return;
       const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       if (Date.now() - st < 600 && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) stepSong(dx < 0 ? 1 : -1);
       st = 0;
@@ -266,7 +451,8 @@
 
   function stepSong(d) {
     if (!currentSong) return;
-    const t = songs[currentSong.index + d];
+    const [prev, next] = neighbours(currentSong);
+    const t = d > 0 ? next : prev;
     if (t) go(`#/song/${t.id}`, d);
   }
 
@@ -584,7 +770,7 @@
       document.title = "Zemirots · The Ultimate Zemirot Book";
     } else if (view === "songs") {
       listState.q = params.get("q") || "";
-      listState.s = sections.has(params.get("s")) ? params.get("s") : "all";
+      listState.s = sections.has(params.get("s")) || params.get("s") === "library" ? params.get("s") : "all";
       $("#list-search").value = listState.q;
       renderList(false);
       document.title = "All songs · Zemirots";
@@ -618,7 +804,7 @@
 
   document.addEventListener("keydown", (e) => {
     const typing = /input|textarea|select/i.test(document.activeElement.tagName);
-    if (e.key === "Escape") { closeLayers(); return; }
+    if (e.key === "Escape") { if (document.body.classList.contains("table-mode")) toggleTable(); closeLayers(); return; }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") {
       const input = current.view === "songs" ? $("#list-search") : current.view === "home" ? $("#hero-search") : null;
@@ -635,8 +821,8 @@
   });
 
   addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 4), { passive: true });
-  $("#song-prev").addEventListener("click", (e) => { if (currentSong && songs[currentSong.index - 1]) { e.preventDefault(); stepSong(-1); } });
-  $("#song-next").addEventListener("click", (e) => { if (currentSong && songs[currentSong.index + 1]) { e.preventDefault(); stepSong(1); } });
+  $("#song-prev").addEventListener("click", (e) => { if (currentSong && neighbours(currentSong)[0]) { e.preventDefault(); stepSong(-1); } });
+  $("#song-next").addEventListener("click", (e) => { if (currentSong && neighbours(currentSong)[1]) { e.preventDefault(); stepSong(1); } });
 
   setupHome();
   setupList();

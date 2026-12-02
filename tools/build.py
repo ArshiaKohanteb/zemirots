@@ -9,7 +9,7 @@ Writes:
     assets/img/songs/<id>.webp   one crisp crop per song
     assets/data.js               everything the site needs to know
 """
-import json, os, re, sys, unicodedata
+import json, os, re, sys, time, unicodedata
 import pymupdf as fitz
 from PIL import Image
 
@@ -60,9 +60,9 @@ def strip_niqqud(s):
     return re.sub("[\u0591-\u05C7]", "", unicodedata.normalize("NFD", s))
 
 
-def main():
-    doc = fitz.open(PDF)
-    found = locate(PDF)
+def collect(pdf):
+    """Every book song in order, with its crops in PDF points."""
+    found = locate(pdf)
     numbered = {s["num"]: s for s in found if s["kind"] == "numbered"}
     titled = [s for s in found if s["kind"] == "titled"]
 
@@ -80,6 +80,8 @@ def main():
     for h in meta.HAND:
         if h["section"] == "shabbat-table":
             add(h["section"], h["he"], h["tr"], [dict(page=p, rect=r) for p, r in h["crops"]], extra=h, sid=h["id"])
+            if h.get("text_crops"):
+                songs[-1]["text_crops"] = [dict(page=p, rect=r) for p, r in h["text_crops"]]
     for n in range(1, 101):
         m = meta.NUMBERED[n]
         add("fast" if n < 70 else "slow", m[0], m[1], numbered[n]["crops"], num=n,
@@ -109,6 +111,16 @@ def main():
             s["id"] = f"{s['id']}-{seen[s['id']]}"
         else:
             seen[s["id"]] = 1
+    return songs
+
+
+def layout_for_text(pdf):
+    return {s["id"]: s.get("text_crops") or s["crops"] for s in collect(pdf)}
+
+
+def main():
+    doc = fitz.open(PDF)
+    songs = collect(PDF)
 
     # ---- render ----
     for sub in ("pages", "thumbs", "songs"):
@@ -145,6 +157,7 @@ def main():
         title="Zemirots",
         pdf="zemirot-book.pdf",
         version="Version 5.0 · February 2026",
+        dbVersion=time.strftime("%Y%m%d%H%M"),
         links=dict(spotify="https://open.spotify.com/user/3124vvevbsp7wmiq2wzzg3bmehve"),
         sections=meta.SECTIONS,
         pages=pages,
