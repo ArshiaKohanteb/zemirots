@@ -268,7 +268,7 @@ body.gmode #banner{max-width:1100px}
 .vt:hover{transform:translateY(-4px)}
 .vt:nth-child(1),.vt:nth-child(4){grid-column:span 7}.vt:nth-child(2),.vt:nth-child(3){grid-column:span 5}
 .vt>.ph{position:absolute;inset:0;z-index:-2;transition:transform 1.2s ease}.vt:hover>.ph{transform:scale(1.05)}
-.vt::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,0) 25%,rgba(10,8,6,.82) 100%)}
+.vt::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,0) 15%,rgba(10,8,6,.45) 50%,rgba(10,8,6,.9) 100%)}
 .vt.c1{background:radial-gradient(80% 90% at 85% 10%,#ffcf7a 0%,rgba(255,207,122,0) 45%),linear-gradient(150deg,#e9894a 0%,#b3452c 45%,#4b1d2a 100%)}
 .vt.c3{background:radial-gradient(60% 60% at 80% 15%,rgba(255,210,119,.35) 0%,rgba(255,210,119,0) 60%),linear-gradient(160deg,#2b3a6b 0%,#18204a 50%,#0c1028 100%)}
 .vt.c1::after,.vt.c3::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35) 100%)}
@@ -281,13 +281,13 @@ body.gmode #banner{max-width:1100px}
 .av{display:flex;padding-left:10px}.av i{font-style:normal;width:40px;height:40px;border-radius:50%;margin-left:-10px;border:2px solid #140f0c;display:grid;place-items:center;font:800 15px Figtree,sans-serif;color:#2b1a00}
 .av .a0{background:#ffcf7a}.av .a1{background:#f2a66b}.av .a2{background:#b9d3a8}.av .a3{background:#e8c6ff}.av .more{background:#2c2420;color:#fff;font-size:13px}
 .z-info{background:var(--g-bg)}.z-info .facts2{margin-top:6px}
-.chan .shab2 .menorah{width:120px}
+.chan{background:radial-gradient(70% 60% at 50% 30%,rgba(255,200,110,.22),rgba(255,200,110,0) 70%),linear-gradient(165deg,#22305e 0%,#121a3c 100%)!important;border-color:transparent!important;color:#fff;display:flex;flex-direction:column}.chan .h3{color:#fff}.chan .shab2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;flex:1;justify-content:center}.chan .shab2 .menorah{width:min(230px,70%)}.chan .lead{color:rgba(255,255,255,.82)!important;max-width:34ch}
 .z-drive{background:#ffffff}
 .z-plan{background:linear-gradient(180deg,#1f3a30 0%,#16291f 100%);color:#e9f1ec}
 .z-plan h2{color:#fff}.z-plan .kick{color:#ffd277}
 .z-plan .daytabs button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}.z-plan .daytabs button span{color:rgba(233,241,236,.65)}
 .z-plan .daytabs button[aria-selected=true]{background:#ffd277;border-color:#ffd277;color:#2b1a00}.z-plan .daytabs button[aria-selected=true] span{color:#6b4300}
-.z-plan .tl2{box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.z-plan .tl2{box-shadow:0 20px 50px rgba(0,0,0,.25);color:var(--g-ink)}.z-plan .daytabs{margin:22px 0 16px}
 .z-food{background:#f3ebdd}
 .z-ranch{background:#131211}.z-ranch h2{color:#fff}.z-ranch .kick{color:#ffd277}.z-ranch .gal2 figure{background:#222}
 .gp .foot2{background:#0f0c0a;color:rgba(247,239,227,.6);padding:72px 18px 84px}.gp .foot2 b{font-family:'Fraunces',Georgia,serif;color:#fff;font-size:clamp(30px,4vw,44px)}
@@ -591,7 +591,7 @@ function vHome(c){
   const used=[river&&river.src,night&&night.src];const gal2=gal.filter(p=>!used.includes(p.src));
   const avs=going.slice(0,7).map((g,i)=>`<i class="a${i%4}">${esc(String(g.name||'?').trim()[0]||'?')}</i>`).join('')+(gn>7?`<i class="more">+${gn-7}</i>`:'');
   const vt=(cls,img,kick,title,txt,icon)=>`<article class="vt ${cls}">${img?ph(img.src,'',title):''}${icon?`<span class="big" aria-hidden="true">${icon}</span>`:''}<small>${kick}</small><h3>${title}</h3><p>${txt}</p></article>`;
-  const icStar='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l5.5 9.5L40 10l-3.5 10.5L44 24l-7.5 3.5L40 38l-10.5-3.5L24 44l-5.5-9.5L8 38l3.5-10.5L4 24l7.5-3.5L8 10l10.5 3.5z"/></svg>';
+  const icStar='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 5L41 34H7z"/><path d="M24 43L7 14h34z"/></svg>';
   const icGlass='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20l-2 14a8 8 0 0 1-16 0z"/><path d="M24 28v12M16 42h16"/><path d="M15 13h18"/></svg>';
   return `<div class="gp">
 <section class="h2o">${hero?ph(hero.src,'photo','Idyllwild at sunset'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
