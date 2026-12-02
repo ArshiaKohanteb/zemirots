@@ -828,9 +828,9 @@ function summary(){
   return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}\nPaid so far: ${c.paidN}/${c.p}`;
 }
 
-window.$('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
+$('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
 $('sheet').addEventListener('click',e=>{if(e.target.closest('a,[data-close]')){$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false')}});
-addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
+window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
 
 /* ---------- start ---------- */
 render();
