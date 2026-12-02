@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c3a35">
 <title>Shabbat Chanukah · Idyllwild</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Frank+Ruhl+Libre:wght@500&family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -311,6 +312,55 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
  .cd{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- admin: phone ---- */
+#tabbar{display:none}
+.chip.pay{cursor:pointer;padding:6px 6px 6px 14px;min-height:40px;font:600 15px Figtree,sans-serif;color:var(--ink)}
+.chip.pay span{font-size:12px;font-weight:700;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.chip.pay:hover span{color:#fff;background:var(--ok);border-color:var(--ok)}
+.pills.fl{margin:0 0 12px}.pills.fl .pill b{font-weight:800;margin-left:2px}
+@media(max-width:720px){
+ header.band{padding:12px 16px 14px;padding-top:max(12px,env(safe-area-inset-top))}
+ .hd{flex-wrap:nowrap;align-items:center;gap:10px}
+ #title{font-size:20px;line-height:1.15}.meta{font-size:13px;margin-top:2px}
+ .cd{padding:6px 10px;border-radius:12px;flex:none}.cd b{font-size:16px}.cd span{font-size:11px;display:block}
+ #nav{display:none!important}
+ #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+ #tabbar a,#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;background:none;color:var(--mute);font:600 11.5px Figtree,sans-serif;text-decoration:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ #tabbar svg{width:24px;height:24px}
+ #tabbar a[aria-current=page],#tabbar button.on{color:light-dark(var(--pine),var(--ember))}
+ #tabbar a[aria-current=page] svg,#tabbar button.on svg{stroke-width:2.4}
+ #sheet{position:fixed;inset:0;z-index:8}
+ .sh-bg{position:absolute;inset:0;background:rgba(5,10,14,.45)}
+ .sh-card{position:absolute;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+ .sh-card a{display:flex;align-items:center;padding:0 16px;min-height:56px;border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none}
+ .sh-card a.lk{color:var(--mute)}
+ #view.band{padding:16px 14px calc(92px + env(safe-area-inset-bottom))}
+ #banner{margin:10px 14px}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom));width:calc(100% - 28px);justify-content:space-between}
+ .head{margin-bottom:10px}.head h2{font-size:25px}
+ .hint{font-size:14px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .kpi{padding:12px 14px}.kpi b{font-size:26px}.kpi em{font-size:13px;display:block;line-height:1.3}
+ .kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}
+ .two,.grid{gap:12px}
+ .pad{padding:14px}
+ .pills.fl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}.pills.fl .pill{flex:none;min-height:38px}
+ .guest{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n o x" "s cp cd" "nt nt nt";gap:4px 10px;padding:10px 12px}
+ .guest .seg{justify-self:start}.guest .seg button{height:36px;padding:0 11px}
+ .guest .nm .f{font-size:17px;padding-left:4px}
+ .guest .nt .f{padding-left:4px}
+ .addrow .f{min-width:0}
+ .result .big{font-size:58px}
+ .it{padding:12px}
+ .row2{padding-left:0}
+ .money{width:auto;flex:1 1 120px}
+ .row2 select.f{max-width:none;flex:1 1 100%}
+ .lt{min-width:0;font-size:17px}
+ .task{padding:6px 8px}.task .own{width:96px}
+ .facts{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+ .phrow{gap:8px}
+}
 </style></head><body>
 <header class="band" id="hdr" hidden><div class="wrap">
   <div class="hd">
@@ -323,6 +373,8 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 </div></header>
 <main id="main"><div id="banner" hidden></div><div id="view"><p class="empty">Loading the trip…</p></div></main>
 <button id="corner" aria-label="Organizer login" title="Organizers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#rides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/></svg><span>Rides</span></a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button></nav>
+<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More pages"><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock" class="lk">Lock &amp; exit</a></div></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button class="btn" id="undo">Undo</button></div>
 <script>
 {
@@ -372,7 +424,7 @@ const addBtn=(s,label)=>`<button class="btn needw" data-act="add" data-s="${s}">
 
 /* ---------- views ---------- */
 function vOverview(c){
-  const I=D.info,open=c.T.filter(t=>!t.done).slice(0,6);
+  const I=D.info,open=c.T.filter(t=>!t.done).slice(0,6),unpaid=c.payers.filter(g=>!g.paid);
   const pct=(a,b)=>b?Math.min(100,a/b*100):0;
   return `<div class="kpis">
 <div class="card kpi"><small>Coming</small><b>${c.h}</b><em>${L('guests').filter(g=>g.status==='maybe').length} maybe · ${c.p} paying</em></div>
@@ -383,8 +435,11 @@ function vOverview(c){
 </div>
 <div class="two">
  <div class="grid">
+  <div class="card pad"><div class="head" style="margin-bottom:10px"><h3 style="margin:0">Waiting on payment</h3>${c.p?`<span class="pill">${usd(c.ven)} each</span>`:''}</div>
+   ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}">${esc(g.name)}<span>Paid ✓</span></button>`).join('')}</div><p class="note" style="margin-top:10px">Tap a name when their money comes in.</p>`:'<p class="empty" style="padding:8px 0">Everyone has paid.</p>'}
+   <div class="foot"><button class="btn" data-act="copy">Copy group chat update</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div>
   <div class="card pad"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">Next up</h3><a href="#todo" class="pill">All to-dos</a></div>
-   <div class="rows">${open.length?open.map(t=>taskRow(t,true)).join(''):'<p class="empty">Everything on the list is done.</p>'}</div></div>
+   <div class="rows">${open.length?open.map(t=>taskRow(t,true)).join(''):c.T.length?'<p class="empty">Everything on the list is done.</p>':'<p class="empty">No to-dos yet. <a href="#todo">Add one</a></p>'}</div></div>
   <div class="card pad"><h3>Meals</h3><div class="rows">${L('food').map(m=>`<div style="padding:8px 0"><b>${esc(m.meal)}</b> <span style="color:var(--mute)">${esc(m.when)}</span><div style="color:var(--mute);font-size:15px">${esc(m.who)}</div></div>`).join('')||'<p class="empty">No meals planned yet.</p>'}</div></div>
  </div>
  <div class="grid">
@@ -392,26 +447,25 @@ function vOverview(c){
    <dl class="facts"><dt>When</dt><dd>${esc(I.dates)||'—'}</dd><dt>Where</dt><dd>${esc(I.house)||'—'}</dd><dt>Candles</dt><dd>${esc(I.candle)||'—'}</dd><dt>Havdalah</dt><dd>${esc(I.havdalah)||'—'}</dd><dt>Drive</dt><dd>${esc(I.leaveBy)||'—'}</dd><dt>Pay to</dt><dd>${esc(I.payTo)||'—'}</dd></dl>
    ${I.notes?`<p style="margin:12px 0 0">${esc(I.notes)}</p>`:''}
    <p class="needw" style="margin:12px 0 0"><a class="pill" href="#guestpage">Edit trip details</a></p></div>
-  <div class="card pad"><h3>Copy the update</h3><p style="margin:0 0 10px;color:var(--mute)">Headcount, costs and what to send, ready for the group chat.</p><button class="btn" data-act="copy">Copy for group chat</button> <span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span><pre class="fb" id="fb" hidden></pre></div>
  </div>
 </div>`;
 }
 
 function vPeople(c){
-  const G=c.G,n=s=>G.filter(g=>g.status===s).length;
-  return `<div class="head"><h2>Who's coming</h2><div class="pills"><span class="pill hot">${c.h} counted</span><span class="pill">${n('in')} in</span><span class="pill">${n('maybe')} maybe</span><span class="pill">${n('out')} out</span><span class="pill">${c.paidN}/${c.p} paid</span></div></div>
-<p class="hint">"Pays" means they split the cost. Tick "Paid" when their money comes in. Notes are for diet, arrival time, anything.</p>
+  const G=c.G,n=s=>G.filter(g=>g.status===s).length,f=ui.gf||'',GL=G.filter(g=>!f||(f==='unpaid'?c.payers.includes(g)&&!g.paid:g.status===f));
+  return `<div class="head"><h2>Who's coming</h2><span class="pill hot">${c.h} counted · ${c.paidN}/${c.p} paid</span></div>
+<div class="pills fl">${[['','All',G.length],['in','In',n('in')],['maybe','Maybe',n('maybe')],['out','Out',n('out')],['unpaid','Not paid',c.payers.filter(g=>!g.paid).length]].map(([v,l,k])=>`<button class="pill" data-act="gf" data-v="${v}" aria-pressed="${(ui.gf||'')===v}">${l} <b>${k}</b></button>`).join('')}</div>
 <form class="addrow needw" data-form="guest"><input class="f" name="n" placeholder="Add a name" autocomplete="off" aria-label="Name"><button class="btn">Add</button></form>
 <details class="needw" data-d="paste" style="margin-bottom:8px"><summary>Paste a list of names</summary><div style="display:grid;gap:8px;margin-top:6px"><textarea class="f" id="paste" placeholder="One per line, or separated by commas"></textarea><button class="btn ghost" data-act="paste">Add these names</button></div></details>
 <label class="chk needw"><input type="checkbox" ${A('guests','','countMaybe')} ${D.guests.countMaybe?'checked':''}>Count maybes in food, seats and the split</label>
-<div class="card rows" style="margin-top:8px">${G.length?G.map(g=>`<div class="guest ${g.status}">
+<div class="card rows" style="margin-top:8px">${GL.length?GL.map(g=>`<div class="guest ${g.status}">
  <span class="nm">${inp('guests',g.id,'name',g.name,'bare aria-label="Name"')}</span>
  <div class="seg" role="group" aria-label="Status">${['in','maybe','out'].map(v=>`<button data-act="gstat" data-i="${esc(g.id)}" data-v="${v}" aria-pressed="${g.status===v}">${v==='in'?'In':v==='maybe'?'Maybe':'Out'}</button>`).join('')}</div>
  <label class="chk cp"><input type="checkbox" ${A('guests',g.id,'pays')} ${g.pays!==false?'checked':''}>Pays</label>
  <label class="chk cd2"><input type="checkbox" ${A('guests',g.id,'paid')} ${g.paid?'checked':''} ${g.pays===false?'disabled':''}>Paid</label>
  <span class="owe ${g.paid?'paid':''}">${!c.counted(g)?'—':g.pays===false?'covered':g.paid?'✓ '+usd(c.ven):usd(c.ven)}</span>
  <button class="ib x needw" data-act="del" data-s="guests" data-i="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button>
- <span class="nt">${inp('guests',g.id,'note',g.note,'placeholder="Add a note" aria-label="Note"')}</span></div>`).join(''):'<p class="empty">No one yet. Add the first name above.</p>'}</div>`;
+ <span class="nt">${inp('guests',g.id,'note',g.note,'placeholder="Add a note" aria-label="Note"')}</span></div>`).join(''):(G.length?'<p class="empty">Nobody in this filter.</p>':'<p class="empty">No one yet. Add the first name above.</p>')}</div>`;
 }
 
 function vMoney(c){
@@ -504,7 +558,6 @@ function vGuestPage(){const I=D.info;
 <label class="lbl" style="grid-column:1/-1">Drive plan${inp('info','','leaveBy',I.leaveBy)}</label>
 <label class="lbl" style="grid-column:1/-1">Directions<textarea class="f" ${A('info','','route')}>${esc(I.route)}</textarea></label>
 <label class="lbl" style="grid-column:1/-1">Parking${inp('info','','parking',I.parking)}</label>
-<label class="lbl" style="grid-column:1/-1">Welcome message<textarea class="f" ${A('info','','welcome')}>${esc(I.welcome)}</textarea></label>
 <div style="grid-column:1/-1"><h3 style="margin:8px 0 6px">Photos</h3><p class="hint" style="margin:0 0 10px">Cover is the big photo at the top, Directions sits beside Getting there, Gallery shows under The Ranch.</p>
 <div class="phgrid">${(I.photos||[]).map(p=>`<div class="phrow">${ph(p.src,'thumb','')}<select class="f" data-ph="${esc(p.id)}" data-pf="role" aria-label="Where it shows">${[['hero','Cover'],['directions','Directions'],['gallery','Gallery'],['hidden','Hidden']].map(([v,l])=>`<option value="${v}"${p.role===v?' selected':''}>${l}</option>`).join('')}</select><button class="ib x" data-act="phdel" data-v="${esc(p.id)}" aria-label="Remove photo">×</button></div>`).join('')}</div>
 <label class="btn ghost" style="display:inline-flex;align-items:center;margin-top:10px;cursor:pointer">Upload photos<input id="photoIn" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label> <span id="upMsg" class="muted"></span></div>
@@ -669,7 +722,7 @@ function render(){
   view.innerHTML=TABS[t](c);
   openD.forEach(k=>{const d=view.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
   document.querySelectorAll('nav a').forEach(x=>{if(x.getAttribute('href')==='#'+t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
+  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('tabbar').hidden=!adm;$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');$('moreBtn').classList.toggle('on',['food','plan','todo','guestpage'].includes(t));$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
   if(RO&&adm)view.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
   if(t==='pin'){const pi=view.querySelector('.pin');if(pi)pi.focus()}
   $('title').textContent=(D.info.title||'Idyllwild Shabbaton')+' · Admin';
@@ -741,6 +794,7 @@ view.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,s=b.dataset.s,i=b.dataset.i;
   if(a==='copy'){const t=summary();try{await navigator.clipboard.writeText(t);const c=$('copied');c.hidden=false;setTimeout(()=>c.hidden=true,1800)}catch(x){const f=$('fb');f.textContent=t;f.hidden=false}return}
   if(a==='own'){ui.owner=b.dataset.v;render();return}
+  if(a==='gf'){ui.gf=b.dataset.v;render();return}
   if(a==='cal'){ui.cal=!ui.cal;render();return}
   if(a==='ics'){ui.cal=false;ics();render();return}
   if(a==='home'){location.hash='home';return}
@@ -753,6 +807,7 @@ view.addEventListener('click',async e=>{
   if(a==='add'){const n=NEW[s]();L(s).push(n);touch(s);render();const el=view.querySelector(`[data-s="${s}"][data-i="${n.id}"]`);if(el){el.focus();el.select&&el.select()}return}
   if(a==='del'){const o=item(s,i);remember(s,`Removed ${o.name||o.text||o.meal||o.title||o.driver||'item'}`);D[s].list=L(s).filter(x=>x.id!==i);touch(s);render();return}
   if(a==='up'||a==='down'){const l=L(s),k=l.findIndex(x=>x.id===i),j=a==='up'?k-1:k+1;if(j<0||j>=l.length)return;const [m]=l.splice(k,1);l.splice(j,0,m);touch(s);render();return}
+  if(a==='markpaid'){const g=item('guests',i);if(g){remember('guests',`Marked ${g.name} paid`);g.paid=true;touch('guests');render()}return}
   if(a==='gstat'){const g=item('guests',i);g.status=b.dataset.v;touch('guests');render();return}
   if(a==='unride'){const r=item('rides',i);r.passengers=(r.passengers||[]).filter(x=>x!==b.dataset.v);touch('rides');render();return}
   if(a==='paste'){const t=$('paste').value;if(t.trim())addNames(t.split(/[\n,]+|\s+and\s+/i));return}
@@ -773,7 +828,9 @@ function summary(){
   return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}\nPaid so far: ${c.paidN}/${c.p}`;
 }
 
-window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
+window.$('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
+$('sheet').addEventListener('click',e=>{if(e.target.closest('a,[data-close]')){$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false')}});
+addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
 
 /* ---------- start ---------- */
 render();
