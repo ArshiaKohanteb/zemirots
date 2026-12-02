@@ -342,6 +342,10 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 .cr .lt{font-size:17px;min-width:0}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .ged .money{width:auto;display:flex;align-items:center;gap:6px}
+.cnt{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.ev3 .cmain{grid-template-columns:78px minmax(0,1fr);column-gap:10px}.ev3 .tm3{grid-row:1/3;font-weight:700;color:light-dark(#a85f12,var(--ember));font-size:14px;padding-top:2px}.ev3 .cf{grid-column:2}
+.ev3 .gtag{font-style:normal;font-size:11px;margin-left:6px;vertical-align:2px}
+.clist .dayhd{padding:14px 16px 2px;color:light-dark(#a85f12,var(--ember))}
 details.opts{margin-top:14px}.optsb{display:grid;gap:10px;margin-top:8px}
 /* ---- admin: phone ---- */
 #tabbar{display:none}
@@ -525,23 +529,29 @@ ${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" ty
 }
 
 function vFood(){
-  const n=L('food').length;
-  return `<div class="head"><h2>Food</h2>${addBtn('food','+ Add meal')}</div><p class="hint">One card per meal: who's handling it and what's on it.</p>
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))">${L('food').map((m,i)=>`<div class="card meal">
-<div class="row1">${inp('food',m.id,'meal',m.meal,'bare aria-label="Meal"')}${ctl('food',m.id,i,n)}</div>
-<div class="form" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label class="lbl">When${inp('food',m.id,'when',m.when)}</label><label class="lbl">Who's handling it${inp('food',m.id,'who',m.who)}</label></div>
-<label class="lbl">Menu<textarea class="f" ${A('food',m.id,'items')}>${esc(m.items)}</textarea></label></div>`).join('')||'<p class="empty card">No meals yet.</p>'}</div>`;
+  const F=L('food'),n=F.length;
+  return `<div class="head"><h2>Food</h2>${addBtn('food','+ Add meal')}</div><p class="hint">Tap a meal to edit who's handling it and what's on it.</p>
+<div class="card rows clist">${F.map((m,i)=>{const op=ui.open===m.id,it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="cr${op?' op':''}">
+<button class="cmain" data-act="open" data-i="${esc(m.id)}" aria-expanded="${op}"><span class="cn">${esc(m.meal)||'Untitled meal'}</span><span class="cf">${esc([m.when,m.who].filter(Boolean).join(' · ')||'Tap to add details')}</span></button>
+<span class="cnt">${it.length?it.length+' item'+(it.length>1?'s':''):''}</span></div>
+${op?`<div class="ged">
+<label class="lbl">Meal${inp('food',m.id,'meal',m.meal,'autocomplete="off"')}</label>
+<div class="cgrid"><label class="lbl">When${inp('food',m.id,'when',m.when)}</label><label class="lbl">Who's handling it${inp('food',m.id,'who',m.who)}</label></div>
+<label class="lbl">Menu (one per line)<textarea class="f" ${A('food',m.id,'items')}>${esc(m.items)}</textarea></label>
+<div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="food" data-i="${esc(m.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="food" data-i="${esc(m.id)}" aria-label="Move down" ${i===n-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="food" data-i="${esc(m.id)}">Delete meal</button></div></div>`:''}`}).join('')||'<p class="empty">No meals yet.</p>'}</div>`;
 }
 
 function vPlan(){
   const P=L('plan'),n=P.length;let last='';
-  return `<div class="head"><h2>Schedule</h2>${addBtn('plan','+ Add item')}</div><p class="hint">Pick the day, then the time. Arrows move an item up or down.</p>
-<div class="card rows">${P.map((e,i)=>{const hd=e.day!==last?`<div class="dayhd">${esc(DAYNAME[e.day]||e.day)}</div>`:'';last=e.day;return hd+`<div class="ev">
-<select class="f" ${A('plan',e.id,'day')} aria-label="Day">${DAYS.map(d=>`<option${d===e.day?' selected':''}>${d}</option>`).join('')}</select>
-${inp('plan',e.id,'time',e.time,'placeholder="Time" aria-label="Time"')}
-<span class="tt">${inp('plan',e.id,'title',e.title,'bare placeholder="What" aria-label="What"')}</span>
-<span class="ctl">${ctl('plan',e.id,i,n)}</span>
-<span class="nt">${inp('plan',e.id,'note',e.note,'placeholder="Details" aria-label="Details" style="height:36px;font-size:14px;color:var(--mute)"')}<label class="chk"><input type="checkbox" ${A('plan',e.id,'hidden')} ${e.hidden?'checked':''}>Organizers only (hide from guests)</label></span></div>`}).join('')||'<p class="empty">Nothing scheduled yet.</p>'}</div>`;
+  return `<div class="head"><h2>Schedule</h2>${addBtn('plan','+ Add item')}</div><p class="hint">Tap an item to edit it.</p>
+<div class="card rows clist">${P.map((e,i)=>{const op=ui.open===e.id,hd=e.day!==last?`<div class="dayhd">${esc(DAYNAME[e.day]||e.day)}</div>`:'';last=e.day;return hd+`<div class="cr ev3${op?' op':''}">
+<button class="cmain" data-act="open" data-i="${esc(e.id)}" aria-expanded="${op}"><span class="tm3">${esc(e.time)||'—'}</span><span class="cn">${esc(e.title)||'Untitled'}${e.hidden?' <em class="gtag">Organizers</em>':''}</span>${e.note?`<span class="cf">${esc(e.note)}</span>`:''}</button></div>
+${op?`<div class="ged">
+<label class="lbl">What${inp('plan',e.id,'title',e.title,'autocomplete="off"')}</label>
+<div class="cgrid"><label class="lbl">Day<select class="f" ${A('plan',e.id,'day')}>${DAYS.map(d=>`<option value="${d}"${d===e.day?' selected':''}>${esc(DAYNAME[d]||d)}</option>`).join('')}</select></label><label class="lbl">Time${inp('plan',e.id,'time',e.time,'placeholder="e.g. 3:30 PM"')}</label></div>
+<label class="lbl">Details${inp('plan',e.id,'note',e.note)}</label>
+<label class="chk"><input type="checkbox" ${A('plan',e.id,'hidden')} ${e.hidden?'checked':''}>Organizers only</label>
+<div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="plan" data-i="${esc(e.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="plan" data-i="${esc(e.id)}" aria-label="Move down" ${i===n-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="plan" data-i="${esc(e.id)}">Delete</button></div></div>`:''}`}).join('')||'<p class="empty">Nothing scheduled yet.</p>'}</div>`;
 }
 
 function taskRow(t,mini){
@@ -561,12 +571,12 @@ function vTodo(c){
 function vRides(c){
   const R=L('rides'),byId=Object.fromEntries(c.G.map(g=>[g.id,g])),need=c.inG.filter(g=>!c.seated.has(g.id)),n=R.length;
   return `<div class="head"><h2>Rides</h2><div class="pills"><span class="pill hot">${c.seats} seats for ${c.h}</span><span class="pill">${need.length} need a ride</span></div></div>
-<p class="hint">${esc(D.info.leaveBy)||'Plan to be up the mountain before dark.'}</p>
+<p class="hint">Everyone has to be up the mountain before candle lighting. Guests get their exact leave time on the trip page.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${R.map((r,i)=>{const ps=(r.passengers||[]).filter(id=>byId[id]),full=ps.length>=num(r.seats);return `<div class="card car">
-<div class="row1">${inp('rides',r.id,'driver',r.driver,'bare placeholder="Driver" aria-label="Driver"')}<span class="seats ${full?'full':''}">${ps.length}/${num(r.seats)}</span>${ctl('rides',r.id,i,n)}</div>
+<div class="row1">${inp('rides',r.id,'driver',r.driver,'bare placeholder="Driver" aria-label="Driver"')}<span class="seats ${full?'full':''}">${ps.length}/${num(r.seats)} seats</span></div>
 <div class="form" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><label class="lbl">Car${inp('rides',r.id,'car',r.car)}</label><label class="lbl">Seats<input class="f" type="number" min="1" ${A('rides',r.id,'seats')} value="${esc(r.seats)}"></label><label class="lbl">Leaving${inp('rides',r.id,'leaving',r.leaving)}</label></div>
 <div class="chips">${ps.map(id=>`<span class="chip">${esc(byId[id].name)}<button class="needw" data-act="unride" data-i="${esc(r.id)}" data-v="${esc(id)}" aria-label="Take ${esc(byId[id].name)} out">×</button></span>`).join('')||'<span style="color:var(--mute)">No riders yet</span>'}</div>
-${need.length&&!full?`<select class="f needw" data-ride="${esc(r.id)}" aria-label="Add a rider"><option value="">+ Add a rider</option>${need.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>`:''}</div>`}).join('')||'<p class="empty card">No cars yet.</p>'}</div>
+${need.length&&!full?`<select class="f needw" data-ride="${esc(r.id)}" aria-label="Add a rider"><option value="">+ Add a rider</option>${need.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>`:''}<div class="gedf" style="margin:0"><button class="linkdel needw" data-act="del" data-s="rides" data-i="${esc(r.id)}">Remove car</button></div></div>`}).join('')||'<p class="empty card">No cars yet.</p>'}</div>
 <div class="foot">${addBtn('rides','+ Add a car')}</div>
 ${need.length?`<p class="note">Still need a ride: ${need.map(g=>esc(g.name)).join(', ')}</p>`:''}`;
 }
