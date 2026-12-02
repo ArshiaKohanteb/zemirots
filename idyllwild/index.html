@@ -184,9 +184,9 @@ body.guest #banner{max-width:1100px}
 .fct .ic{width:42px;height:42px;border-radius:12px;background:var(--g-soft);display:grid;place-items:center;flex:none;color:var(--g-pine)}
 .fct small{display:block;color:var(--g-mute);font-size:13px;font-weight:600}.fct b{display:block;font-size:17px;line-height:1.3}
 /* drive */
-.drive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden}
+.drive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .drive .l{padding:clamp(22px,3vw,34px)}
-.drive .r{background:linear-gradient(160deg,#2e5546,#1f3d33);color:#f2f5f2;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center;min-height:300px}
+.drive .r{background:linear-gradient(160deg,#2e5546,#1f3d33);color:#f2f5f2;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:center;min-height:300px;border-radius:0 22px 22px 0}
 .addr2{position:relative;margin:14px 0 10px}
 .addr2 input{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--g-line);background:#fbfaf7;padding:0 16px;font:500 17px Figtree,sans-serif;color:var(--g-ink)}
 .addr2 input:focus{outline:none;border-color:var(--g-pine);box-shadow:0 0 0 4px rgba(46,85,70,.12)}
@@ -204,7 +204,7 @@ body.guest #banner{max-width:1100px}
 .tline b{display:block;color:#fff;font-size:16px}
 .drive .r .btn{align-self:flex-start}
 .drive .r .fine{font-size:13px;color:#b9cbc0;margin:14px 0 0}
-.drive .r.empty{align-items:flex-start}.drive .r.empty p{color:#dfe8e2;max-width:34ch}
+.drive .r.empty{align-items:flex-start;text-align:left}.drive .r.empty p{color:#dfe8e2;max-width:34ch}
 /* weekend */
 .daytabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .daytabs button{border:1.5px solid var(--g-line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:600 15px Figtree,sans-serif;color:var(--g-ink);cursor:pointer}
@@ -258,7 +258,7 @@ body.guest #banner{max-width:1100px}
 .foot2 b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:26px;color:var(--g-ink);font-weight:600;margin-bottom:4px}
 body.guest #corner{background:#fff;border-color:var(--g-line);color:#9aa3a9}
 body.guest :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
-@media(max-width:900px){.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.drive,.two2,.there2{grid-template-columns:minmax(0,1fr)}.there2 .ph{min-height:220px}}
+@media(max-width:900px){.drive .r{border-radius:0 0 22px 22px}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.drive,.two2,.there2{grid-template-columns:minmax(0,1fr)}.there2 .ph{min-height:220px}}
 @media(max-width:600px){.tl2 .row{grid-template-columns:84px 16px minmax(0,1fr);gap:8px}.plist{grid-template-columns:minmax(0,1fr)}.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal2 .g0,.gal2.n2 .g1,.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2;grid-row:span 1}.cd2 .u{min-width:64px}.cd2 .lbl2{flex-basis:100%;padding:4px 0 0}.fct{padding:12px}.fct .ic{width:36px;height:36px}.fct b{font-size:15px}}
 
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -523,7 +523,7 @@ let sgT=null,sgN=0;
 async function suggest(q){const n=++sgN;if(q.trim().length<3){ui.drive.sugg=[];paintSugg();return}
   try{const r=await fetch('https://photon.komoot.io/api/?limit=5&lat=34.05&lon=-118.25&q='+encodeURIComponent(q));const j=await r.json();if(n!==sgN)return;
     ui.drive.sugg=(j.features||[]).map(f=>{const p=f.properties||{},st=[p.housenumber,p.street].filter(Boolean).join(' ');const label=p.name&&p.name!==p.street?p.name:(st||p.city||p.name||'');
-      return {label,sub:[label===st?'':st,p.city,p.state].filter(Boolean).join(', '),short:p.city||label,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}}).filter(x=>x.label);
+      return {label,sub:[label===st?'':st,p.city,p.state].filter(Boolean).join(', '),short:label,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}}).filter(x=>x.label);
     paintSugg()}catch(e){}}
 async function route(o){ui.drive.origin=o;ui.drive.sugg=[];ui.drive.err='';ui.drive.loading=true;paintSugg();paintDrive();
   try{localStorage.setItem('idy-origin',JSON.stringify(o))}catch(e){}
