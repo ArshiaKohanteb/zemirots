@@ -460,7 +460,6 @@ function vGuestPage(){const I=D.info;
 <label class="lbl" style="grid-column:1/-1">Directions<textarea class="f" ${A('info','','route')}>${esc(I.route)}</textarea></label>
 <label class="lbl" style="grid-column:1/-1">Parking${inp('info','','parking',I.parking)}</label>
 <label class="lbl" style="grid-column:1/-1">Welcome message<textarea class="f" ${A('info','','welcome')}>${esc(I.welcome)}</textarea></label>
-<label class="lbl" style="grid-column:1/-1">What to bring (one per line)<textarea class="f" ${A('info','','bring')}>${esc(I.bring)}</textarea></label>
 <div style="grid-column:1/-1"><h3 style="margin:8px 0 6px">Photos</h3><p class="hint" style="margin:0 0 10px">Cover is the big photo at the top, Directions sits beside Getting there, Gallery shows under The Ranch.</p>
 <div class="phgrid">${(I.photos||[]).map(p=>`<div class="phrow">${ph(p.src,'thumb','')}<select class="f" data-ph="${esc(p.id)}" data-pf="role" aria-label="Where it shows">${[['hero','Cover'],['directions','Directions'],['gallery','Gallery'],['hidden','Hidden']].map(([v,l])=>`<option value="${v}"${p.role===v?' selected':''}>${l}</option>`).join('')}</select><button class="ib x" data-act="phdel" data-v="${esc(p.id)}" aria-label="Remove photo">×</button></div>`).join('')}</div>
 <label class="btn ghost" style="display:inline-flex;align-items:center;margin-top:10px;cursor:pointer">Upload photos<input id="photoIn" type="file" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label> <span id="upMsg" class="muted"></span></div>
@@ -544,7 +543,7 @@ function vHome(c){
   const fri=(WX||[])[0],candleT=(I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim(),havT=(I.havdalah||'').replace(/^Sat\s*/,'');
   const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
   const dd=ui.drive||{};
-  const navs=[['drive','Plan your drive'],['plan','The weekend'],['wx','Weather'],['there','Getting there'],['food','Food'],...(gal.length?[['ranch','The Ranch']]:[]),['pack','What to bring']];
+  const navs=[['drive','Plan your drive'],['plan','The weekend'],['wx','Weather'],['there','Getting there'],['food','Food'],...(gal.length?[['ranch','The Ranch']]:[])];
   return `<div class="gp">
 <section class="h2o">${hero?ph(hero.src,'photo','The Ranch'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
 <div class="wrap"><span class="eyebrow">${esc(I.dates||'')}</span>
@@ -589,9 +588,6 @@ ${I.leaveBy?`<div class="note2">${esc(I.leaveBy)}</div>`:''}${I.route?`<p style=
 <section class="sec" id="sec-food"><h2>On the menu</h2><p class="lead">What we're eating all weekend.</p><div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div></section>
 
 ${gal.length?`<section class="sec" id="sec-ranch"><h2>The Ranch</h2><p class="lead">Where we're staying.</p><div class="gal2 n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></section>`:''}
-
-<section class="sec" id="sec-pack"><div class="card pack2"><h2>What to bring</h2><p class="lead" style="margin:0">${packed} of ${bring.length} packed. Your checklist saves on this phone.</p><div class="prog"><i style="width:${bring.length?packed/bring.length*100:0}%"></i></div>
-<div class="plist">${bring.map((b,i)=>`<label><input type="checkbox" data-bring="${i}" ${ticks[i]?'checked':''}><span>${esc(b)}</span></label>`).join('')}</div></div></section>
 </div>
 <footer class="foot2"><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
 </div>`;
