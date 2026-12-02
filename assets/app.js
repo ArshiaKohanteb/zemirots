@@ -253,9 +253,16 @@
   }
 
   /* ------------------------------------------------------------------ one song */
-  const PREFS_KEY = "zemirot-reading";
-  const prefs = Object.assign({ mode: "both", dialect: "modern", trans: false, fs: 1 }, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
-  const savePrefs = () => localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  // Reading choices carry across every song. Translation is on by default;
+  // switching it off lasts for this visit only.
+  const PREFS_KEY = "zemirot-reading-v2";
+  const prefs = Object.assign({ mode: "he", dialect: "modern", fs: 1 }, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"));
+  prefs.trans = sessionStorage.getItem("zemirot-translation") !== "off";
+  const savePrefs = () => {
+    const { trans, ...keep } = prefs;
+    localStorage.setItem(PREFS_KEY, JSON.stringify(keep));
+    sessionStorage.setItem("zemirot-translation", trans ? "on" : "off");
+  };
   const SIZES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
   const DIALECTS = [["modern", "Modern"], ["ashkenazi", "Ashkenazi"], ["mizrahi", "Sephardi"]];
   const songCache = new Map();
@@ -300,18 +307,23 @@
     const avg = heLines.length ? heLines.reduce((a, l) => a + l.he.length, 0) / heLines.length : 0;
     const hasTr = heLines.some((l) => l.tr);
     const aligned = lines.some((l) => l.en);
-    lyr.className = `lyrics mode-${hasTr ? prefs.mode : "he"}${avg > 95 ? " prose" : ""}${aligned && prefs.trans ? " show-en" : ""}`;
-    lyr.style.setProperty("--fs", SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(prefs.fs) === -1 ? 1 : SIZES.indexOf(prefs.fs)))]);
-    lyr.innerHTML = data.stanzas.map((st) => `<div class="stanza">${st.map(lineHTML).join("")}</div>`).join("")
+    const hasTrans = aligned || !!data.translation;
+    const showTrans = hasTrans && prefs.trans;
+    const layout = showTrans ? (aligned ? " side side-lines" : " side side-block") : "";
+    lyr.className = `lyrics mode-${hasTr ? prefs.mode : "he"}${avg > 95 ? " prose" : ""}${layout}`;
+    lyr.style.setProperty("--fs", prefs.fs);
+    const body = data.stanzas.map((st) => `<div class="stanza">${st.map(lineHTML).join("")}</div>`).join("")
       || `<p class="empty">The words for this one aren't typed up yet. Tap “As printed” to see it in the book.</p>`;
+    lyr.innerHTML = showTrans && !aligned
+      ? `<div class="col-he">${body}</div><div class="col-en" lang="en">${paragraphs(data.translation)}</div>`
+      : body;
 
-    // controls
     const c = $("#reading-controls");
     const seg = (val, label, title) => `<button type="button" data-mode="${val}" aria-pressed="${prefs.mode === val}" title="${title}">${label}</button>`;
     c.innerHTML = `
-      ${hasTr ? `<div class="seg" role="group" aria-label="What to show">${seg("he", "עברית", "Hebrew only")}${seg("both", "Both", "Hebrew with transliteration")}${seg("tr", "Aa", "Transliteration only")}</div>
-      <label class="pick"><span>Style</span><select id="dialect">${DIALECTS.map(([v, l]) => `<option value="${v}" ${prefs.dialect === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}
-      ${aligned || data.translation ? `<button type="button" class="tog" id="tog-trans" aria-pressed="${prefs.trans}">English</button>` : ""}
+      ${hasTr ? `<div class="seg" role="group" aria-label="What to show">${seg("he", "עברית", "Hebrew only")}${seg("both", "+ Transliteration", "Hebrew with transliteration")}${seg("tr", "Aa", "Transliteration only")}</div>
+      <label class="pick"${prefs.mode === "he" ? " hidden" : ""}><span>Style</span><select id="dialect">${DIALECTS.map(([v, l]) => `<option value="${v}" ${prefs.dialect === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}
+      ${hasTrans ? `<button type="button" class="tog" id="tog-trans" aria-pressed="${prefs.trans}">Translation</button>` : ""}
       ${data.kind === "book" ? `<button type="button" class="tog" id="tog-printed" aria-pressed="false">As printed</button>` : ""}
       <button type="button" class="tog" id="tog-table" title="Big text for the table">Table mode</button>`;
     $$(".seg button", c).forEach((b) => b.addEventListener("click", () => { prefs.mode = b.dataset.mode; savePrefs(); renderLyrics(data); }));
@@ -328,19 +340,7 @@
     });
     $("#tog-table", c).addEventListener("click", toggleTable);
 
-    // translation block when it isn't line by line
-    const ex = $("#extras");
-    let html = "";
-    if (data.translation && !aligned && prefs.trans) html += `<section class="extra"><h3>Translation</h3>${paragraphs(data.translation)}</section>`;
-    if (data.audio && data.audio.length) html += `<section class="extra"><h3>Listen</h3>${data.audio.map((a, i) =>
-      `<div class="track"><span>${esc(a.label || `Recording ${i + 1}`)}</span><audio controls preload="none" src="${esc(a.url)}"></audio></div>`).join("")}</section>`;
-    if (data.video && data.video.length) html += `<section class="extra"><h3>Watch</h3><div class="videos">${data.video.map((v) =>
-      `<button type="button" class="yt" data-yt="${esc(v.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg)" aria-label="Play video"><span>▶</span></button>`).join("")}</div></section>`;
-    if (data.info) html += `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>`;
-    ex.innerHTML = html;
-    $$(".yt", ex).forEach((b) => b.addEventListener("click", () => {
-      b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>`;
-    }));
+    $("#extras").innerHTML = data.info ? `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>` : "";
   }
 
   function setSize(d) {
@@ -438,7 +438,7 @@
     let sx = 0, sy = 0, st = 0;
     const area = $("#view-song");
     area.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1 || e.target.closest("audio, select, iframe, .seg")) { st = 0; return; }
+      if (e.touches.length !== 1 || e.target.closest("select, .seg")) { st = 0; return; }
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     }, { passive: true });
     area.addEventListener("touchend", (e) => {

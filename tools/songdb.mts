@@ -81,15 +81,6 @@ mkdirSync(join(OUT, "songs"), { recursive: true });
 const index: any[] = [];
 const claimed = new Map<number, string>(); // db id -> book id
 
-function recordingsOf(d: DbSong) {
-  return {
-    audio: (d.recordings || []).filter((r: any) => r.audioUrl).slice(0, 6)
-      .map((r: any) => ({ url: r.audioUrl, label: SOURCE_RE.test(r.description || "") ? "" : r.description || "" })),
-    video: (d.videos || []).filter((v: any) => v.provider === "youtube" && v.videoId).slice(0, 3)
-      .map((v: any) => ({ yt: v.videoId })),
-  };
-}
-
 function dbStanzas(d: DbSong) {
   const he = dbText(d).replace(/\r/g, "").split("\n");
   const en = ((d.translation || "") as string).replace(/\r/g, "").split("\n");
@@ -161,7 +152,6 @@ for (const s of book.songs) {
     const dbCount = words(dbText(d)).length;
     if (d.translation && dbCount <= bookCount * 2.2) extra.translation = cleanInfo(d.translation);
     if (cleanInfo(d.information)) extra.info = cleanInfo(d.information);
-    Object.assign(extra, recordingsOf(d));
   }
   const song = {
     id: s.id, kind: "book", section: s.section, num: s.num, he: s.he, tr: s.tr, en: s.en, fa: s.fa,
@@ -171,7 +161,7 @@ for (const s of book.songs) {
   index.push({
     id: s.id, k: "book", sec: s.section, num: s.num || undefined, he: s.he || undefined, tr: s.tr,
     en: s.en || undefined, fa: s.fa || undefined, aka: s.aka || undefined, first: firstLine(stanzas),
-    pg: s.bookPage, au: extra.audio?.length ? 1 : undefined, tl: extra.translation ? 1 : undefined,
+    pg: s.bookPage, tl: extra.translation ? 1 : undefined,
     occ: d?.occasions?.length ? d.occasions : undefined,
   });
 }
@@ -187,14 +177,14 @@ for (const d of dbSongs) {
   const song: any = {
     id, kind: "library", he: d.titleHe || "", tr, en: d.titleEn && d.titleEn !== tr ? d.titleEn : "",
     occasions: d.occasions || [], traditions: d.traditions || [], language: d.language,
-    stanzas, info: cleanInfo(d.information), ...recordingsOf(d),
+    stanzas, info: cleanInfo(d.information),
   };
   if (d.translation && !aligned) song.translation = cleanInfo(d.translation);
   writeFileSync(join(OUT, "songs", `${id}.json`), JSON.stringify(song));
   lib.push({
     id, k: "lib", he: d.titleHe || undefined, tr, en: song.en || undefined, first: firstLine(stanzas),
     occ: d.occasions?.length ? d.occasions : undefined, trad: d.traditions?.length ? d.traditions : undefined,
-    au: song.audio.length ? 1 : undefined, tl: d.translation ? 1 : undefined,
+    tl: d.translation ? 1 : undefined,
   });
 }
 lib.sort((a, b) => (a.tr || "").localeCompare(b.tr || "", "en", { sensitivity: "base" }));
