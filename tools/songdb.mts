@@ -34,6 +34,7 @@ const canon: Record<string, any> = readJson(join(ROOT, "data", "canon", "library
 const redirects: Record<string, string> = maybe(join(ROOT, "data", "canon", "redirects.json"), {});
 const manifest: Record<string, any> = readJson(join(ROOT, "data", "rights", "manifest.json"));
 const notes: Record<string, string> = maybe(join(ROOT, "data", "notes.json"), {});
+const textFix: Record<string, any> = maybe(join(ROOT, "data", "text-overrides.json"), {});
 const ownTr: Record<string, any> = maybe(join(ROOT, "data", "translations.json"), {});
 const textOf = (id: string) => maybe(join(ROOT, "data", "canon", "texts", `${id}.json`), {});
 
@@ -95,8 +96,11 @@ for (const s of book.songs) {
   const poetic = ["fast", "slow", "zemirot", "havdalah"].includes(s.section);
   let stanzas: Line[][] = [];
   if (rec.fields.lyrics.publish) {
-    if (!bookText[s.id]) throw new Error(`missing local/book-text.json entry for ${s.id}`);
-    stanzas = bookText[s.id].map((st) => phrase(st, poetic));
+    if (textFix[s.id]) stanzas = structuredClone(textFix[s.id].stanzas);
+    else {
+      if (!bookText[s.id]) throw new Error(`missing local/book-text.json entry for ${s.id}`);
+      stanzas = bookText[s.id].map((st) => phrase(st, poetic));
+    }
     if (!rec.fields.transliteration.publish) stanzas.forEach((st) => st.forEach((l) => delete l.tr));
     const own = ownTr[s.id];
     if (own && rec.fields.translation.publish && rec.fields.translation.status === "independent") {
@@ -108,7 +112,7 @@ for (const s of book.songs) {
   const song: any = {
     id: s.id, kind: "book", section: s.section, num: s.num, he: s.he, tr: s.tr, en: s.en, fa: s.fa,
     page: s.page, bookPage: s.bookPage, stanzas, withheld: !rec.fields.lyrics.publish,
-    printed: !!rec.fields.printed?.publish, credits: credits(rec, texts),
+    printed: !!rec.fields.printed?.publish && !textFix[s.id], credits: credits(rec, texts),
   };
   if (rec.fields.translation.publish && texts.en) song.translation = texts.en.segments.join("\n\n");
   if (rec.fields.notes.publish) song.info = notes[s.id];
