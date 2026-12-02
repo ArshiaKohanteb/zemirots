@@ -161,13 +161,12 @@ body.gmode #banner{max-width:1100px}
 .gp a{color:var(--g-pine)}
 /* hero */
 .h2o{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2b25}
-.h2o .ph.photo{position:absolute;inset:0;background-position:center 42%;animation:kb 30s ease-out both}
+.h2o .ph.photo{position:absolute;inset:0;background-position:center 30%;animation:kb 30s ease-out both}
 .h2o .veil{position:absolute;inset:0;background:radial-gradient(75% 90% at 10% 60%,rgba(8,12,18,.55),transparent 72%),linear-gradient(180deg,rgba(8,12,18,.28) 0%,rgba(8,12,18,0) 22%,rgba(8,12,18,.08) 45%,rgba(8,12,18,.62) 78%,rgba(8,12,18,.86) 100%)}
 .h2o .wrap{position:relative;width:100%;padding-bottom:clamp(30px,6vw,70px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:16px}
 .h2o h1{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(60px,11vw,148px);line-height:.9;letter-spacing:-.03em;margin:0;text-shadow:0 6px 50px rgba(0,0,0,.4)}
 .h2o h1 em{display:block;font-style:italic;font-weight:450;letter-spacing:-.02em;padding:0 .08em .1em 0;margin-left:.04em;background:linear-gradient(175deg,#fff4d6 0%,#ffd77d 40%,#f3a93a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
-@media(min-width:900px){.h2o .ph.photo{inset:-8px;filter:blur(1.1px) saturate(1.06)}}
 .h2o .heb{font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:500;font-size:clamp(20px,2.3vw,28px);color:#ffd98a;letter-spacing:.02em;margin:2px 0 4px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
 .h2o .hr2{display:flex;align-items:center;gap:12px;margin:18px 0 2px;color:#ffd277}.h2o .hr2 i{display:block;height:1px;width:clamp(40px,7vw,90px);background:linear-gradient(90deg,rgba(255,210,119,0),#ffd277)}.h2o .hr2 i:last-child{background:linear-gradient(90deg,#ffd277,rgba(255,210,119,0))}.h2o .hr2 svg{width:18px;height:18px;fill:currentColor;filter:drop-shadow(0 0 8px rgba(255,190,80,.8))}
 .h2o .sub{font-size:clamp(17px,1.9vw,21px);font-weight:500;margin:12px 0 26px;color:rgba(255,255,255,.92);max-width:42ch;text-shadow:0 1px 14px rgba(0,0,0,.45)}
@@ -256,6 +255,44 @@ body.gmode #banner{max-width:1100px}
 .plist input:checked+span{text-decoration:line-through;color:var(--g-mute)}
 .foot2{text-align:center;color:var(--g-mute);padding:56px 18px 70px;font-size:15px}
 .foot2 b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:26px;color:var(--g-ink);font-weight:600;margin-bottom:4px}
+/* zones */
+.zone{padding:clamp(60px,8vw,104px) 0;scroll-margin-top:54px;position:relative}
+.gp .kick{display:inline-block;font:700 12.5px Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--g-amber);margin-bottom:10px}
+.gp .zone h2{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(34px,4.6vw,56px);letter-spacing:-.02em;line-height:1.02;margin:0 0 12px}
+.gp .h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;margin:0 0 4px;line-height:1.15}
+.gp .zone .lead{font-size:clamp(17px,1.6vw,19px);margin-bottom:28px}
+.z-vibe{background:radial-gradient(90% 70% at 85% 0%,#4a2a16 0%,rgba(74,42,22,0) 60%),radial-gradient(70% 60% at 0% 100%,#2a1d3a 0%,rgba(42,29,58,0) 60%),#140f0c;color:#f7efe3;overflow:hidden}
+.z-vibe h2{color:#fff}.z-vibe .lead{color:rgba(247,239,227,.74)!important}.z-vibe .kick{color:#ffc768}
+.vibe{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.vt{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:340px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .5s ease}
+.vt:hover{transform:translateY(-4px)}
+.vt:nth-child(1),.vt:nth-child(4){grid-column:span 7}.vt:nth-child(2),.vt:nth-child(3){grid-column:span 5}
+.vt>.ph{position:absolute;inset:0;z-index:-2;transition:transform 1.2s ease}.vt:hover>.ph{transform:scale(1.05)}
+.vt::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,0) 25%,rgba(10,8,6,.82) 100%)}
+.vt.c1{background:radial-gradient(80% 90% at 85% 10%,#ffcf7a 0%,rgba(255,207,122,0) 45%),linear-gradient(150deg,#e9894a 0%,#b3452c 45%,#4b1d2a 100%)}
+.vt.c3{background:radial-gradient(60% 60% at 80% 15%,rgba(255,210,119,.35) 0%,rgba(255,210,119,0) 60%),linear-gradient(160deg,#2b3a6b 0%,#18204a 50%,#0c1028 100%)}
+.vt.c1::after,.vt.c3::after{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35) 100%)}
+.vt .big{position:absolute;top:clamp(22px,3vw,30px);right:clamp(22px,3vw,30px);width:54px;height:54px;color:#ffe1a1;opacity:.95}.vt .big svg{width:100%;height:100%}
+.vt small{font:700 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd277}
+.vt h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1;margin:8px 0 10px}
+.vt p{margin:0;color:rgba(255,255,255,.9);max-width:38ch;font-size:16.5px;line-height:1.55}
+.going{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:34px;padding:18px 22px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04)}
+.going p{margin:0;color:rgba(247,239,227,.82);flex:1 1 280px}.going b{color:#fff}
+.av{display:flex;padding-left:10px}.av i{font-style:normal;width:40px;height:40px;border-radius:50%;margin-left:-10px;border:2px solid #140f0c;display:grid;place-items:center;font:800 15px Figtree,sans-serif;color:#2b1a00}
+.av .a0{background:#ffcf7a}.av .a1{background:#f2a66b}.av .a2{background:#b9d3a8}.av .a3{background:#e8c6ff}.av .more{background:#2c2420;color:#fff;font-size:13px}
+.z-info{background:var(--g-bg)}.z-info .facts2{margin-top:6px}
+.chan .shab2 .menorah{width:120px}
+.z-drive{background:#ffffff}
+.z-plan{background:linear-gradient(180deg,#1f3a30 0%,#16291f 100%);color:#e9f1ec}
+.z-plan h2{color:#fff}.z-plan .kick{color:#ffd277}
+.z-plan .daytabs button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#fff}.z-plan .daytabs button span{color:rgba(233,241,236,.65)}
+.z-plan .daytabs button[aria-selected=true]{background:#ffd277;border-color:#ffd277;color:#2b1a00}.z-plan .daytabs button[aria-selected=true] span{color:#6b4300}
+.z-plan .tl2{box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.z-food{background:#f3ebdd}
+.z-ranch{background:#131211}.z-ranch h2{color:#fff}.z-ranch .kick{color:#ffd277}.z-ranch .gal2 figure{background:#222}
+.gp .foot2{background:#0f0c0a;color:rgba(247,239,227,.6);padding:72px 18px 84px}.gp .foot2 b{font-family:'Fraunces',Georgia,serif;color:#fff;font-size:clamp(30px,4vw,44px)}
+.foot2 .heb2{display:block;font-family:'Frank Ruhl Libre',Georgia,serif;color:#ffd277;font-size:22px;margin-bottom:6px}
+@media(max-width:860px){.vt:nth-child(n){grid-column:1/-1;min-height:260px}}
 body.gmode #corner{background:#fff;border-color:var(--g-line);color:#9aa3a9}
 body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 @media(max-width:900px){.drive .r{border-radius:0 0 22px 22px}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.drive,.two2,.there2{grid-template-columns:minmax(0,1fr)}.there2 .ph{min-height:220px}}
@@ -547,56 +584,80 @@ function vHome(c){
   const fri=(WX||[])[0],candleT=(I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim(),havT=(I.havdalah||'').replace(/^Sat\s*/,'');
   const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
   const dd=ui.drive||{};
-  const navs=[['drive','Plan your drive'],['plan','The weekend'],['wx','Weather'],['there','Getting there'],['food','Food'],...(gal.length?[['ranch','The Ranch']]:[])];
+  const navs=[['vibe','The weekend'],['info','Essentials'],['drive','Getting there'],['plan','Schedule'],['food','Food'],...(gal.some(p=>!/creek|river|hero-ranch/i.test(p.src))?[['ranch','The Ranch']]:[])];
   const hl=String(I.headline||I.title||'Shabbat Chanukah').trim(),hw=hl.split(/\s+/),hlHTML=esc(hw[0])+(hw.length>1?`<em>${esc(hw.slice(1).join(' '))}</em>`:'');
+  const going=L('guests').filter(g=>g.status==='in'),gn=going.length,gNames=going.map(g=>String(g.name||'').replace(/\s*\d+$/,'')).filter((n,i,a)=>n&&a.indexOf(n)===i);
+  const river=photos.find(p=>/creek|river/i.test(p.src)),night=photos.find(p=>/hero-ranch/i.test(p.src))||photos.find(p=>/courtyard/i.test(p.src));
+  const used=[river&&river.src,night&&night.src];const gal2=gal.filter(p=>!used.includes(p.src));
+  const avs=going.slice(0,7).map((g,i)=>`<i class="a${i%4}">${esc(String(g.name||'?').trim()[0]||'?')}</i>`).join('')+(gn>7?`<i class="more">+${gn-7}</i>`:'');
+  const vt=(cls,img,kick,title,txt,icon)=>`<article class="vt ${cls}">${img?ph(img.src,'',title):''}${icon?`<span class="big" aria-hidden="true">${icon}</span>`:''}<small>${kick}</small><h3>${title}</h3><p>${txt}</p></article>`;
+  const icStar='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l5.5 9.5L40 10l-3.5 10.5L44 24l-7.5 3.5L40 38l-10.5-3.5L24 44l-5.5-9.5L8 38l3.5-10.5L4 24l7.5-3.5L8 10l10.5 3.5z"/></svg>';
+  const icGlass='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20l-2 14a8 8 0 0 1-16 0z"/><path d="M24 28v12M16 42h16"/><path d="M15 13h18"/></svg>';
   return `<div class="gp">
-<section class="h2o">${hero?ph(hero.src,'photo','The Ranch'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
+<section class="h2o">${hero?ph(hero.src,'photo','Idyllwild at sunset'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
 <div class="wrap"><span class="eyebrow">${esc(I.dates||'')}</span>
 ${/shabbat/i.test(hl)&&/chanuk/i.test(hl)?`<div class="heb" lang="he">שַׁבַּת חֲנֻכָּה</div>`:''}
 <h1>${hlHTML}</h1>
 <div class="hr2" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c2.2 2.6 3.3 4.7 3.3 6.4A3.3 3.3 0 0 1 12 12.7a3.3 3.3 0 0 1-3.3-3.3C8.7 7.7 9.8 5.6 12 3z"/><rect x="11" y="14" width="2" height="7" rx="1"/></svg><i></i></div>
-<p class="sub">Two nights at ${esc(I.house||'the Ranch')}, up in the pines. The first candle is lit Friday at sundown.</p>
+<p class="sub">Two nights up the mountain with ${gn||'all'} of your people. Oneg, the river, hookahs, and the best Shabbat of the year.</p>
 <div class="cd2" aria-label="Countdown to candle lighting"><div class="u"><b id="cdD">–</b><span>days</span></div><div class="u"><b id="cdH">–</b><span>hours</span></div><div class="u"><b id="cdM">–</b><span>min</span></div><div class="lbl2">until candle lighting<br><b>${esc(candleT)} Friday</b></div></div>
 <div class="cta2"><button class="btn" data-act="go" data-v="drive">Plan your drive</button>
 <div class="menu"><button class="btn glass" data-act="cal" aria-expanded="${!!ui.cal}">Add to calendar</button>${ui.cal?`<div class="menu-list"><button data-act="ics">Apple or Outlook calendar</button><a href="${esc(gcal())}" target="_blank" rel="noopener">Google Calendar</a></div>`:''}</div>
-${maps?`<a class="btn glass" href="${esc(maps)}" target="_blank" rel="noopener">Directions</a>`:''}</div></div></section>
+</div></div></section>
 <nav class="jump2" aria-label="Sections"><div class="wrap">${navs.map(([k,l])=>`<button data-act="go" data-v="${k}" data-nav="${k}">${l}</button>`).join('')}</div></nav>
-<div class="wrap">
+
+<section class="zone z-vibe" id="sec-vibe"><div class="wrap">
+<span class="kick">The weekend</span><h2>This is the one.</h2>
+<p class="lead">No phones, no traffic, no plans. Just the mountain, a full house, and four things you'll still be talking about in January.</p>
+<div class="vibe">
+${vt('c1',null,'Friday, before candles','Pre-Shabbat oneg','Pull in, grab a drink and a plate, and watch the peaks turn pink. The weekend starts the minute you arrive.',icGlass)}
+${vt('c2',river,'Saturday · rain or shine','The river','Yes, even in the rain. Especially in the rain. Nobody remembers the dry weekends.','')}
+${vt('c3',null,'Friday night','Shabbat &amp; zemirot','One long table, real food, and singing until the candles burn low. The kind of Friday night that resets you.',icStar)}
+${vt('c4',night,'Saturday night, after Havdalah','Hookahs &amp; manghal','Coals on, string lights up, music back on. Nobody is in a rush to sleep.','')}
+</div>
+${gn?`<div class="going"><div class="av">${avs}</div><p><b>${gn} people are in.</b> ${esc(gNames.slice(0,3).join(', '))}${gn>3?` and ${gn-3} more`:''}. Don't be the one hearing about it on Monday.</p></div>`:''}
+</div></section>
+
+<section class="zone z-info" id="sec-info"><div class="wrap">
+<span class="kick">Know before you go</span><h2>The essentials</h2>
 <div class="facts2">
 <div class="card fct"><span class="ic">${ico('car')}</span><div><small>Arrive by</small><b>${esc(I.arriveBy)||'TBD'}</b></div></div>
 <div class="card fct"><span class="ic">${ico('candle')}</span><div><small>Candle lighting</small><b>Fri ${esc(candleT)||'TBD'}</b></div></div>
 <div class="card fct"><span class="ic">${ico('stars')}</span><div><small>Havdalah</small><b>Sat ${esc(havT)||'TBD'}</b></div></div>
 <div class="card fct"><span class="ic">${ico('cloud')}</span><div><small>Friday up there</small><b>${fri?`${fri.hi}° / ${fri.lo}°, ${wxWord(fri.code).toLowerCase()}`:WXerr?'See forecast':'Loading…'}</b></div></div>
 </div>
+<div class="two2" style="margin-top:16px">
+<div class="card pad2" id="sec-wx"><h3 class="h3">Weather</h3><p class="lead" style="margin:0">5,400 feet up. Nights are cold, so bring layers and a rain jacket.</p>${WX?`<div class="wx2">${wx}</div>`:`<p class="lead">${WXerr?"The forecast isn't available right now.":'Loading the forecast…'}</p>`}</div>
+<div class="card pad2 chan"><h3 class="h3">First night of Chanukah</h3><div class="shab2">${menorah(1)}<p class="lead" style="margin:0">Friday night. Menorah first, then Shabbat candles. Use candles or oil that last past nightfall.</p></div></div>
+</div></div></section>
 
-<section class="sec" id="sec-drive"><h2>Plan your drive</h2><p class="lead">Shabbat starts at ${esc(candleT)} on Friday and there's no driving after that, or up the mountain in the dark. Enter where you're leaving from.</p>
+<section class="zone z-drive" id="sec-drive"><div class="wrap">
+<span class="kick">Getting there</span><h2>When to leave</h2><p class="lead">Shabbat starts at ${esc(candleT)} Friday. Put in where you're coming from and you'll get the exact time to leave.</p>
 <div class="card drive"><div class="l"><label for="addrIn" style="font-weight:600">Where are you driving from?</label>
 <div class="addr2"><input id="addrIn" type="text" autocomplete="street-address" placeholder="Street address or city" value="${esc(dd.q||'')}" aria-autocomplete="list" aria-controls="sugg"><div class="sugg" id="sugg" hidden></div></div>
 <button class="linky" data-act="geo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Use my current location</button>
-<p class="lead" style="margin:10px 0 0;font-size:15px">Your address stays on your phone. It's only used to work out the route.</p></div>
-${driveHTML().replace('<div class="r','<div id="driveR" class="r')}</div></section>
-
-<section class="sec" id="sec-plan"><h2>The weekend</h2><p class="lead">Tap a day to see the plan.</p>
-<div class="daytabs" role="tablist">${days.map(d=>`<button role="tab" aria-selected="${ui.day===d}" data-act="day" data-v="${d}">${DAYFULL[d][0]}<span>${DAYFULL[d][1]}</span></button>`).join('')}</div>
-<div class="card tl2">${P.filter(e=>e.day===ui.day).map(e=>`<div class="row ${/candle|havdalah|shabbat/i.test(e.title)?'key':''}"><span class="tm">${esc(e.time)||''}</span><span class="dot"></span><div><b>${esc(e.title)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div></div>`).join('')||'<p class="lead" style="padding:16px 0">Nothing planned yet.</p>'}</div></section>
-
-<section class="sec" id="sec-wx"><div class="two2">
-<div class="card pad2"><h2>Weather</h2><p class="lead" style="margin:0">Idyllwild sits at 5,400 feet, so nights are cold.</p>${WX?`<div class="wx2">${wx}</div>`:`<p class="lead">${WXerr?"The forecast isn't available right now.":'Loading the forecast…'}</p>`}</div>
-<div class="card pad2" id="sec-shabbat"><h2>Shabbat &amp; Chanukah</h2><div class="shab2">${menorah(1)}<p class="lead" style="margin:0">Chanukah begins Friday night. Light the menorah before the Shabbat candles, with candles or oil that last past nightfall.</p></div>
-<div class="tm2"><div><small>Candle lighting · Fri</small><b>${esc(candleT)||'TBD'}</b></div><div><small>Havdalah · Sat</small><b>${esc(havT)||'TBD'}</b></div></div>
-<p class="lead" style="margin:0;font-size:15px">Saturday night it's two candles after Havdalah.</p></div></div></section>
-
-<section class="sec" id="sec-there"><div class="card there2">${peaks?ph(peaks.src,'','Mountains above Idyllwild'):'<div></div>'}<div class="txt"><h2>Getting there</h2>
-<p style="margin:0 0 4px;font-weight:700">${esc(I.house||'')}</p><p style="margin:0 0 16px">${I.address?esc(I.address):'Address coming soon'}</p>
+<p class="lead" style="margin:10px 0 0;font-size:15px">Your address stays on your phone.</p></div>
+${driveHTML().replace('<div class="r','<div id="driveR" class="r')}</div>
+<div class="card there2" style="margin-top:16px">${peaks?ph(peaks.src,'','Mountains above Idyllwild'):'<div></div>'}<div class="txt"><h3 class="h3">${esc(I.house||'The address')}</h3>
+<p style="margin:0 0 16px">${I.address?esc(I.address):'Address coming soon'}</p>
 ${maps?`<a class="btn" href="${esc(maps)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}
-${I.leaveBy?`<div class="note2">${esc(I.leaveBy)}</div>`:''}${I.route?`<p style="margin:0 0 10px">${esc(I.route)}</p>`:''}${I.parking?`<p style="margin:0 0 10px">Parking: ${esc(I.parking)}</p>`:''}
-<p class="lead" style="margin:0;font-size:15px">Rain or snow? Check road conditions on <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you leave.</p></div></div></section>
+${I.parking?`<p style="margin:14px 0 0">Parking: ${esc(I.parking)}</p>`:''}
+<p class="lead" style="margin:14px 0 0;font-size:15px">Rain or snow? Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you go.</p></div></div>
+</div></section>
 
-<section class="sec" id="sec-food"><h2>On the menu</h2><p class="lead">What we're eating all weekend.</p><div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div></section>
+<section class="zone z-plan" id="sec-plan"><div class="wrap">
+<span class="kick">Schedule</span><h2>Hour by hour</h2>
+<div class="daytabs" role="tablist">${days.map(d=>`<button role="tab" aria-selected="${ui.day===d}" data-act="day" data-v="${d}">${DAYFULL[d][0]}<span>${DAYFULL[d][1]}</span></button>`).join('')}</div>
+<div class="card tl2">${P.filter(e=>e.day===ui.day).map(e=>`<div class="row ${/candle|havdalah|shabbat|oneg|river|hookah/i.test(e.title)?'key':''}"><span class="tm">${esc(e.time)||''}</span><span class="dot"></span><div><b>${esc(e.title)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div></div>`).join('')||'<p class="lead" style="padding:16px 0">Nothing planned yet.</p>'}</div>
+</div></section>
 
-${gal.length?`<section class="sec" id="sec-ranch"><h2>The Ranch</h2><p class="lead">Where we're staying.</p><div class="gal2 n${Math.min(gal.length,4)}">${gal.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></section>`:''}
-</div>
-<footer class="foot2"><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
+<section class="zone z-food" id="sec-food"><div class="wrap">
+<span class="kick">Food</span><h2>On the menu</h2>
+<div class="menu2">${meals.map(m=>{const it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="card m"><small>${esc(m.when)}</small><b>${esc(m.meal)}</b>${it.length?`<ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="soon">Details coming soon</p>'}</div>`}).join('')||'<p class="lead">Menu coming soon.</p>'}</div>
+</div></section>
+
+${gal2.length?`<section class="zone z-ranch" id="sec-ranch"><div class="wrap"><span class="kick">Where we're staying</span><h2>${esc(I.house||'The Ranch')}</h2><div class="gal2 n${Math.min(gal2.length,4)}">${gal2.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></div></section>`:''}
+<footer class="foot2"><span class="heb2" lang="he">שַׁבַּת שָׁלוֹם</span><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
 </div>`;
 }
 function calTimes(){const f=s=>String(s||'').replace(/[-:]/g,'').slice(0,13)+'00';return [f(D.info.calStart||'2026-12-04T15:30'),f(D.info.calEnd||'2026-12-06T12:00')]}
