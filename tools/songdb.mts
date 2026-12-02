@@ -81,6 +81,10 @@ mkdirSync(join(OUT, "songs"), { recursive: true });
 const index: any[] = [];
 const claimed = new Map<number, string>(); // db id -> book id
 
+// Only YouTube videos are linked; recordings hosted elsewhere are left out.
+const videosOf = (d: DbSong) => (d.videos || [])
+  .filter((v: any) => v.provider === "youtube" && v.videoId).slice(0, 3).map((v: any) => ({ yt: v.videoId }));
+
 function dbStanzas(d: DbSong) {
   const he = dbText(d).replace(/\r/g, "").split("\n");
   const en = ((d.translation || "") as string).replace(/\r/g, "").split("\n");
@@ -152,6 +156,7 @@ for (const s of book.songs) {
     const dbCount = words(dbText(d)).length;
     if (d.translation && dbCount <= bookCount * 2.2) extra.translation = cleanInfo(d.translation);
     if (cleanInfo(d.information)) extra.info = cleanInfo(d.information);
+    if (videosOf(d).length) extra.video = videosOf(d);
   }
   const song = {
     id: s.id, kind: "book", section: s.section, num: s.num, he: s.he, tr: s.tr, en: s.en, fa: s.fa,
@@ -177,7 +182,7 @@ for (const d of dbSongs) {
   const song: any = {
     id, kind: "library", he: d.titleHe || "", tr, en: d.titleEn && d.titleEn !== tr ? d.titleEn : "",
     occasions: d.occasions || [], traditions: d.traditions || [], language: d.language,
-    stanzas, info: cleanInfo(d.information),
+    stanzas, info: cleanInfo(d.information), video: videosOf(d),
   };
   if (d.translation && !aligned) song.translation = cleanInfo(d.translation);
   writeFileSync(join(OUT, "songs", `${id}.json`), JSON.stringify(song));

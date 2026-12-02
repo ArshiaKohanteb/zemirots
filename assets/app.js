@@ -340,7 +340,15 @@
     });
     $("#tog-table", c).addEventListener("click", toggleTable);
 
-    $("#extras").innerHTML = data.info ? `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>` : "";
+    const ex = $("#extras");
+    let extras = "";
+    if (data.video && data.video.length) extras += `<section class="extra"><h3>Watch</h3><div class="videos">${data.video.map((v) =>
+      `<button type="button" class="yt" data-yt="${esc(v.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg)" aria-label="Play video"><span>▶</span></button>`).join("")}</div></section>`;
+    if (data.info) extras += `<section class="extra extra-info"><h3>About this song</h3>${paragraphs(data.info)}</section>`;
+    ex.innerHTML = extras;
+    $$(".yt", ex).forEach((b) => b.addEventListener("click", () => {
+      b.outerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>`;
+    }));
   }
 
   function setSize(d) {
@@ -438,7 +446,7 @@
     let sx = 0, sy = 0, st = 0;
     const area = $("#view-song");
     area.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1 || e.target.closest("select, .seg")) { st = 0; return; }
+      if (e.touches.length !== 1 || e.target.closest("select, .seg, iframe")) { st = 0; return; }
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     }, { passive: true });
     area.addEventListener("touchend", (e) => {
