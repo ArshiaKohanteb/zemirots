@@ -10910,17 +10910,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -10935,9 +10936,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -10973,17 +10974,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -10998,9 +11000,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11036,17 +11038,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11061,9 +11064,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11099,17 +11102,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11124,9 +11128,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11162,17 +11166,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11187,9 +11192,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11225,17 +11230,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11250,9 +11256,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11288,17 +11294,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11313,9 +11320,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11351,17 +11358,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11376,9 +11384,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11414,17 +11422,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11439,9 +11448,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11477,17 +11486,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11502,9 +11512,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11540,17 +11550,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11565,9 +11576,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11603,17 +11614,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11628,9 +11640,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11666,17 +11678,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11691,9 +11704,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11729,17 +11742,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11754,9 +11768,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
@@ -11792,17 +11806,18 @@
     "basis": "Sections and numbering come from the project's own songbook."
    },
    "lyrics": {
-    "publish": false,
+    "publish": true,
     "category": 6,
-    "status": "restricted",
-    "basis": "Modern lyrics (non-Hebrew) with no verified public-domain source or license."
+    "status": "owner-approved",
+    "decidedOn": "2026-12-02",
+    "basis": "Site owner chose to show the songbook's Persian song words (2026-12-02). No license or public-domain status has been verified; this is a risk accepted by the owner, not a clearance."
    },
    "transliteration": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "method": "Generated from the displayed Hebrew by the Zemirot Studio transliteration engine (MIT License).",
-    "basis": "Withheld because the underlying lyrics are not cleared."
+    "basis": "Machine-generated from the cleared Hebrew text."
    },
    "translation": {
     "publish": false,
@@ -11817,9 +11832,9 @@
     "basis": "Written by this project from factual sources; facts are not protectable."
    },
    "printed": {
-    "publish": false,
-    "category": 6,
-    "status": "restricted",
+    "publish": true,
+    "category": 3,
+    "status": "independent",
     "basis": "Image of the project's own songbook page; hidden when the lyrics on it are not cleared."
    },
    "videos": {
