@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Idyllwild Shabbaton</title>
+<title>Shabbat Chanukah · Idyllwild</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&family=Frank+Ruhl+Libre:wght@500&family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the organizers' back office: fast, clear, a little fun
    IDEA: a cabin trip binder, one tab per job, pinned to a pine wall
@@ -161,12 +161,15 @@ body.gmode #banner{max-width:1100px}
 .gp a{color:var(--g-pine)}
 /* hero */
 .h2o{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d2b25}
-.h2o .ph.photo{position:absolute;inset:0;background-position:center 55%;animation:kb 30s ease-out both}
-.h2o .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,18,.05) 0%,rgba(12,20,18,.15) 45%,rgba(12,20,18,.78) 100%)}
+.h2o .ph.photo{position:absolute;inset:0;background-position:center 42%;animation:kb 30s ease-out both}
+.h2o .veil{position:absolute;inset:0;background:radial-gradient(90% 75% at 0% 100%,rgba(8,12,18,.62),transparent 70%),linear-gradient(180deg,rgba(8,12,18,.28) 0%,rgba(8,12,18,0) 22%,rgba(8,12,18,.08) 45%,rgba(8,12,18,.62) 78%,rgba(8,12,18,.86) 100%)}
 .h2o .wrap{position:relative;width:100%;padding-bottom:clamp(30px,6vw,70px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:16px}
-.h2o h1{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:clamp(42px,7vw,80px);line-height:1;margin:0;max-width:13ch;text-shadow:0 2px 30px rgba(0,0,0,.3)}
-.h2o .sub{font-size:clamp(17px,2vw,20px);margin:14px 0 24px;color:#eef2ef;max-width:40ch}
+.h2o h1{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(60px,11vw,148px);line-height:.9;letter-spacing:-.03em;margin:0;text-shadow:0 6px 50px rgba(0,0,0,.4)}
+.h2o h1 em{display:block;font-style:italic;font-weight:450;letter-spacing:-.02em;padding:0 .08em .1em 0;margin-left:.04em;background:linear-gradient(175deg,#fff4d6 0%,#ffd77d 40%,#f3a93a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
+.h2o .heb{font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:500;font-size:clamp(20px,2.3vw,28px);color:#ffd98a;letter-spacing:.02em;margin:2px 0 4px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.h2o .hr2{display:flex;align-items:center;gap:12px;margin:18px 0 2px;color:#ffd277}.h2o .hr2 i{display:block;height:1px;width:clamp(40px,7vw,90px);background:linear-gradient(90deg,rgba(255,210,119,0),#ffd277)}.h2o .hr2 i:last-child{background:linear-gradient(90deg,#ffd277,rgba(255,210,119,0))}.h2o .hr2 svg{width:18px;height:18px;fill:currentColor;filter:drop-shadow(0 0 8px rgba(255,190,80,.8))}
+.h2o .sub{font-size:clamp(17px,1.9vw,21px);font-weight:500;margin:12px 0 26px;color:rgba(255,255,255,.92);max-width:42ch;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .cd2{display:flex;gap:8px;align-items:stretch;margin-bottom:26px;flex-wrap:wrap}
 .cd2 .u{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:16px;min-width:76px;padding:8px 12px;text-align:center}
 .cd2 .u b{display:block;font-family:'Zilla Slab',Georgia,serif;font-size:34px;line-height:1.05}.cd2 .u span{font-size:13px;color:#dfe7e2}
@@ -544,11 +547,14 @@ function vHome(c){
   const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
   const dd=ui.drive||{};
   const navs=[['drive','Plan your drive'],['plan','The weekend'],['wx','Weather'],['there','Getting there'],['food','Food'],...(gal.length?[['ranch','The Ranch']]:[])];
+  const hl=String(I.headline||I.title||'Shabbat Chanukah').trim(),hw=hl.split(/\s+/),hlHTML=esc(hw[0])+(hw.length>1?`<em>${esc(hw.slice(1).join(' '))}</em>`:'');
   return `<div class="gp">
 <section class="h2o">${hero?ph(hero.src,'photo','The Ranch'):''}<div class="veil"></div><div class="snow" aria-hidden="true">${flakes}</div>
 <div class="wrap"><span class="eyebrow">${esc(I.dates||'')}</span>
-<h1>${esc(I.headline||I.title||'Idyllwild Shabbaton')}</h1>
-<p class="sub">${esc(I.house||'Idyllwild')}, Idyllwild. Chanukah begins Friday night.</p>
+${/shabbat/i.test(hl)&&/chanuk/i.test(hl)?`<div class="heb" lang="he">שַׁבַּת חֲנֻכָּה</div>`:''}
+<h1>${hlHTML}</h1>
+<div class="hr2" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c2.2 2.6 3.3 4.7 3.3 6.4A3.3 3.3 0 0 1 12 12.7a3.3 3.3 0 0 1-3.3-3.3C8.7 7.7 9.8 5.6 12 3z"/><rect x="11" y="14" width="2" height="7" rx="1"/></svg><i></i></div>
+<p class="sub">Two nights at ${esc(I.house||'the Ranch')}, up in the pines. The first candle is lit Friday at sundown.</p>
 <div class="cd2" aria-label="Countdown to candle lighting"><div class="u"><b id="cdD">–</b><span>days</span></div><div class="u"><b id="cdH">–</b><span>hours</span></div><div class="u"><b id="cdM">–</b><span>min</span></div><div class="lbl2">until candle lighting<br><b>${esc(candleT)} Friday</b></div></div>
 <div class="cta2"><button class="btn" data-act="go" data-v="drive">Plan your drive</button>
 <div class="menu"><button class="btn glass" data-act="cal" aria-expanded="${!!ui.cal}">Add to calendar</button>${ui.cal?`<div class="menu-list"><button data-act="ics">Apple or Outlook calendar</button><a href="${esc(gcal())}" target="_blank" rel="noopener">Google Calendar</a></div>`:''}</div>
@@ -614,7 +620,7 @@ function render(){
   if(t==='pin'){const pi=view.querySelector('.pin');if(pi)pi.focus()}
   $('title').textContent=(D.info.title||'Idyllwild Shabbaton')+' · Admin';
   $('meta').textContent=[D.info.dates,D.info.house].filter(Boolean).join(' · ');
-  document.title=D.info.title||'Idyllwild Shabbaton';
+  document.title=D.info.title||'Shabbat Chanukah · Idyllwild';
   if(key){const el=view.querySelector(`[data-s="${key[0]}"][data-i="${CSS.escape(key[1])}"][data-f="${key[2]}"]`);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   if(addrFocus){const a=$('addrIn');if(a){a.focus({preventScroll:true});try{a.setSelectionRange(addrFocus[0],addrFocus[1])}catch(e){}}}
   watchNav();
