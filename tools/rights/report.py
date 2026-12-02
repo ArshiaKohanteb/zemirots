@@ -135,7 +135,7 @@ w("5. **YouTube embeds.** Embedding uses YouTube's player and the uploader's emb
   "official and Topic channels.")
 w("6. **Song list and categories.** The selection of library songs and their occasion tags originally came from the third-party "
   "database. Titles and occasions are facts and the list is now alphabetical in our own taxonomy, but the selection mirrors theirs.")
-w("7. **Contact address.** `copyright.html` needs a real address for copyright notices; the validator blocks deployment until it has one.")
+w("7. **Contact address.** `copyright.html` sends notices to GitHub Issues for now; replace with a dedicated email when you have one.")
 w("8. **Verification thresholds.** Lyrics are cleared at ≥85% word match. A match proves the words are traditional, not that every "
   "word in a variant is; spot-check a sample.\n")
 
