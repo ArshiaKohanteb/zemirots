@@ -561,7 +561,7 @@ async function load(force){
     if(r.status===401){loading=false;lock();return}
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();
-    if(force||j.rev>=lastRev){lastRev=Math.max(lastRev,j.rev||0);
+    if(force||j.rev>lastRev){lastRev=Math.max(lastRev,j.rev||0);
       for(const s of SECS){if(dirty[s]||writing[s])continue;const v=j.data&&j.data[s];D[s]=v?clone(v):clone(EMPTY[s]);if(s!=='info'&&!Array.isArray(D[s].list))D[s].list=[]}
       render()}
     if($('banner').textContent.startsWith("Can't"))banner('');
