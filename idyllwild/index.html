@@ -132,7 +132,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .menu-list a:hover,.menu-list button:hover{background:#f1f0ea}
 .snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(24px,820px,0)}}
-.flame{transform-origin:center bottom;animation:flick 1.6s ease-in-out infinite alternate}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(.86) skewX(3deg)}}
 .menorah{width:150px;display:block}
 .pinbox{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#2e5546,#13201b 70%)}
@@ -246,6 +246,10 @@ body.gmode #banner{max-width:1100px}
 .gal2 figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:#dfe3dc}
 .gal2 .ph{position:absolute;inset:0;transition:transform .7s ease}.gal2 figure:hover .ph{transform:scale(1.04)}
 .gal2 .g0{grid-column:span 2;grid-row:span 2}.gal2.n2 .g1{grid-column:span 2;grid-row:span 2}.gal2.n3 .g1,.gal2.n3 .g2{grid-column:span 2}.gal2.n1 .g0{grid-column:1/-1}
+.gal2.n6{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(170px,21vw,270px)}
+.gal2.n6 figure{grid-column:span 2;grid-row:span 1}.gal2.n6 .g0,.gal2.n6 .g3{grid-column:span 4}.gal2.n6 .g4,.gal2.n6 .g5{grid-column:span 3}.gal2.n6 .g4:last-child{grid-column:span 6}
+@media(max-width:600px){.gal2.n6{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal2.n6 figure:nth-child(n){grid-column:span 1}.gal2.n6 .g0,.gal2.n6 .g3{grid-column:span 2}}
+
 /* pack */
 .pack2{padding:clamp(20px,3vw,30px)}
 .prog{height:8px;border-radius:4px;background:var(--g-soft);overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--g-pine);transition:width .3s}
@@ -584,11 +588,11 @@ function vHome(c){
   const fri=(WX||[])[0],candleT=(I.candle||'').replace(/^Fri\s*/,'').split('(')[0].trim(),havT=(I.havdalah||'').replace(/^Sat\s*/,'');
   const wx=(WX||[]).map(d=>{const dt=new Date(d.t+'T12:00');return `<div class="d"><small>${dt.toLocaleDateString('en-US',{weekday:'long'})}</small>${wxIcon(d.code)}<div class="t">${d.hi}° <span>${d.lo}°</span></div><small>${wxWord(d.code)}${d.pp!=null?`<br>${d.pp}% chance of rain`:''}${d.sn>0.05?`<br>${d.sn.toFixed(1)}" snow`:''}</small></div>`}).join('');
   const dd=ui.drive||{};
-  const navs=[['vibe','The weekend'],['info','Essentials'],['drive','Getting there'],...(gal.some(p=>!/creek|river|hero-ranch/i.test(p.src))?[['ranch','The Ranch']]:[])];
+  const navs=[['vibe','The weekend'],['info','Essentials'],['drive','Getting there'],...(gal.length?[['ranch','The Ranch']]:[])];
   const hl=String(I.headline||I.title||'Shabbat Chanukah').trim(),hw=hl.split(/\s+/),hlHTML=esc(hw[0])+(hw.length>1?`<em>${esc(hw.slice(1).join(' '))}</em>`:'');
   const going=L('guests').filter(g=>g.status==='in'),gn=going.length,gNames=going.map(g=>String(g.name||'').replace(/\s*\d+$/,'')).filter((n,i,a)=>n&&a.indexOf(n)===i);
   const river=photos.find(p=>/creek|river/i.test(p.src)),night=photos.find(p=>/hero-ranch/i.test(p.src))||photos.find(p=>/courtyard/i.test(p.src));
-  const used=[river&&river.src,night&&night.src];const gal2=gal.filter(p=>!used.includes(p.src));
+  const gal2=gal;
   const avs=going.slice(0,7).map((g,i)=>`<i class="a${i%4}">${esc(String(g.name||'?').trim()[0]||'?')}</i>`).join('')+(gn>7?`<i class="more">+${gn-7}</i>`:'');
   const vt=(cls,img,kick,title,txt,icon)=>`<article class="vt ${cls}">${img?ph(img.src,'',title):''}${icon?`<span class="big" aria-hidden="true">${icon}</span>`:''}<small>${kick}</small><h3>${title}</h3><p>${txt}</p></article>`;
   const icStar='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 5L41 34H7z"/><path d="M24 43L7 14h34z"/></svg>';
@@ -644,7 +648,7 @@ ${I.parking?`<p style="margin:14px 0 0">Parking: ${esc(I.parking)}</p>`:''}
 <p class="lead" style="margin:14px 0 0;font-size:15px">Rain or snow? Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> before you go.</p></div></div>
 </div></section>
 
-${gal2.length?`<section class="zone z-ranch" id="sec-ranch"><div class="wrap"><span class="kick">Where we're staying</span><h2>${esc(I.house||'The Ranch')}</h2><div class="gal2 n${Math.min(gal2.length,4)}">${gal2.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></div></section>`:''}
+${gal2.length?`<section class="zone z-ranch" id="sec-ranch"><div class="wrap"><span class="kick">The Ranch &amp; around</span><h2>${esc(I.house||'The Ranch')}</h2><div class="gal2 n${gal2.length>=5?6:Math.min(gal2.length,4)}">${gal2.map((p,i)=>`<figure class="g${i}">${ph(p.src,'','The Ranch')}</figure>`).join('')}</div></div></section>`:''}
 <footer class="foot2"><span class="heb2" lang="he">שַׁבַּת שָׁלוֹם</span><b>See you on the mountain.</b>Questions? Ask in the group chat.</footer>
 </div>`;
 }
