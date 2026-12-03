@@ -347,6 +347,42 @@ body.gmode :focus-visible{outline:3px solid var(--g-pine);outline-offset:2px}
 .ev3 .org{font-weight:700;color:var(--ink)}
 .clist .dayhd{padding:14px 16px 2px;color:light-dark(#a85f12,var(--ember))}
 details.opts{margin-top:14px}.optsb{display:grid;gap:10px;margin-top:8px}
+
+/* ---- receipts ---- */
+a.kl{text-decoration:none;color:inherit}
+.scanrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.scanrow label{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.scanrow input,.tbscan input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.scanbtn svg{width:22px;height:22px}.scanbtn.big{flex:1 1 220px;justify-content:center;height:58px;font-size:18px;border-radius:16px}
+.upl{height:58px;border-radius:16px}
+.keynote{background:light-dark(#fff6e6,#33270f);border-color:transparent;font-size:15px;margin:0 0 14px}
+.rr{padding:4px 8px 4px 4px}
+.rmain{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 8px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;border-radius:12px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.rmain:hover,.rr.op .rmain{background:var(--bg)}
+.rth{width:46px;height:56px;border-radius:8px;overflow:hidden;background:var(--line);flex:none}.rth img{width:100%;height:100%;object-fit:cover;display:block}
+.rtx{flex:1;display:grid;gap:1px;min-width:0}
+.ramt{font-weight:800;font-size:17px;white-space:nowrap}.ramt.need{font-size:13px;font-weight:700;color:var(--ember);border:1.5px dashed var(--ember);border-radius:999px;padding:4px 10px}
+.rced .rcimg{border-radius:14px;overflow:hidden;background:var(--line);max-height:320px;display:flex;justify-content:center}
+.rced .rcimg img{max-width:100%;max-height:320px;object-fit:contain;display:block}
+.money.big2 input{height:54px;font-size:24px;font-weight:800}.money.big2>span{font-size:22px}
+.rcst{margin:0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:14.5px;font-weight:600;display:flex;gap:10px;align-items:center}
+.rcst.error,.rcst.unreadable{color:#c0392b}.rcst.manual{color:var(--mute)}
+.spin{width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--ember);border-radius:50%;display:inline-block;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rcitems summary{font-size:14px}.rcitems ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.rcitems li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.rcempty{display:grid;justify-items:center;gap:6px;padding:28px 18px}.rcempty svg{width:40px;height:40px;color:var(--mute)}.rcempty p{margin:0;max-width:34ch}
+.rcsum{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 18px;text-decoration:none;color:var(--ink)}
+.rcsum .rcic{width:44px;height:44px;border-radius:12px;background:var(--ember);color:#2a1700;display:grid;place-items:center;flex:none}.rcsum .rcic svg{width:24px;height:24px}
+.rcsum b{display:block}.rcsum small{color:var(--mute);font-size:14px}.rcsum>span:nth-child(2){flex:1}.rcsum .chev{font-size:26px;color:var(--mute)}
+.chip.pay em{font-style:normal;color:var(--mute);font-weight:700}
+.gpay.owed{border-color:var(--ok);color:var(--ok)}
+.tbscan{display:none}
+@media(max-width:720px){
+ #tabbar .tbscan{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:54px;position:relative;cursor:pointer;color:var(--ink);font:700 11.5px Figtree,sans-serif}
+ .tbcam{width:56px;height:56px;margin-top:-22px;border-radius:50%;background:var(--ember);color:#2a1700;display:grid;place-items:center;box-shadow:0 6px 18px rgba(240,150,40,.45);border:4px solid var(--card)}
+ .tbcam svg{width:26px;height:26px}
+ .scanrow .upl{flex:0 0 auto}
+}
 /* ---- admin: phone ---- */
 #tabbar{display:none}
 .chip.pay{cursor:pointer;padding:6px 6px 6px 14px;min-height:40px;font:600 15px Figtree,sans-serif;color:var(--ink)}
@@ -402,18 +438,18 @@ details.opts{margin-top:14px}.optsb{display:grid;gap:10px;margin-top:8px}
     <div class="cd" aria-live="polite"><b id="cdNum">—</b><span id="cdLab">until candle lighting</span></div>
   </div>
   <nav id="nav" aria-label="Admin sections" hidden>
-    <a href="#overview">Overview</a><a href="#people">People</a><a href="#money">Money</a><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#rides">Rides</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock">Lock &amp; exit</a>
+    <a href="#overview">Overview</a><a href="#people">People</a><a href="#money">Money</a><a href="#receipts">Receipts</a><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#rides">Rides</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock">Lock &amp; exit</a>
   </nav>
 </div></header>
 <main id="main"><div id="banner" hidden></div><div id="view"><p class="empty">Loading the trip…</p></div></main>
 <button id="corner" aria-label="Organizer login" title="Organizers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#rides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/></svg><span>Rides</span></a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button></nav>
-<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More pages"><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock" class="lk">Lock &amp; exit</a></div></div>
+<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><label class="tbscan" aria-label="Scan receipt"><span class="tbcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span><span>Scan</span><input type="file" accept="image/*" capture="environment" data-scan></label><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button></nav>
+<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More pages"><a href="#receipts">Receipts</a><a href="#rides">Rides</a><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock" class="lk">Lock &amp; exit</a></div></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button class="btn" id="undo">Undo</button></div>
 <script>
 {
 const SECS=['info','guests','costs','tasks','food','plan','rides'];
-const EMPTY={info:{},guests:{list:[],countMaybe:false},costs:{list:[],buf:0},tasks:{list:[]},food:{list:[]},plan:{list:[]},rides:{list:[]}};
+const EMPTY={info:{},guests:{list:[],countMaybe:false},costs:{list:[],buf:0},tasks:{list:[]},food:{list:[]},plan:{list:[]},rides:{list:[]},receipts:{list:[]}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let D=clone(EMPTY),RO=false,lastRev=0,pin='';
 const API='/idyllwild/api';
@@ -436,19 +472,27 @@ function calc(){
   const cm=!!D.guests.countMaybe;
   const counted=g=>g.status==='in'||(cm&&g.status==='maybe');
   const G=L('guests'),inG=G.filter(counted),h=inG.length;
-  const line=it=>{const a=num(it.amt),q=num(it.qty);return it.mode==='flat'?a:it.mode==='qty'?a*q:it.mode==='pp'?a*h:it.mode==='ppq'?a*h*q:-a};
+  const est=it=>{const a=num(it.amt),q=num(it.qty);return it.mode==='flat'?a:it.mode==='qty'?a*q:it.mode==='pp'?a*h:it.mode==='ppq'?a*h*q:-a};
+  const R=L('receipts').filter(r=>num(r.total)>0),rOf=id=>R.filter(r=>r.cost===id),rsum=id=>rOf(id).reduce((s,r)=>s+num(r.total),0);
+  const line=it=>it.mode!=='fund'&&rOf(it.id).length?rsum(it.id):est(it);
   const rows=L('costs').map(it=>({it,v:line(it)})),on=rows.filter(r=>r.it.on);
   const cost=on.filter(r=>r.v>0).reduce((s,r)=>s+r.v,0),fund=on.filter(r=>r.v<0).reduce((s,r)=>s-r.v,0);
   const buf=cost*num(D.costs.buf)/100,total=Math.max(0,cost+buf-fund);
   const payers=inG.filter(g=>g.pays!==false),p=payers.length,per=p?total/p:0,ven=Math.ceil(per/5)*5;
-  const paidN=payers.filter(g=>g.paid).length;
+  const credit={},cr=(id,v)=>{if(id&&v>0)credit[id]=(credit[id]||0)+v};
+  L('costs').forEach(it=>{if(!it.on||it.mode==='fund')return;const rs=rOf(it.id);if(rs.length)rs.forEach(r=>cr(r.by,num(r.total)));else cr(it.paidBy,est(it))});
+  const owe=g=>Math.round(((payers.includes(g)?ven:0)-(credit[g.id]||0))*100)/100;
+  const paidN=payers.filter(g=>g.paid).length,owedBack=G.filter(g=>owe(g)<0&&!g.paid);
+  const collected=payers.filter(g=>g.paid).reduce((s,g)=>s+Math.max(0,owe(g)),0),goal=payers.reduce((s,g)=>s+Math.max(0,owe(g)),0);
+  const spent=L('receipts').reduce((s,r)=>s+num(r.total),0);
   const T=L('tasks'),doneN=T.filter(t=>t.done).length;
   const seats=L('rides').reduce((s,c)=>s+num(c.seats),0),seated=new Set(L('rides').flatMap(c=>c.passengers||[]));
-  return {counted,G,inG,h,line,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected:paidN*ven,goal:p*ven,T,doneN,seats,seated};
+  return {counted,G,inG,h,line,est,rOf,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected,goal,credit,owe,owedBack,spent,T,doneN,seats,seated};
 }
 const people=n=>`${n} ${n===1?'person':'people'}`;
-function formula(it,c){const a=usd(num(it.amt)),q=num(it.qty),v=usd(Math.abs(c.line(it)));
-  return it.mode==='flat'?'Fixed price for the group':it.mode==='qty'?`${a} × ${q} = ${v}`:it.mode==='pp'?`${a} × ${people(c.h)} = ${v}`:it.mode==='ppq'?`${a} × ${people(c.h)} × ${q} meal${q===1?'':'s'} = ${v}`:'Comes off the total'}
+function formula(it,c){const a=usd(num(it.amt)),q=num(it.qty),v=usd(Math.abs(c.est(it))),n=c.rOf(it.id).length,pb=it.paidBy&&c.G.find(g=>g.id===it.paidBy);
+  if(n&&it.mode!=='fund')return `From ${n} receipt${n>1?'s':''}${Math.abs(c.est(it)-c.line(it))>.5?` · estimate was ${v}`:''}`;
+  return (pb?pb.name+' is buying · ':'')+(it.mode==='flat'?'Fixed price for the group':it.mode==='qty'?`${a} × ${q} = ${v}`:it.mode==='pp'?`${a} × ${people(c.h)} = ${v}`:it.mode==='ppq'?`${a} × ${people(c.h)} × ${q} meal${q===1?'':'s'} = ${v}`:'Comes off the total')}
 
 /* ---------- helpers for fields ---------- */
 const A=(s,i,f)=>`data-s="${s}" data-i="${esc(i)}" data-f="${f}"`;
@@ -458,19 +502,20 @@ const addBtn=(s,label)=>`<button class="btn needw" data-act="add" data-s="${s}">
 
 /* ---------- views ---------- */
 function vOverview(c){
-  const I=D.info,open=c.T.filter(t=>!t.done).slice(0,6),unpaid=c.payers.filter(g=>!g.paid);
+  const I=D.info,open=c.T.filter(t=>!t.done).slice(0,6),unpaid=c.payers.filter(g=>!g.paid&&c.owe(g)>0);
   const pct=(a,b)=>b?Math.min(100,a/b*100):0;
   return `<div class="kpis">
 <div class="card kpi"><small>Coming</small><b>${c.h}</b><em>${L('guests').filter(g=>g.status==='maybe').length} maybe · ${c.p} paying</em></div>
 <div class="card kpi"><small>Each person sends</small><b>${c.p?usd(c.ven):'—'}</b><em>${usd(c.total)} total</em></div>
 <div class="card kpi"><small>Collected</small><b>${usd(c.collected)}</b><em>${c.paidN} of ${c.p} paid</em><div class="meter"><i style="width:${pct(c.paidN,c.p)}%"></i></div></div>
-<div class="card kpi"><small>To-dos done</small><b>${c.doneN}/${c.T.length}</b><div class="meter"><i style="width:${pct(c.doneN,c.T.length)}%"></i></div></div>
+<a class="card kpi kl" href="#receipts"><small>Receipts</small><b>${usd(c.spent)}</b><em>${L('receipts').length} scanned</em></a>
 <div class="card kpi"><small>Car seats</small><b>${c.seats}/${c.h}</b><em>${c.inG.filter(g=>!c.seated.has(g.id)).length} still need a ride</em></div>
 </div>
 <div class="two">
  <div class="grid">
   <div class="card pad"><div class="head" style="margin-bottom:10px"><h3 style="margin:0">Waiting on payment</h3>${c.p?`<span class="pill">${usd(c.ven)} each</span>`:''}</div>
-   ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}">${esc(g.name)}<span>Mark paid</span></button>`).join('')}</div><p class="note" style="margin-top:10px">Tap a name when their money comes in.</p>`:'<p class="empty" style="padding:8px 0">Everyone has paid.</p>'}
+   ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}">${esc(g.name)}${c.owe(g)!==c.ven?` <em>${usd(c.owe(g))}</em>`:''}<span>Mark paid</span></button>`).join('')}</div><p class="note" style="margin-top:10px">Tap a name when their money comes in.</p>`:'<p class="empty" style="padding:8px 0">Everyone has paid.</p>'}
+   ${c.owedBack.length?`<p class="note" style="margin-top:8px"><b>Pay back:</b> ${c.owedBack.map(g=>`${esc(g.name)} ${usd(-c.owe(g),true)}`).join(', ')}</p>`:''}
    <div class="foot"><button class="btn" data-act="copy">Copy group chat update</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div>
   <div class="card pad"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">Next up</h3><a href="#todo" class="pill">All to-dos</a></div>
    <div class="rows">${open.length?open.map(t=>taskRow(t,true)).join(''):c.T.length?'<p class="empty">Everything on the list is done.</p>':'<p class="empty">No to-dos yet. <a href="#todo">Add one</a></p>'}</div></div>
@@ -485,21 +530,23 @@ function vOverview(c){
 </div>`;
 }
 
+function gpayBtn(g,c){const o=c.owe(g),lab=g.paid?(o<0?'Settled':'Paid'):o>0?usd(o):o<0?'Owed '+usd(-o):'Even';
+  return `<button class="gpay${g.paid?' on':''}${!g.paid&&o<0?' owed':''}" data-act="gpaid" data-i="${esc(g.id)}" aria-pressed="${!!g.paid}" aria-label="${esc(g.name)}: ${esc(lab)}">${lab}</button>`}
 function vPeople(c){
-  const G=c.G,n=s=>G.filter(g=>g.status===s).length,f=ui.gf||'',GL=G.filter(g=>!f||(f==='unpaid'?c.payers.includes(g)&&!g.paid:g.status===f));
+  const G=c.G,n=s=>G.filter(g=>g.status===s).length,f=ui.gf||'',GL=G.filter(g=>!f||(f==='unpaid'?c.payers.includes(g)&&!g.paid&&c.owe(g)>0:g.status===f));
   return `<div class="head"><h2>Who's coming</h2><span class="pill hot">${c.h} counted · ${c.paidN}/${c.p} paid</span></div>
-<div class="pills fl">${[['','All',G.length],['in','In',n('in')],['maybe','Maybe',n('maybe')],['out','Out',n('out')],['unpaid','Not paid',c.payers.filter(g=>!g.paid).length]].map(([v,l,k])=>`<button class="pill" data-act="gf" data-v="${v}" aria-pressed="${(ui.gf||'')===v}">${l} <b>${k}</b></button>`).join('')}</div>
+<div class="pills fl">${[['','All',G.length],['in','In',n('in')],['maybe','Maybe',n('maybe')],['out','Out',n('out')],['unpaid','Not paid',c.payers.filter(g=>!g.paid&&c.owe(g)>0).length]].map(([v,l,k])=>`<button class="pill" data-act="gf" data-v="${v}" aria-pressed="${(ui.gf||'')===v}">${l} <b>${k}</b></button>`).join('')}</div>
 <form class="addrow needw" data-form="guest"><input class="f" name="n" placeholder="Add a name" autocomplete="off" aria-label="Name"><button class="btn">Add</button></form>
 <div class="card rows plist2">${GL.length?GL.map(g=>{const op=ui.open===g.id,cnt=c.counted(g),payer=cnt&&g.pays!==false;return `<div class="gr ${g.status}${op?' op':''}">
-<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="dot2"></span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${g.note?`<span class="gnt">${esc(g.note)}</span>`:''}</button>
-${payer?`<button class="gpay${g.paid?' on':''}" data-act="gpaid" data-i="${esc(g.id)}" aria-pressed="${!!g.paid}" aria-label="${esc(g.name)}: ${g.paid?'paid':'not paid'}">${g.paid?'Paid':usd(c.ven)}</button>`:`<span class="gpay na">${cnt?'Covered':'—'}</span>`}</div>
+<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="dot2"></span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${c.credit[g.id]||g.note?`<span class="gnt">${[c.credit[g.id]?`Bought ${usd(c.credit[g.id],true)} of stuff`:'',esc(g.note||'')].filter(Boolean).join(' · ')}</span>`:''}</button>
+${payer||c.credit[g.id]?gpayBtn(g,c):`<span class="gpay na">${cnt?'Covered':'—'}</span>`}</div>
 ${op?`<div class="ged">
 <label class="lbl">Name${inp('guests',g.id,'name',g.name,'autocomplete="off"')}</label>
 <div class="seg seg3" role="group" aria-label="Status">${['in','maybe','out'].map(v=>`<button data-act="gstat" data-i="${esc(g.id)}" data-v="${v}" aria-pressed="${g.status===v}">${v==='in'?'In':v==='maybe'?'Maybe':'Out'}</button>`).join('')}</div>
 <label class="chk"><input type="checkbox" ${A('guests',g.id,'pays')} ${g.pays!==false?'checked':''}>Splits the cost</label>
 <label class="lbl">Note${inp('guests',g.id,'note',g.note,'placeholder="Diet, arrival time, anything"')}</label>
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><button class="linkdel needw" data-act="del" data-s="guests" data-i="${esc(g.id)}">Remove ${esc(g.name)||'person'}</button></div></div>`:''}`}).join(''):(G.length?'<p class="empty">Nobody in this filter.</p>':'<p class="empty">No one yet. Add the first name above.</p>')}</div>
-<p class="note">Tap the amount when someone pays. Tap a name to edit it.</p>
+<p class="note">Tap the amount when someone pays. If someone bought something for the group, it comes off what they owe automatically. Tap a name to edit it.</p>
 <details class="needw opts" data-d="popts"><summary>More options</summary><div class="optsb"><p style="margin:0;font-weight:600">Paste a list of names</p><div style="display:grid;gap:8px;margin-top:6px"><textarea class="f" id="paste" placeholder="One per line, or separated by commas"></textarea><button class="btn ghost" data-act="paste">Add these names</button></div>
 <label class="chk"><input type="checkbox" ${A('guests','','countMaybe')} ${D.guests.countMaybe?'checked':''}>Count maybes in food, seats and the split</label></div></details>`;
 }
@@ -512,8 +559,10 @@ function vMoney(c){
 <div class="bar">${segs.map((s,i)=>`<i style="width:${(s.v/gross*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join('')}</div>
 <ul class="legend">${segs.map((s,i)=>`<li><b style="background:${COLS[i%COLS.length]}"></b><span>${esc(s.n)}</span><em>${usd(s.v)}</em></li>`).join('')}${c.fund>0?`<li><b style="border:2px solid #7fd6a4"></b><span>Funding</span><em>${usd(-c.fund)}</em></li>`:''}</ul></div>
 <div class="card pad"><h3>Collection</h3><span class="big" style="font-size:clamp(40px,6vw,60px)">${usd(c.collected)}</span><p style="margin:0;color:var(--mute)">of ${usd(c.goal)} · ${c.paidN} of ${c.p} paid</p><div class="meter"><i style="width:${c.p?c.paidN/c.p*100:0}%"></i></div>
-<p style="margin:12px 0 0">Still waiting on: ${c.payers.filter(g=>!g.paid).map(g=>esc(g.name)).join(', ')||'nobody'}</p>
+<p style="margin:12px 0 0">Still waiting on: ${c.payers.filter(g=>!g.paid&&c.owe(g)>0).map(g=>esc(g.name)+(c.owe(g)!==c.ven?` (${usd(c.owe(g))})`:'')).join(', ')||'nobody'}</p>
+${c.owedBack.length?`<p style="margin:8px 0 0">Pay back: ${c.owedBack.map(g=>`${esc(g.name)} ${usd(-c.owe(g),true)}`).join(', ')}</p>`:''}
 <div class="foot"><button class="btn" data-act="copy">Copy for group chat</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div></div>
+<a class="card rcsum" href="#receipts"><span class="rcic">${CAM}</span><span><b>Receipts</b><small>${L('receipts').length?`${L('receipts').length} scanned · ${usd(c.spent,true)} spent so far`:'Scan receipts and they fill in the real costs'}</small></span><span class="chev">›</span></a>
 <div class="head"><h2>Costs</h2></div><p class="hint">Tap a cost to edit it. Switch one off to compare options without deleting it.</p>
 <div class="card rows clist">${L('costs').map((it,i)=>{const op=ui.open===it.id,q=it.mode==='qty'||it.mode==='ppq',v=c.line(it);return `<div class="cr${it.on?'':' off'}${op?' op':''}">
 <label class="tog"><input type="checkbox" ${A('costs',it.id,'on')} ${it.on?'checked':''} aria-label="Include ${esc(it.name)}"><span></span></label>
@@ -523,7 +572,9 @@ ${op?`<div class="ged">
 <label class="lbl">Name${inp('costs',it.id,'name',it.name,'autocomplete="off"')}</label>
 <div class="cgrid"><label class="lbl">Price<span class="money"><span>$</span><input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'amt')} value="${esc(it.amt)}"></span></label>
 <label class="lbl">How it's charged<select class="f" ${A('costs',it.id,'mode')}>${Object.entries(MODES).map(([k,l])=>`<option value="${k}"${k===it.mode?' selected':''}>${l}</option>`).join('')}</select></label>
-${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'qty')} value="${esc(it.qty)}"></label>`:''}</div>
+${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'qty')} value="${esc(it.qty)}"></label>`:''}
+${it.mode!=='fund'?`<label class="lbl">Who's paying for it<select class="f" ${A('costs',it.id,'paidBy')}><option value="">Group money</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===it.paidBy?' selected':''}>${esc(g.name)} (comes off what they owe)</option>`).join('')}</select></label>`:''}</div>
+${c.rOf(it.id).length?`<p class="note" style="margin:0">${c.rOf(it.id).length} receipt${c.rOf(it.id).length>1?'s':''} set this to ${usd(c.line(it),true)}. <a href="#receipts" data-act="rcfilter" data-v="${esc(it.id)}">See receipts</a></p>`:''}
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="costs" data-i="${esc(it.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="costs" data-i="${esc(it.id)}" aria-label="Move down" ${i===L('costs').length-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="costs" data-i="${esc(it.id)}">Delete</button></div></div>`:''}`}).join('')||'<p class="empty">No costs yet.</p>'}</div>
 <div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk">Buffer %<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`;
 }
@@ -580,6 +631,93 @@ ${need.length&&!full?`<select class="f needw" data-ride="${esc(r.id)}" aria-labe
 <div class="foot">${addBtn('rides','+ Add a car')}</div>
 ${need.length?`<p class="note">Still need a ride: ${need.map(g=>esc(g.name)).join(', ')}</p>`:''}`;
 }
+
+/* ---------- receipts ---------- */
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>';
+const RCURL={},RCBUSY={};let RCB=0;
+const RCSTATE={reading:'Reading it with Claude…',manual:'Fill in the amount. Automatic reading turns on once the Claude key is added.',error:"Couldn't read it automatically. Fill it in, or try again.",unreadable:"That photo didn't look like a receipt. Fill it in, or retake it."};
+function payerName(id){if(!id)return 'Group money';const g=L('guests').find(x=>x.id===id);return g?g.name:'Someone'}
+function costName(id){const it=L('costs').find(x=>x.id===id);return it?it.name:''}
+function scanBtns(big){return `<div class="scanrow needw"><label class="btn scanbtn${big?' big':''}">${CAM}<span>Scan receipt</span><input type="file" accept="image/*" capture="environment" data-scan></label><label class="btn ghost upl">Upload photo<input type="file" accept="image/*" data-scan></label></div>`}
+function vReceipts(c){
+  const all=L('receipts'),f=ui.rf||'',list=all.filter(r=>!f||r.cost===f),used=[...new Set(all.map(r=>r.cost).filter(Boolean))];
+  const sum=list.reduce((s,r)=>s+num(r.total),0);
+  return `<div class="head"><h2>Receipts</h2>${all.length?`<span class="pill hot">${usd(c.spent,true)} spent</span>`:''}</div>
+${scanBtns(true)}
+${ui.nokey?`<p class="card pad keynote">Automatic reading is off until the Claude key is added to the server. You can still scan and fill in the amount yourself, and they can be read again later.</p>`:''}
+${used.length>1?`<div class="pills fl"><button class="pill" data-act="rcfilter" data-v="" aria-pressed="${!f}">All <b>${all.length}</b></button>${used.map(id=>`<button class="pill" data-act="rcfilter" data-v="${esc(id)}" aria-pressed="${f===id}">${esc(costName(id)||'Unknown')} <b>${all.filter(r=>r.cost===id).length}</b></button>`).join('')}</div>`:''}
+<div class="card rows rlist">${list.map(r=>{const op=ui.open===r.id,busy=r.status==='reading';return `<div class="rr${op?' op':''}">
+<button class="rmain" data-act="open" data-i="${esc(r.id)}" aria-expanded="${op}"><span class="rth"><img data-rc="${esc(r.img)}" alt=""></span>
+<span class="rtx"><span class="cn">${esc(r.merchant)||(busy?'Reading…':'Receipt')}</span><span class="cf">${esc([costName(r.cost)||'No department',payerName(r.by),fmtD(r.date)].filter(Boolean).join(' · '))}</span></span>
+<span class="ramt${num(r.total)?'':' need'}">${busy?'<i class="spin"></i>':num(r.total)?usd(num(r.total),true):'Add $'}</span></button></div>
+${op?rcEditor(r,c):''}`}).join('')||`<div class="empty rcempty">${CAM}<p><b>No receipts yet.</b><br>Tap Scan receipt and take a photo. Claude reads the store, date and total, and the costs update on their own.</p></div>`}</div>
+${list.length&&f?`<p class="note">${list.length} receipt${list.length>1?'s':''} · ${usd(sum,true)}</p>`:''}`;
+}
+function rcEditor(r,c){const S='receipts',busy=r.status==='reading';
+  return `<div class="ged rced">
+${RCSTATE[r.status]?`<p class="rcst ${r.status}">${busy?'<i class="spin"></i>':''}${RCSTATE[r.status]}</p>`:''}
+<div class="rcimg"><img data-rc="${esc(r.img)}" alt="Receipt photo"></div>
+<label class="lbl">Amount<span class="money big2"><span>$</span><input class="f" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" ${A(S,r.id,'total')} value="${esc(r.total)}"></span></label>
+<label class="lbl">Department<select class="f" ${A(S,r.id,'cost')}><option value="">Pick one…</option>${L('costs').filter(it=>it.mode!=='fund').map(it=>`<option value="${esc(it.id)}"${it.id===r.cost?' selected':''}>${esc(it.name)}</option>`).join('')}<option value="__new">+ New department</option></select></label>
+<label class="lbl">Who bought it<select class="f" ${A(S,r.id,'by')}><option value="">Group money (already collected)</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===r.by?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
+<div class="cgrid"><label class="lbl">Store${inp(S,r.id,'merchant',r.merchant,'placeholder="e.g. Costco" autocomplete="off"')}</label><label class="lbl">Date bought<input class="f" type="date" ${A(S,r.id,'date')} value="${esc(r.date)}"></label></div>
+<label class="lbl">Note${inp(S,r.id,'note',r.note,'placeholder="Optional"')}</label>
+${(r.items||[]).length?`<details class="rcitems"><summary>${r.items.length} item${r.items.length>1?'s':''} on the receipt</summary><ul>${r.items.map(x=>`<li><span>${x.qty>1?x.qty+' × ':''}${esc(x.name)}</span><b>${x.price?usd(x.price,true):''}</b></li>`).join('')}</ul></details>`:''}
+${r.by&&num(r.total)?`<p class="note" style="margin:0">${esc(payerName(r.by))} gets ${usd(num(r.total),true)} taken off what they owe.</p>`:''}
+<div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><button class="btn ghost" data-act="rcread" data-i="${esc(r.id)}" ${busy?'disabled':''}>Read again</button><button class="linkdel needw" data-act="rcdel" data-i="${esc(r.id)}">Delete</button></div></div>`}
+const fmtD=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return '';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const M=1600,k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.naturalWidth*k));cv.height=Math.max(1,Math.round(img.naturalHeight*k));
+    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);
+    const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.82));const b64=await blobB64(blob);return {blob,b64}}
+  finally{URL.revokeObjectURL(url)}
+}
+const blobB64=b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const s=String(fr.result);ok(s.slice(s.indexOf(',')+1))};fr.onerror=no;fr.readAsDataURL(b)});
+const rcPub=n=>L('receipts').some(r=>r.img===n&&r.pub);
+async function rcBlob(name){const r=rcPub(name)?await fetch(`/idyllwild/img/${name}`):await fetch(`${API}/admin/rc/${name}`,{headers:{'x-pin':pin}});if(!r.ok)throw new Error(r.status);return r.blob()}
+function fillThumbs(){document.querySelectorAll('img[data-rc]').forEach(im=>{const n=im.dataset.rc;if(!n)return;if(RCURL[n]){if(im.src!==RCURL[n])im.src=RCURL[n];return}
+  if(RCBUSY[n])return;RCBUSY[n]=1;rcBlob(n).then(b=>{RCURL[n]=URL.createObjectURL(b);document.querySelectorAll(`img[data-rc="${CSS.escape(n)}"]`).forEach(x=>x.src=RCURL[n])}).catch(()=>{}).finally(()=>{delete RCBUSY[n]})})}
+function assignCost(r,cid){r.cost=cid;const it=L('costs').find(x=>x.id===cid);if(it){if(!it.on)it.on=true;if(!r.by&&it.paidBy)r.by=it.paidBy;touch('costs')}}
+function newDept(name){const nm=String(name||'Other').trim().slice(0,40)||'Other';let it=L('costs').find(x=>x.name.trim().toLowerCase()===nm.toLowerCase());if(!it){it={...NEW.costs(),name:nm,amt:0};L('costs').push(it);touch('costs')}return it.id}
+async function scanFile(file){
+  if(!file||!unlocked||RO)return;
+  let sm;try{sm=await shrink(file)}catch(e){banner("Couldn't open that photo. Try taking it again.");return}
+  const id='rc-'+Date.now().toString(36)+Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,''),name=id+'.jpg';RCURL[name]=URL.createObjectURL(sm.blob);
+  let by='';try{by=localStorage.getItem('idy-payer')||''}catch(e){}if(by&&!L('guests').some(g=>g.id===by))by='';
+  const r={id,img:name,at:new Date().toISOString(),by,cost:'',total:'',merchant:'',date:'',note:'',items:[],status:'reading'};
+  if(!D.receipts||!Array.isArray(D.receipts.list))D.receipts={list:[]};
+  D.receipts.list.unshift(r);ui.open=id;ui.rf='';RCB++;touch('receipts');
+  if(location.hash!=='#receipts')location.hash='receipts';else render();
+  window.scrollTo({top:0});
+  try{const okJ=async u=>u.ok&&(await u.json().catch(()=>({}))).ok;
+    let ok=await okJ(await fetch(`${API}/admin/rc/${name}`,{method:'PUT',redirect:'manual',headers:{'x-pin':pin,'content-type':'image/jpeg'},body:sm.blob}).catch(()=>({ok:false})));
+    if(!ok){ok=await okJ(await fetch(`${API}/admin/img/${name}`,{method:'PUT',headers:{'x-pin':pin,'content-type':'image/jpeg'},body:sm.blob}));if(ok)r.pub=true}
+    if(!ok)throw 0}
+  catch(e){RCB--;r.status='error';touch('receipts');render();banner("The photo didn't upload. Check your connection and scan it again.");return}
+  touch('receipts');RCB--;
+  await readReceipt(r,sm.b64);
+}
+async function readReceipt(r,b64){
+  r.status='reading';render();RCB++;
+  try{if(!b64)b64=await blobB64(await rcBlob(r.img));
+    const x=await fetch(`${API}/admin/scan`,{method:'POST',redirect:'manual',headers:{'x-pin':pin,'content-type':'application/json'},body:JSON.stringify({img:b64,cats:L('costs').filter(it=>it.mode!=='fund').map(it=>({id:it.id,name:it.name}))})});
+    if(x.status===501||x.status===404||x.type==='opaqueredirect'||!(x.headers.get('content-type')||'').includes('json')){ui.nokey=true;r.status='manual';touch('receipts');render();return}
+    const j=await x.json().catch(()=>({}));if(!x.ok||!j.ok)throw 0;
+    const o=j.r||{};
+    if(o.readable===false){r.status='unreadable';touch('receipts');render();return}
+    if(!r.merchant)r.merchant=String(o.merchant||'').slice(0,60);
+    if(!r.date&&/^\d{4}-\d\d-\d\d$/.test(o.date||''))r.date=o.date;
+    if(!num(r.total)&&num(o.total)>0)r.total=String(Math.round(num(o.total)*100)/100);
+    r.items=(Array.isArray(o.items)?o.items:[]).slice(0,80).map(i=>({name:String(i.name||'').slice(0,60),qty:num(i.qty)||1,price:Math.round(num(i.price)*100)/100})).filter(i=>i.name);
+    if(!r.cost)assignCost(r,L('costs').some(it=>it.id===o.category&&it.mode!=='fund')?o.category:newDept(o.new_category||'Other'));
+    r.status='read';ui.nokey=false;touch('receipts');render();
+  }catch(e){r.status='error';touch('receipts');render()}
+  finally{RCB--}
+}
+document.addEventListener('change',e=>{const el=e.target;if(!el.matches||!el.matches('input[data-scan]'))return;const f=el.files&&el.files[0];el.value='';$('sheet').hidden=true;scanFile(f)});
 
 /* ---------- render ---------- */
 let unlocked=false;try{pin=sessionStorage.getItem('idy-pin')||'';unlocked=!!pin}catch(e){}
@@ -757,7 +895,7 @@ function ics(){const I=D.info,[a,b]=calTimes(),x=s=>String(s||'').replace(/[\\,;
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zemirots//Idyllwild//EN','BEGIN:VEVENT','UID:idyllwild-shabbaton-'+a+'@zemirots.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+a,'DTEND;TZID=America/Los_Angeles:'+b,'SUMMARY:'+x(I.headline||I.title),'LOCATION:'+x(I.address||'Idyllwild, CA'),'DESCRIPTION:'+x('Trip page: '+location.origin+'/idyllwild/'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download='idyllwild-shabbaton.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1000)}
 
-const ADMIN={overview:vOverview,people:vPeople,money:vMoney,food:vFood,plan:vPlan,todo:vTodo,rides:vRides,guestpage:vGuestPage};
+const ADMIN={overview:vOverview,people:vPeople,money:vMoney,receipts:vReceipts,food:vFood,plan:vPlan,todo:vTodo,rides:vRides,guestpage:vGuestPage};
 const TABS={home:vHome,pin:vPin,...ADMIN};
 const tab=()=>{let h=location.hash.slice(1);if(h==='lock'){lock();return 'home'}if(h==='admin')h='overview';if(ADMIN[h])return unlocked?h:'pin';return 'home'};
 function render(){
@@ -768,7 +906,7 @@ function render(){
   view.innerHTML=TABS[t](c);
   openD.forEach(k=>{const d=view.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
   document.querySelectorAll('nav a').forEach(x=>{if(x.getAttribute('href')==='#'+t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('tabbar').hidden=!adm;$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');$('moreBtn').classList.toggle('on',['food','plan','todo','guestpage'].includes(t));$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
+  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('tabbar').hidden=!adm;$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');$('moreBtn').classList.toggle('on',['receipts','rides','food','plan','todo','guestpage'].includes(t));$('hdr').hidden=!adm;$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
   if(RO&&adm)view.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
   if(t==='pin'){const pi=view.querySelector('.pin');if(pi)pi.focus()}
   $('title').textContent=(D.info.title||'Idyllwild Shabbaton')+' · Admin';
@@ -777,6 +915,7 @@ function render(){
   if(key){const el=view.querySelector(`[data-s="${key[0]}"][data-i="${CSS.escape(key[1])}"][data-f="${key[2]}"]`);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   if(addrFocus){const a=$('addrIn');if(a){a.focus({preventScroll:true});try{a.setSelectionRange(addrFocus[0],addrFocus[1])}catch(e){}}}
   watchNav();
+  if(adm)fillThumbs();
   tick();
 }
 function tick(){
@@ -792,11 +931,11 @@ setInterval(tick,30000);
 
 /* ---------- saving ---------- */
 function banner(t){const b=$('banner');b.textContent=t||'';b.hidden=!t}
-function touch(s){if(RO||!unlocked)return;dirty[s]=true;clearTimeout(tm[s]);tm[s]=setTimeout(()=>flush(s),1200)}
+function touch(s){if(s==='receipts')s='tasks';if(RO||!unlocked)return;dirty[s]=true;clearTimeout(tm[s]);tm[s]=setTimeout(()=>flush(s),1200)}
 async function flush(s){
   if(writing[s]){again[s]=true;return}
   writing[s]=true;
-  try{const r=await fetch(`${API}/admin/${s}`,{method:'PUT',headers:{'content-type':'application/json','x-pin':pin},body:JSON.stringify(D[s])});
+  try{const r=await fetch(`${API}/admin/${s}`,{method:'PUT',headers:{'content-type':'application/json','x-pin':pin},body:JSON.stringify(s==='tasks'?{...D.tasks,receipts:L('receipts')}:D[s])});
     if(r.status===401){lock();banner('Your PIN stopped working, so the dashboard locked. Enter it again.')}
     else if(!r.ok)throw new Error(r.status);
     else{const j=await r.json();if(j.rev>lastRev)lastRev=j.rev;banner('')}}
@@ -804,6 +943,9 @@ async function flush(s){
   writing[s]=false;
   if(again[s]){again[s]=false;flush(s)}else dirty[s]=false;
 }
+function migrate(){/* one-time data fixes */
+  const C=D.costs;if(!C||C.mig==='raz1'||dirty.costs)return;const raz=L('guests').find(g=>/^raz$/i.test(String(g.name).trim())),al=L('costs').find(it=>/alcohol/i.test(it.name)&&it.mode!=='fund');
+  if(raz&&al&&!al.paidBy){al.paidBy=raz.id;al.name='Alcohol (5 bottles reposado)';al.on=true}C.mig='raz1';touch('costs')}
 function lock(){unlocked=false;pin='';try{sessionStorage.removeItem('idy-pin')}catch(e){}history.replaceState(null,'','#home');load(true)}
 let loading=false;
 async function load(force){
@@ -813,7 +955,9 @@ async function load(force){
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();
     if(force||j.rev>lastRev){lastRev=Math.max(lastRev,j.rev||0);
-      for(const s of SECS){if(dirty[s]||writing[s])continue;const v=j.data&&j.data[s];D[s]=v?clone(v):clone(EMPTY[s]);if(s!=='info'&&!Array.isArray(D[s].list))D[s].list=[]}
+      for(const s of SECS){if(dirty[s]||writing[s]||(s==='tasks'&&RCB))continue;const v=j.data&&j.data[s];D[s]=v?clone(v):clone(EMPTY[s]);if(s!=='info'&&!Array.isArray(D[s].list))D[s].list=[]}
+      if(!dirty.tasks&&!writing.tasks&&!RCB){const rl=(j.data&&j.data.tasks&&j.data.tasks.receipts)||[];D.receipts={list:Array.isArray(rl)?clone(rl):[]};delete D.tasks.receipts}
+      if(unlocked)migrate();
       render()}
     if($('banner').textContent.startsWith("Can't"))banner('');
   }catch(e){banner("Can't reach the trip data right now. Check your connection.")}
@@ -828,6 +972,8 @@ function onField(e){
   if(el.dataset.ride!==undefined){if(e.type!=='change'||!el.value)return;const gid=el.value;L('rides').forEach(r=>r.passengers=(r.passengers||[]).filter(x=>x!==gid));const r=L('rides').find(x=>x.id===el.dataset.ride);(r.passengers=r.passengers||[]).push(gid);touch('rides');render();return}
   if(!f||RO)return;const s=el.dataset.s,o=item(s,el.dataset.i);if(!o)return;
   const v=el.type==='checkbox'?el.checked:el.value;
+  if(s==='receipts'&&f==='cost'){if(e.type!=='change')return;assignCost(o,v==='__new'?newDept(o.merchant||'Other'):v);touch(s);render();return}
+  if(s==='receipts'&&f==='by'){try{localStorage.setItem('idy-payer',v)}catch(x){}}
   if(o[f]===v)return;o[f]=v;touch(s);render();
 }
 view.addEventListener('input',onField);view.addEventListener('change',onField);
@@ -841,6 +987,9 @@ view.addEventListener('click',async e=>{
   if(a==='copy'){const t=summary();try{await navigator.clipboard.writeText(t);const c=$('copied');c.hidden=false;setTimeout(()=>c.hidden=true,1800)}catch(x){const f=$('fb');f.textContent=t;f.hidden=false}return}
   if(a==='own'){ui.owner=b.dataset.v;render();return}
   if(a==='gf'){ui.gf=b.dataset.v;render();return}
+  if(a==='rcfilter'){ui.rf=b.dataset.v||'';ui.open=null;if(location.hash!=='#receipts'){location.hash='receipts'}else render();e.preventDefault();return}
+  if(a==='rcread'){const r=item('receipts',i);if(r)readReceipt(r);return}
+  if(a==='rcdel'){const r=item('receipts',i);if(r){remember('receipts','Deleted receipt');D.receipts.list=L('receipts').filter(x=>x.id!==i);ui.open=null;touch('receipts');render()}return}
   if(a==='open'){ui.open=ui.open===i||!i?null:i;render();return}
   if(a==='cal'){ui.cal=!ui.cal;render();return}
   if(a==='ics'){ui.cal=false;ics();render();return}
@@ -873,7 +1022,7 @@ view.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');i
 function summary(){
   const c=calc(),I=D.info,may=c.G.filter(g=>g.status==='maybe'&&!c.counted(g)).map(g=>g.name),cov=c.inG.filter(g=>g.pays===false).map(g=>g.name);
   const lines=c.on.filter(r=>r.v!==0).map(r=>`• ${r.it.name}: ${usd(r.v)}`);if(c.buf>0)lines.push(`• Buffer: ${usd(c.buf)}`);
-  return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}\nPaid so far: ${c.paidN}/${c.p}`;
+  return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}${Object.keys(c.credit).length?'\n\nBought stuff for the group:\n'+c.G.filter(g=>c.credit[g.id]).map(g=>{const o=c.owe(g);return `• ${g.name} spent ${usd(c.credit[g.id],true)}, so ${o>0?'sends '+usd(o):o<0?'gets back '+usd(-o,true):'is all square'}`}).join('\n'):''}\nPaid so far: ${c.paidN}/${c.p}`;
 }
 
 $('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});

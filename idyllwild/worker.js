@@ -1,7 +1,7 @@
 // Idyllwild Shabbaton: Cloudflare Worker serving zemirots.com/idyllwild
-// Bindings: TRIP (KV namespace). The organizer code is set in the Cloudflare dashboard, not stored here.
+// Bindings: TRIP (KV namespace). Optional: ADMIN_PIN (required), ANTHROPIC_API_KEY (secret, turns on receipt reading), CLAUDE_MODEL.
 // Page source order: idyllwild/index.html in the GitHub repo (if pushed), else the page uploaded to KV.
-const SECTIONS = ['info', 'guests', 'costs', 'tasks', 'food', 'plan', 'rides', 'rsvps'];
+const SECTIONS = ['info', 'guests', 'costs', 'tasks', 'food', 'plan', 'rides', 'rsvps', 'receipts'];
 const GH_PAGE = 'https://raw.githubusercontent.com/ArshiaKohanteb/zemirots/main/idyllwild/index.html';
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -14,7 +14,7 @@ function publicView(t) {
   const d = JSON.parse(JSON.stringify(t.data || {}));
   if (d.info) delete d.info.notes;
   if (d.guests && Array.isArray(d.guests.list)) d.guests.list = d.guests.list.map(({ id, name, status, pays, ride }) => ({ id, name, status, pays, ride }));
-  delete d.tasks; delete d.rsvps;
+  delete d.tasks; delete d.rsvps; delete d.receipts;
   return { rev: t.rev, data: d };
 }
 export default {
@@ -39,6 +39,26 @@ export default {
       const buf = await req.arrayBuffer(); if (buf.byteLength > 6e6) return json({ error: 'big' }, 413);
       await env.TRIP.put('img:' + up[1], buf, { metadata: { type: req.headers.get('content-type') || 'image/jpeg' } });
       return json({ ok: true, src: '/idyllwild/img/' + up[1] });
+    }
+    const rc = p.match(/^\/idyllwild\/api\/admin\/rc\/(rc-[a-z0-9]+\.jpg)$/);
+    if (rc) {
+      if (!okPin()) { await wait(800); return json({ error: 'pin' }, 401); }
+      const k = 'rc:' + rc[1];
+      if (req.method === 'PUT') { const buf = await req.arrayBuffer(); if (buf.byteLength > 5e6) return json({ error: 'big' }, 413); await env.TRIP.put(k, buf); return json({ ok: true }); }
+      if (req.method === 'GET') { const v = await env.TRIP.get(k, { type: 'arrayBuffer' }); return v ? new Response(v, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' } }) : new Response('not found', { status: 404 }); }
+    }
+    if (p === '/idyllwild/api/admin/scan' && req.method === 'POST') {
+      if (!okPin()) { await wait(800); return json({ error: 'pin' }, 401); }
+      if (!env.ANTHROPIC_API_KEY) return json({ error: 'nokey' }, 501);
+      let b; try { b = await req.json(); } catch (e) { return json({ error: 'json' }, 400); }
+      const img = String(b.img || ''); if (!img || img.length > 7e6) return json({ error: 'img' }, 400);
+      const cats = (Array.isArray(b.cats) ? b.cats : []).slice(0, 40).map(c => String(c.id).slice(0, 20) + ': ' + String(c.name).slice(0, 60)).join('\n');
+      const prompt = 'This is a photo of a purchase receipt for a group trip. Read it and reply with JSON only, no other text, in this shape:\n{"readable":true,"merchant":"","date":"YYYY-MM-DD","total":0,"tax":0,"items":[{"name":"","qty":1,"price":0}],"category":"","new_category":""}\ntotal is the final amount paid, including tax and tip. merchant is the store name. category is the id of the budget line below that this purchase belongs to, or "" if none fits; if none fits, put a short name for a new budget line in new_category. If the image is not a readable receipt, set readable to false.\nBudget lines:\n' + (cats || '(none)');
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify({ model: env.CLAUDE_MODEL || 'claude-haiku-5-5', max_tokens: 2000, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img } }, { type: 'text', text: prompt }] }] }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return json({ error: 'claude', status: r.status, detail: String((j.error && j.error.message) || '').slice(0, 200) }, 502);
+      const t = ((j.content || []).find(x => x.type === 'text') || {}).text || '';
+      try { return json({ ok: true, r: JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)) }); } catch (e) { return json({ error: 'parse' }, 502); }
     }
     if (p === '/idyllwild/api/trip' && req.method === 'GET') return json(publicView(await readTrip(env)));
     if (p === '/idyllwild/api/login' && req.method === 'POST') {
