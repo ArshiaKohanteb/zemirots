@@ -517,12 +517,67 @@ nav#snav{display:flex;flex-direction:column;gap:2px;margin:0;overflow:visible}
 .chip.pay .ck{width:24px;height:24px;padding:0!important;display:grid;place-items:center;border-radius:50%}
 .chip.pay .ck svg{width:14px;height:14px}
 .chip.pay:hover .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* ===== v3: contrast, home, consolidated pages ===== */
+:root{--bg:light-dark(#e9eeeb,#0a110e);--card:light-dark(#ffffff,#131d19);--ink:light-dark(#0e1915,#f1f6f3);--mute:light-dark(#4b5a53,#a9b8b1);--line:light-dark(#cfd9d4,#2b3b34);--soft:light-dark(#eef3f0,#1b2823);--red:light-dark(#b8321f,#f07a62);--redbg:light-dark(#fbe9e5,#3a1812);--amb:light-dark(#9a5a00,#f2b552);--ambbg:light-dark(#fdf1dc,#36270e);--blu:light-dark(#1f5f9e,#86b8ec);--blubg:light-dark(#e6f0fa,#142638)}
+body.adm .card{border-color:var(--line);box-shadow:0 1px 0 light-dark(rgba(14,25,21,.05),transparent)}
+body.adm h3{font-size:17px;font-weight:700}
+.hero3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;background:var(--pine);color:#fff;border-radius:16px;padding:clamp(20px,3vw,30px);margin-bottom:18px;position:relative;overflow:hidden}
+.hero3::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(233,162,59,.28),transparent 65%);pointer-events:none}
+.h3k{margin:0;color:#bfd3c8;font-size:15px}
+.hero3 h2{font:600 clamp(30px,4vw,44px)/1.05 var(--disp)!important;margin:4px 0 8px;color:#fff;letter-spacing:-.02em}
+.h3c{margin:0;color:#dbe7e0;font-size:16px}.h3c b{color:var(--ember);font-weight:700}
+.ring{position:relative;width:118px;height:118px;z-index:1}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}.ring .rt{stroke:rgba(255,255,255,.14)}.ring .rf{stroke:var(--ember);stroke-linecap:round}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:13px;color:#cfe0d6;line-height:1.2}.ring span b{font-size:24px;color:#fff;font-weight:700;letter-spacing:-.02em}
+.h3s{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 0;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;gap:12px;z-index:1}
+.h3s div{border-left:1px solid rgba(255,255,255,.16);padding-left:14px}.h3s div:first-child{border-left:0;padding-left:0}
+.h3s dt{font-size:14px;color:#bfd3c8}.h3s dd{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.h3s small{font-size:14px;font-weight:500;color:#bfd3c8;letter-spacing:0}
+.attn{padding:18px 20px;margin-bottom:18px}
+.cnt3{min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.als{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;border-radius:12px;border:1px solid transparent;align-items:start}
+.al b{font-size:16px;font-weight:700;display:block;line-height:1.35}.al p{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.alic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}.alic svg{width:20px;height:20px}
+.al.red{background:var(--redbg)}.al.red .alic{background:var(--red);color:#fff}
+.al.amber{background:var(--ambbg)}.al.amber .alic{background:var(--amb);color:light-dark(#fff,#2a1a00)}
+.al.blue{background:var(--blubg)}.al.blue .alic{background:var(--blu);color:light-dark(#fff,#0b1a2a)}
+.al.gray{background:var(--soft)}.al.gray .alic{background:var(--line);color:var(--ink)}
+.alb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
+.al .btn.ghost{background:var(--card)}
+.later{margin-top:12px}.later summary{font-size:15px}.later .als{margin-top:8px}
+.chip.pay{padding-left:5px}
+.av3{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-right:4px}
+.wk{display:grid;gap:14px}.wkd b{font-size:14px;color:var(--flame-ink);font-weight:700}
+.wkd ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.wkd li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:15px;font-weight:500}.wkd li span{color:var(--mute);font-size:14px}
+.wkd li.org{color:var(--mute)}.wkd li.org::after{content:' (organizers)';font-size:13px}
+.av2{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:var(--pine);color:#fff}
+.gr.maybe .av2{background:var(--warn);color:#2a1a00}.gr.out .av2{background:var(--line);color:var(--mute)}
+.gnt{padding-left:44px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin:38px 0 14px;scroll-margin-top:16px;padding-top:24px;border-top:1px solid var(--line)}
+.sechead .sech{margin:0!important}.sechead .lede{font-size:15px;margin-top:4px}
+.jumps{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 0}.jumps .pill{min-height:36px;padding:0 14px;font-size:15px}.jumps .pill b{margin-left:4px;color:var(--mute)}
+#view>.sechead:first-child{margin-top:0;border-top:0;padding-top:0}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.menub{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;display:none;place-items:center;cursor:pointer}.menub svg{width:22px;height:22px}
+@media(max-width:820px){
+ .menub{display:grid}
+ .hero3{grid-template-columns:minmax(0,1fr) auto;padding:18px;border-radius:14px}
+ .hero3 h2{font-size:28px!important}
+ .ring{width:92px;height:92px}.ring span b{font-size:19px}
+ .h3s{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.h3s div:nth-child(3){border-left:0;padding-left:0}.h3s dd{font-size:22px}
+ .al{padding:12px;gap:12px}.alic{width:34px;height:34px}
+ .sh-card{top:calc(64px + env(safe-area-inset-top));bottom:auto}
+ .wkd li{grid-template-columns:76px minmax(0,1fr)}
+}
 </style></head><body>
-<aside id="side" hidden><a class="brand" href="#overview"><b id="sbName">Shabbat Chanukah</b><span id="sbMeta"></span></a><nav id="snav" aria-label="Dashboard sections"><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z"/></svg><span>Overview</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span><em id="nPeople"></em></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#receipts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Receipts</span><em id="nRc"></em></a><hr><a href="#food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 4 3 4"/></svg><span>Food</span></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Schedule</span></a><a href="#rides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/></svg><span>Rides</span><em id="nRide"></em></a><a href="#todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>To-do</span><em id="nTodo"></em></a><hr><a href="#guestpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/></svg><span>Guest page</span></a></nav><div class="sbfoot"><p class="sbcd"><b id="cdNum2">—</b> <span id="cdLab2">until candle lighting</span></p><a href="#home">View guest site</a><a href="#lock">Lock dashboard</a></div></aside>
+<aside id="side" hidden><a class="brand" href="#overview"><b id="sbName">Shabbat Chanukah</b><span id="sbMeta"></span></a><nav id="snav" aria-label="Dashboard sections"><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span><em id="nHome"></em></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span><em id="nPeople"></em></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span><em id="nMoney"></em></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span><em id="nPlan"></em></a><hr><a href="#guestpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/></svg><span>Guest site</span></a></nav><div class="sbfoot"><p class="sbcd"><b id="cdNum2">—</b> <span id="cdLab2">until candle lighting</span></p><a href="#home">View guest site</a><a href="#lock">Lock dashboard</a></div></aside>
 <header class="band" id="hdr" hidden><div class="wrap">
   <div class="hd">
     <div><h1 id="title">Idyllwild Shabbaton</h1><p class="meta" id="meta"></p></div>
-    <div class="cd" aria-live="polite"><b id="cdNum">—</b><span id="cdLab">until candle lighting</span></div>
+    <div class="hdr-r"><div class="cd" aria-live="polite"><b id="cdNum">—</b><span id="cdLab">until candle lighting</span></div><button type="button" id="moreBtn" class="menub" aria-expanded="false" aria-controls="sheet" aria-label="More options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
   </div>
   <nav id="nav" aria-label="Admin sections" hidden>
     <a href="#overview">Overview</a><a href="#people">People</a><a href="#money">Money</a><a href="#receipts">Receipts</a><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#rides">Rides</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock">Lock &amp; exit</a>
@@ -530,8 +585,8 @@ nav#snav{display:flex;flex-direction:column;gap:2px;margin:0;overflow:visible}
 </div></header>
 <main id="main"><div id="banner" hidden></div><div id="view"><p class="empty">Loading the trip…</p></div></main>
 <button id="corner" aria-label="Organizer login" title="Organizers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><label class="tbscan" aria-label="Scan receipt"><span class="tbcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span><span>Scan</span><input type="file" accept="image/*" capture="environment" data-scan></label><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button></nav>
-<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More pages"><a href="#receipts">Receipts</a><a href="#rides">Rides</a><a href="#food">Food</a><a href="#plan">Schedule</a><a href="#todo">To-do</a><a href="#guestpage">Guest page</a><a href="#home">Guest view ↗</a><a href="#lock" class="lk">Lock &amp; exit</a></div></div>
+<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><label class="tbscan" aria-label="Scan receipt"><span class="tbcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span><span>Scan</span><input type="file" accept="image/*" capture="environment" data-scan></label><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span></a></nav>
+<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More"><a href="#guestpage">Guest site settings</a><a href="#home">View guest site</a><a href="#lock" class="lk">Lock dashboard</a></div></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button class="btn" id="undo">Undo</button></div>
 <script>
 {
@@ -627,7 +682,7 @@ function vPeople(c){
 <div class="pills fl">${[['','All',G.length],['in','In',n('in')],['maybe','Maybe',n('maybe')],['out','Out',n('out')],['unpaid','Not paid',c.payers.filter(g=>!g.paid&&c.owe(g)>0).length]].map(([v,l,k])=>`<button class="pill" data-act="gf" data-v="${v}" aria-pressed="${(ui.gf||'')===v}">${l} <b>${k}</b></button>`).join('')}</div>
 <form class="addrow needw" data-form="guest"><input class="f" name="n" placeholder="Add a name" autocomplete="off" aria-label="Name"><button class="btn">Add</button></form>
 <div class="card rows plist2">${GL.length?GL.map(g=>{const op=ui.open===g.id,cnt=c.counted(g),payer=cnt&&g.pays!==false;return `<div class="gr ${g.status}${op?' op':''}">
-<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="dot2"></span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${c.credit[g.id]||g.note?`<span class="gnt">${[c.credit[g.id]?`Bought ${usd(c.credit[g.id],true)} of stuff`:'',esc(g.note||'')].filter(Boolean).join(' · ')}</span>`:''}</button>
+<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="av2" aria-hidden="true">${esc(inits(g.name))}</span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${c.credit[g.id]||g.note?`<span class="gnt">${[c.credit[g.id]?`Bought ${usd(c.credit[g.id],true)} of stuff`:'',esc(g.note||'')].filter(Boolean).join(' · ')}</span>`:''}</button>
 ${payer||c.credit[g.id]?gpayBtn(g,c):`<span class="gpay na">${cnt?'Covered':'—'}</span>`}</div>
 ${op?`<div class="ged">
 <label class="lbl">Name${inp('guests',g.id,'name',g.name,'autocomplete="off"')}</label>
@@ -652,8 +707,8 @@ function vMoney(c){
 ${(()=>{const u=c.payers.filter(g=>!g.paid&&c.owe(g)>0).length;return `<p style="margin:12px 0 0">${u?`${u} ${u>1?'people':'person'} still owe. <a href="#people" data-act="gopeople">See who</a>`:'Everyone has paid.'}</p>`})()}
 ${c.owedBack.length?`<p style="margin:8px 0 0">Pay back: ${c.owedBack.map(g=>`${esc(g.name)} ${usd(-c.owe(g),true)}`).join(', ')}</p>`:''}
 <div class="foot"><button class="btn" data-act="copy">Copy for group chat</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div></div>
-<a class="card rcsum" href="#receipts"><span class="rcic">${CAM}</span><span><b>Receipts</b><small>${L('receipts').length?`${usd(c.spent,true)} spent across ${L('receipts').length} receipt${L('receipts').length>1?'s':''}`:'Scan receipts and they fill in the real costs'}</small></span><span class="chev">›</span></a>
-<h3 class="sech">Costs</h3><p class="hint">Tap a cost to edit it. Switch one off to compare options without deleting it.</p>
+${vReceipts(c)}
+${secH('costs','Costs','Tap a cost to edit it. Switch one off to compare options without deleting it.','')}
 <div class="card rows clist">${L('costs').map((it,i)=>{const op=ui.open===it.id,q=it.mode==='qty'||it.mode==='ppq',v=c.line(it);return `<div class="cr${it.on?'':' off'}${op?' op':''}">
 <label class="tog"><input type="checkbox" ${A('costs',it.id,'on')} ${it.on?'checked':''} aria-label="Include ${esc(it.name)}"><span></span></label>
 <button class="cmain" data-act="open" data-i="${esc(it.id)}" aria-expanded="${op}"><span class="cn">${esc(it.name)||'Untitled'}</span><span class="cf">${esc(formula(it,c))}</span></button>
@@ -671,7 +726,7 @@ ${c.rOf(it.id).length?`<p class="note" style="margin:0">${c.rOf(it.id).length} r
 
 function vFood(){
   const F=L('food'),n=F.length;
-  return `<div class="head"><h2>Food</h2>${addBtn('food','+ Add meal')}</div><p class="hint">Tap a meal to edit who's handling it and what's on it.</p>
+  return `${secH('food','Food',"Tap a meal to see or change what's on it.",addBtn('food','+ Add meal'))}
 <div class="card rows clist">${F.map((m,i)=>{const op=ui.open===m.id,it=String(m.items||'').split('\n').map(x=>x.trim()).filter(Boolean);return `<div class="cr${op?' op':''}">
 <button class="cmain" data-act="open" data-i="${esc(m.id)}" aria-expanded="${op}"><span class="cn">${esc(m.meal)||'Untitled meal'}</span><span class="cf">${esc([m.when,m.who].filter(Boolean).join(', ')||'Tap to add details')}</span></button>
 <span class="cnt">${it.length?it.length+' item'+(it.length>1?'s':''):''}</span></div>
@@ -684,7 +739,7 @@ ${op?`<div class="ged">
 
 function vPlan(){
   const P=L('plan'),n=P.length;let last='';
-  return `<div class="head"><h2>Schedule</h2>${addBtn('plan','+ Add item')}</div><p class="hint">Tap an item to edit it.</p>
+  return `${secH('sched','Schedule','Tap an item to edit it. Items marked organizers only stay off the guest site.',addBtn('plan','+ Add item'))}
 <div class="card rows clist">${P.map((e,i)=>{const op=ui.open===e.id,hd=e.day!==last?`<div class="dayhd">${esc(DAYNAME[e.day]||e.day)}</div>`:'';last=e.day;return hd+`<div class="cr ev3${op?' op':''}">
 <button class="cmain" data-act="open" data-i="${esc(e.id)}" aria-expanded="${op}"><span class="tm3">${esc(e.time)||'—'}</span><span class="cn">${esc(e.title)||'Untitled'}</span>${e.note||e.hidden?`<span class="cf">${e.hidden?'<b class="org">Organizers only</b>'+(e.note?' · ':''):''}${esc(e.note)}</span>`:''}</button></div>
 ${op?`<div class="ged">
@@ -703,7 +758,7 @@ ${mini?`<span class="pill">${esc(t.owner)||'anyone'}</span>`:`<span class="own">
 function vTodo(c){
   const owners=[...new Set(c.T.map(t=>(t.owner||'').trim()).filter(Boolean))];
   const list=c.T.filter(t=>(!ui.hideDone||!t.done)&&(!ui.owner||(t.owner||'').trim()===ui.owner));
-  return `<div class="head"><h2>To-do</h2><span class="pill hot">${c.doneN} of ${c.T.length} done</span></div>
+  return `${secH('todo','To-do',c.T.length?`${c.doneN} of ${c.T.length} done.`:'Add anything that still needs doing, and who has it.','')}
 <form class="addrow needw" data-form="task"><input class="f" name="n" placeholder="Add a to-do" autocomplete="off" aria-label="New to-do"><input class="f" name="o" placeholder="Who" style="max-width:150px" aria-label="Who"><button class="btn">Add</button></form>
 <div class="pills" style="margin-bottom:10px"><button class="pill" data-act="own" data-v="" aria-pressed="${!ui.owner}">Everyone</button>${owners.map(o=>`<button class="pill" data-act="own" data-v="${esc(o)}" aria-pressed="${ui.owner===o}">${esc(o)}</button>`).join('')}<button class="pill" data-act="hide" aria-pressed="${ui.hideDone}">Hide done</button></div>
 <div class="card rows">${list.map(t=>taskRow(t,false)).join('')||'<p class="empty">Nothing here.</p>'}</div>`;
@@ -711,14 +766,12 @@ function vTodo(c){
 
 function vRides(c){
   const R=L('rides'),byId=Object.fromEntries(c.G.map(g=>[g.id,g])),need=c.inG.filter(g=>!c.seated.has(g.id)),n=R.length;
-  return `<div class="head"><h2>Rides</h2><div class="pills"><span class="pill hot">${c.seats} seats for ${c.h}</span><span class="pill">${need.length} need a ride</span></div></div>
-<p class="hint">Everyone has to be up the mountain before candle lighting. Guests get their exact leave time on the trip page.</p>
+  return `${secH('rides','Rides',`${c.seats} seats for ${c.h} people. ${need.length?`${need.length} still need a ride.`:'Everyone has a seat.'}`,addBtn('rides','+ Add a car'))}
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${R.map((r,i)=>{const ps=(r.passengers||[]).filter(id=>byId[id]),full=ps.length>=num(r.seats);return `<div class="card car">
 <div class="row1">${inp('rides',r.id,'driver',r.driver,'bare placeholder="Driver" aria-label="Driver"')}<span class="seats ${full?'full':''}">${ps.length}/${num(r.seats)} seats</span></div>
 <div class="form" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><label class="lbl">Car${inp('rides',r.id,'car',r.car)}</label><label class="lbl">Seats<input class="f" type="number" min="1" ${A('rides',r.id,'seats')} value="${esc(r.seats)}"></label><label class="lbl">Leaving${inp('rides',r.id,'leaving',r.leaving)}</label></div>
 <div class="chips">${ps.map(id=>`<span class="chip">${esc(byId[id].name)}<button class="needw" data-act="unride" data-i="${esc(r.id)}" data-v="${esc(id)}" aria-label="Take ${esc(byId[id].name)} out">×</button></span>`).join('')||'<span style="color:var(--mute)">No riders yet</span>'}</div>
 ${need.length&&!full?`<select class="f needw" data-ride="${esc(r.id)}" aria-label="Add a rider"><option value="">+ Add a rider</option>${need.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>`:''}<div class="gedf" style="margin:0"><button class="linkdel needw" data-act="del" data-s="rides" data-i="${esc(r.id)}">Remove car</button></div></div>`}).join('')||'<p class="empty card">No cars yet.</p>'}</div>
-<div class="foot">${addBtn('rides','+ Add a car')}</div>
 ${need.length?`<p class="note">Still need a ride: ${need.map(g=>esc(g.name)).join(', ')}</p>`:''}`;
 }
 
@@ -732,7 +785,7 @@ function scanBtns(big){return `<div class="scanrow needw"><label class="btn scan
 function vReceipts(c){
   const all=L('receipts'),f=ui.rf||'',list=all.filter(r=>!f||r.cost===f),used=[...new Set(all.map(r=>r.cost).filter(Boolean))];
   const sum=list.reduce((s,r)=>s+num(r.total),0);
-  return `<div class="head"><div><h2>Receipts</h2><p class="lede">${all.length?`${usd(c.spent,true)} spent so far. Each receipt updates its cost line and credits whoever paid.`:'Scan a receipt and it updates the costs on its own.'}</p></div></div>
+  return `${secH('receipts','Receipts',all.length?`${usd(c.spent,true)} spent across ${all.length} receipt${all.length>1?'s':''}. Each one updates its cost and credits whoever paid.`:'Scan a receipt and it fills in the real cost and credits whoever paid.','')}
 ${scanBtns(true)}
 ${ui.nokey?`<p class="card pad keynote">Automatic reading is off until the Claude key is added to the server. You can still scan and fill in the amount yourself, and they can be read again later.</p>`:''}
 ${used.length>1?`<div class="pills fl"><button class="pill" data-act="rcfilter" data-v="" aria-pressed="${!f}">All <b>${all.length}</b></button>${used.map(id=>`<button class="pill" data-act="rcfilter" data-v="${esc(id)}" aria-pressed="${f===id}">${esc(costName(id)||'Unknown')} <b>${all.filter(r=>r.cost===id).length}</b></button>`).join('')}</div>`:''}
@@ -808,6 +861,60 @@ async function readReceipt(r,b64){
   finally{RCB--}
 }
 document.addEventListener('change',e=>{const el=e.target;if(!el.matches||!el.matches('input[data-scan]'))return;const f=el.files&&el.files[0];el.value='';$('sheet').hidden=true;scanFile(f)});
+
+
+/* ---------- consolidated pages ---------- */
+function secH(id,title,meta,action){return `<div class="sechead" id="s-${id}"><div><h3 class="sech">${title}</h3>${meta?`<p class="lede">${meta}</p>`:''}</div>${action||''}</div>`}
+const inits=n=>{const p=String(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()};
+function vPlanAll(c){return `<div class="head"><div><h2>Plan</h2><p class="lede">Meals, the schedule and the to-do list for the weekend.</p></div></div>
+<div class="jumps">${[['s-food','Food',L('food').length],['s-sched','Schedule',L('plan').length],['s-todo','To-do',c.T.filter(t=>!t.done).length]].map(([k,l,n])=>`<button class="pill" data-act="jump" data-v="${k}">${l} <b>${n}</b></button>`).join('')}</div>
+${vFood(c)}${vPlan(c)}${vTodo(c)}`}
+const AIC={money:'<path d="M12 3v18M16.5 7.5c-.8-1.3-2.5-2-4.5-2-2.5 0-4.5 1.3-4.5 3.2 0 4.3 9 2.3 9 6.6 0 2-2 3.2-4.5 3.2-2.1 0-3.8-.8-4.6-2.2"/>',back:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',food:'<path d="M4 3v8a3 3 0 0 0 3 3v7M7 3v8M10 3v8a3 3 0 0 1-3 3"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 4 3 4"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11v6M14 14h6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+const aic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AIC[k]||AIC.ok}</svg>`;
+function alerts(c){
+  const A=[],pl=(n,a,b)=>n===1?a:b,unpaid=c.payers.filter(g=>!g.paid&&c.owe(g)>0),due=unpaid.reduce((s,g)=>s+c.owe(g),0);
+  if(unpaid.length)A.push({t:'red',ic:'money',h:`${unpaid.length} ${pl(unpaid.length,"person hasn't","people haven't")} paid yet`,p:`${usd(due)} still to collect. Copy a reminder and drop it in the group chat.`,b:[['copyrem','Copy payment reminder'],['go:unpaid','See who']]});
+  c.owedBack.forEach(g=>A.push({t:'blue',ic:'back',h:`Pay back ${g.name} ${usd(-c.owe(g),true)}`,p:'They bought more for the group than their share.',b:[['settle:'+g.id,'Mark as paid back']]}));
+  L('food').forEach(m=>{const mm=String([m.who,m.meal,m.items].join(' ')).match(/(?:ordered for|for)\s+(\d+)\b/i);if(mm&&+mm[1]<c.h)A.push({t:'amber',ic:'food',h:`${m.meal} is ordered for ${mm[1]}, but ${c.h} are coming`,p:`Ask ${String(m.who||'the caterer').replace(/\s*\(.*\)\s*/,'')||'the caterer'} to add ${c.h-mm[1]} more.`,b:[['go:food','Open food']]})});
+  const need=c.inG.filter(g=>!c.seated.has(g.id));
+  if(need.length)A.push({t:'amber',ic:'car',h:`${need.length} ${pl(need.length,"person doesn't","people don't")} have a ride yet`,p:L('rides').length?'Add riders to the cars you have, or add another car.':'No cars are set up yet. Add the drivers first.',b:[['go:rides','Set up rides']]});
+  const rn=L('receipts').filter(r=>r.status!=='reading'&&(!num(r.total)||!r.cost));
+  if(rn.length)A.push({t:'amber',ic:'receipt',h:`${rn.length} ${pl(rn.length,'receipt needs','receipts need')} an amount or department`,p:"Until then they don't count toward the costs.",b:[['go:receipts','Fix receipts']]});
+  const mb=L('guests').filter(g=>g.status==='maybe');
+  if(mb.length)A.push({t:'gray',ic:'people',h:`${mb.map(g=>g.name).join(', ')} ${pl(mb.length,'is','are')} still a maybe`,p:`Maybes aren't counted in food, seats or the split${D.guests.countMaybe?' (right now they are, because "count maybes" is on)':''}.`,b:[['go:people','Open people']]});
+  const est=c.on.filter(r=>r.it.mode!=='fund'&&r.v>0&&!c.rOf(r.it.id).length);
+  if(est.length)A.push({t:'gray',ic:'receipt',h:`${est.length} ${pl(est.length,'cost is','costs are')} still an estimate`,p:`${est.map(r=>r.it.name).join(', ')}. Scan the receipt when you pay and the real number replaces it.`,b:[]});
+  return A;
+}
+function cdText(){const s=new Date(D.info.start||'');if(isNaN(s))return '';const ms=s-Date.now();if(ms<=0)return ms>-3*864e5?'Shabbat Shalom':'';const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d} day${d>1?'s':''}, ${hh} hour${hh!==1?'s':''}`:`${hh} hr ${m} min`}
+function vDash(c){
+  const I=D.info,A=alerts(c),urgent=A.filter(a=>a.t!=='gray'),later=A.filter(a=>a.t==='gray'),unpaid=c.payers.filter(g=>!g.paid&&c.owe(g)>0);
+  const frac=c.goal?Math.min(1,c.collected/c.goal):0,R=46,C=2*Math.PI*R;
+  const days=[...new Set(L('plan').map(e=>e.day))],next=c.T.filter(t=>!t.done).slice(0,5);
+  const row=a=>`<li class="al ${a.t}"><span class="alic">${aic(a.ic)}</span><div><b>${esc(a.h)}</b>${a.p?`<p>${esc(a.p)}</p>`:''}${a.b.length?`<div class="alb">${a.b.map(([k,l],i)=>`<button class="btn${i?' ghost':''} sm" data-act="alert" data-v="${esc(k)}">${l}</button>`).join('')}</div>`:''}</div></li>`;
+  return `<section class="hero3">
+<div class="h3a"><p class="h3k">${esc([I.house,I.dates].filter(Boolean).join(', '))}</p><h2>${esc(I.headline||'Shabbat Chanukah')}</h2>${cdText()?`<p class="h3c"><b id="cdNum3">${cdText()}</b> until candle lighting</p>`:''}</div>
+<div class="ring" role="img" aria-label="${c.paidN} of ${c.p} paid"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${R}" class="rt"/><circle cx="55" cy="55" r="${R}" class="rf" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg><span><b>${c.paidN}/${c.p}</b>paid</span></div>
+<dl class="h3s"><div><dt>Coming</dt><dd>${c.h}</dd></div><div><dt>Each sends</dt><dd>${c.p?usd(c.ven):'—'}</dd></div><div><dt>Collected</dt><dd>${usd(c.collected)}<small> of ${usd(c.goal)}</small></dd></div><div><dt>Spent</dt><dd>${usd(c.spent)}</dd></div></dl>
+</section>
+<section class="card attn"><div class="phead"><h3>${urgent.length?'Needs attention':'You’re on track'}</h3>${urgent.length?`<span class="cnt3">${urgent.length}</span>`:''}</div>
+${urgent.length?`<ul class="als">${urgent.map(row).join('')}</ul>`:'<p class="empty left">Nothing urgent right now.</p>'}
+${later.length?`<details class="later" data-d="later"><summary>${later.length} more to keep an eye on</summary><ul class="als">${later.map(row).join('')}</ul></details>`:''}
+<span id="copied" class="ok-t" hidden>Copied</span><pre class="fb" id="fb" hidden></pre></section>
+<div class="two">
+ <section class="card pad"><div class="phead"><h3>Mark payments</h3><a class="plink" href="#people" data-act="gopeople">All people</a></div>
+  ${unpaid.length?`<div class="chips">${unpaid.map(g=>`<button class="chip pay needw" data-act="markpaid" data-i="${esc(g.id)}" title="Mark ${esc(g.name)} paid"><i class="av3">${esc(inits(g.name))}</i>${esc(g.name)}${c.owe(g)!==c.ven?` <em>${usd(c.owe(g))}</em>`:''}<span class="ck" aria-label="Mark paid">${aic('ok')}</span></button>`).join('')}</div><p class="note">Tap a name when their ${usd(c.ven)} comes in. You can undo it.</p>`:'<p class="empty left">Everyone has paid.</p>'}
+  <div class="foot"><button class="btn ghost" data-act="copy">Copy full update for the group chat</button></div></section>
+ <div class="grid">
+  <section class="card pad"><div class="phead"><h3>The weekend</h3><a class="plink" href="#plan">Edit plan</a></div>
+   ${days.length?`<div class="wk">${days.map(d=>`<div class="wkd"><b>${esc(DAYNAME[d]||d)}</b><ul>${L('plan').filter(e=>e.day===d).map(e=>`<li class="${e.hidden?'org':''}"><span>${esc(e.time)||''}</span>${esc(e.title)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<p class="empty left">Nothing scheduled yet.</p>'}</section>
+  <section class="card pad"><div class="phead"><h3>To-do</h3><a class="plink" href="#todo">All to-dos</a></div>
+   <div class="rows">${next.length?next.map(t=>taskRow(t,true)).join(''):'<p class="empty left">Nothing open. <a href="#todo">Add a to-do</a></p>'}</div></section>
+ </div>
+</div>`;
+}
+function remText(c){const I=D.info,u=c.payers.filter(g=>!g.paid&&c.owe(g)>0);
+  return `${I.headline||'Shabbat Chanukah'} is ${usd(c.ven)} a person${I.payTo?`. Send it to ${I.payTo}`:''}.\n\nStill waiting on:\n${u.map(g=>`• ${g.name}${c.owe(g)!==c.ven?` (${usd(c.owe(g))}, you already covered part of it)`:''}`).join('\n')}\n\nThank you!`}
 
 /* ---------- render ---------- */
 let unlocked=false;try{pin=sessionStorage.getItem('idy-pin')||'';unlocked=!!pin}catch(e){}
@@ -985,10 +1092,11 @@ function ics(){const I=D.info,[a,b]=calTimes(),x=s=>String(s||'').replace(/[\\,;
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zemirots//Idyllwild//EN','BEGIN:VEVENT','UID:idyllwild-shabbaton-'+a+'@zemirots.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+a,'DTEND;TZID=America/Los_Angeles:'+b,'SUMMARY:'+x(I.headline||I.title),'LOCATION:'+x(I.address||'Idyllwild, CA'),'DESCRIPTION:'+x('Trip page: '+location.origin+'/idyllwild/'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download='idyllwild-shabbaton.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1000)}
 
-const ADMLAB={overview:'Overview',people:'People',money:'Money',receipts:'Receipts',food:'Food',plan:'Schedule',todo:'To-do',rides:'Rides',guestpage:'Guest page'};
-const ADMIN={overview:vOverview,people:vPeople,money:vMoney,receipts:vReceipts,food:vFood,plan:vPlan,todo:vTodo,rides:vRides,guestpage:vGuestPage};
+const ADMLAB={overview:'Home',people:'People',money:'Money',plan:'Plan',guestpage:'Guest site'};
+const ADMIN={overview:vDash,people:c=>vPeople(c)+vRides(c),money:vMoney,plan:vPlanAll,guestpage:vGuestPage};
+const ALIAS={receipts:['money','s-receipts'],rides:['people','s-rides'],food:['plan','s-food'],todo:['plan','s-todo'],schedule:['plan','s-sched']};
 const TABS={home:vHome,pin:vPin,...ADMIN};
-const tab=()=>{let h=location.hash.slice(1);if(h==='lock'){lock();return 'home'}if(h==='admin')h='overview';if(ADMIN[h])return unlocked?h:'pin';return 'home'};
+const tab=()=>{let h=location.hash.slice(1);if(h==='lock'){lock();return 'home'}if(h==='admin')h='overview';if(ALIAS[h]){ui.jump=ALIAS[h][1];h=ALIAS[h][0]}if(ADMIN[h])return unlocked?h:'pin';return 'home'};
 function render(){
   const a=document.activeElement,key=a&&a.dataset&&a.dataset.f?[a.dataset.s,a.dataset.i,a.dataset.f]:null;
   let sel=null;try{sel=key&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null}catch(e){}
@@ -997,13 +1105,13 @@ function render(){
   view.innerHTML=TABS[t](c);
   openD.forEach(k=>{const d=view.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
   document.querySelectorAll('nav a').forEach(x=>{if(x.getAttribute('href')==='#'+t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('tabbar').hidden=!adm;$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');$('moreBtn').classList.toggle('on',['receipts','rides','food','plan','todo','guestpage'].includes(t));$('hdr').hidden=!adm;$('side').hidden=!adm;document.body.classList.toggle('adm',adm);$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
+  const adm=!!ADMIN[t];$('nav').hidden=!adm;$('tabbar').hidden=!adm;$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false');$('hdr').hidden=!adm;$('side').hidden=!adm;document.body.classList.toggle('adm',adm);$('corner').hidden=adm||t==='pin';view.className=adm?'band wrap':'';document.body.classList.toggle('ro',RO||!adm);document.body.classList.toggle('gmode',!adm);
   if(RO&&adm)view.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=true);
   if(t==='pin'){const pi=view.querySelector('.pin');if(pi)pi.focus()}
   $('title').textContent=D.info.headline||'Shabbat Chanukah';$('sbName').textContent=D.info.headline||'Shabbat Chanukah';
   $('meta').textContent=$('sbMeta').textContent=[D.info.house,D.info.dates].filter(Boolean).join(', ');
   document.title=adm?`${ADMLAB[t]||'Dashboard'} – ${D.info.headline||'Shabbat Chanukah'}`:(D.info.title||'Shabbat Chanukah · Idyllwild');
-  if(adm){const sc=(id,v)=>{const e=$(id);if(e)e.textContent=v?String(v):''};sc('nPeople',c.h);sc('nRc',L('receipts').length);sc('nRide',(n=>n?n+' need':'')(c.inG.filter(g=>!c.seated.has(g.id)).length));sc('nTodo',c.T.filter(x=>!x.done).length)}
+  if(adm){const sc=(id,v)=>{const e=$(id);if(e)e.textContent=v?String(v):''};const al=alerts(c).filter(a=>a.t!=='gray').length;sc('nHome',al?al+' to do':'');sc('nPeople',c.h);sc('nMoney',(d=>d>0?usd(d)+' due':'')(c.goal-c.collected));sc('nPlan',(n=>n?n+' open':'')(c.T.filter(x=>!x.done).length))}
   if(key){const el=view.querySelector(`[data-s="${key[0]}"][data-i="${CSS.escape(key[1])}"][data-f="${key[2]}"]`);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   if(addrFocus){const a=$('addrIn');if(a){a.focus({preventScroll:true});try{a.setSelectionRange(addrFocus[0],addrFocus[1])}catch(e){}}}
   watchNav();
@@ -1017,7 +1125,7 @@ function tick(){
   const d=Math.max(0,Math.floor(ms/864e5)),h=Math.max(0,Math.floor(ms%864e5/36e5)),m=Math.max(0,Math.floor(ms%36e5/6e4));
   if($('cdD')){$('cdD').textContent=d;$('cdH').textContent=h;$('cdM').textContent=m}
   if(ms<=0){$('cdNum').textContent=$('cdNum2').textContent=ms>-3*864e5?'Shabbat Shalom':'Done';$('cdLab').textContent=$('cdLab2').textContent='';return}
-  $('cdNum').textContent=d?`${d}d ${h}h`:`${h}h ${m}m`;$('cdLab').textContent='until candle lighting';$('cdNum2').textContent=d?`${d} day${d>1?'s':''}, ${h} hr`:`${h} hr ${m} min`;$('cdLab2').textContent='until candle lighting';
+  $('cdNum').textContent=d?`${d}d ${h}h`:`${h}h ${m}m`;$('cdLab').textContent='until candle lighting';$('cdNum2').textContent=d?`${d} day${d>1?'s':''}, ${h} hr`:`${h} hr ${m} min`;$('cdLab2').textContent='until candle lighting';const c3=$('cdNum3');if(c3)c3.textContent=cdText();
 }
 setInterval(tick,30000);
 
@@ -1079,6 +1187,12 @@ view.addEventListener('click',async e=>{
   if(a==='copy'){const t=summary();try{await navigator.clipboard.writeText(t);const c=$('copied');c.hidden=false;setTimeout(()=>c.hidden=true,1800)}catch(x){const f=$('fb');f.textContent=t;f.hidden=false}return}
   if(a==='own'){ui.owner=b.dataset.v;render();return}
   if(a==='gf'){ui.gf=b.dataset.v;render();return}
+  if(a==='jump'){const el=document.getElementById(b.dataset.v);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+  if(a==='alert'){const v=b.dataset.v||'';
+    if(v==='copyrem'){const t=remText(calc());try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1600)}catch(x){const f=$('fb');f.textContent=t;f.hidden=false}return}
+    if(v==='go:unpaid'){ui.gf='unpaid';location.hash='people';return}
+    if(v.startsWith('settle:')){const g=item('guests',v.slice(7));if(g){remember('guests',`${g.name} marked paid back`);g.paid=true;touch('guests');render()}return}
+    if(v.startsWith('go:')){location.hash=v.slice(3);return}return}
   if(a==='gopeople'){e.preventDefault();ui.gf='unpaid';location.hash='people';return}
   if(a==='rcfilter'){ui.rf=b.dataset.v||'';ui.open=null;if(location.hash!=='#receipts'){location.hash='receipts'}else render();e.preventDefault();return}
   if(a==='rcread'){const r=item('receipts',i);if(r)readReceipt(r);return}
@@ -1120,7 +1234,7 @@ function summary(){
 
 $('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
 $('sheet').addEventListener('click',e=>{if(e.target.closest('a,[data-close]')){$('sheet').hidden=true;$('moreBtn').setAttribute('aria-expanded','false')}});
-window.addEventListener('hashchange',()=>{render();window.scrollTo({top:0})});
+window.addEventListener('hashchange',()=>{render();const j=ui.jump&&document.getElementById(ui.jump);ui.jump=null;if(j)j.scrollIntoView({block:'start'});else window.scrollTo({top:0})});
 
 /* ---------- start ---------- */
 render();
