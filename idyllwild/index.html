@@ -552,7 +552,7 @@ body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
 .wk{display:grid;gap:14px}.wkd b{font-size:14px;color:var(--flame-ink);font-weight:700}
 .wkd ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
 .wkd li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:15px;font-weight:500}.wkd li span{color:var(--mute);font-size:14px}
-.wkd li.org{color:var(--mute)}.wkd li.org::after{content:' (organizers)';font-size:13px}
+.wkd li.org .wt{color:var(--mute)}.wkd .wt{color:var(--ink);font-size:15px}.wkd .wt i{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-left:4px;white-space:nowrap}
 .av2{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:var(--pine);color:#fff}
 .gr.maybe .av2{background:var(--warn);color:#2a1a00}.gr.out .av2{background:var(--line);color:var(--mute)}
 .gnt{padding-left:44px}
@@ -745,7 +745,7 @@ function vPlan(){
   const P=L('plan'),n=P.length;let last='';
   return `${secH('sched','Schedule','Tap an item to edit it. Items marked organizers only stay off the guest site.',addBtn('plan','+ Add item'))}
 <div class="card rows clist">${P.map((e,i)=>{const op=ui.open===e.id,hd=e.day!==last?`<div class="dayhd">${esc(DAYNAME[e.day]||e.day)}</div>`:'';last=e.day;return hd+`<div class="cr ev3${op?' op':''}">
-<button class="cmain" data-act="open" data-i="${esc(e.id)}" aria-expanded="${op}"><span class="tm3">${esc(e.time)||'—'}</span><span class="cn">${esc(e.title)||'Untitled'}</span>${e.note||e.hidden?`<span class="cf">${e.hidden?'<b class="org">Organizers only</b>'+(e.note?' · ':''):''}${esc(e.note)}</span>`:''}</button></div>
+<button class="cmain" data-act="open" data-i="${esc(e.id)}" aria-expanded="${op}"><span class="tm3">${esc(e.time)||'—'}</span><span class="cn">${esc(e.title)||'Untitled'}</span>${e.note||e.hidden?`<span class="cf">${e.hidden?'<b class="org">Organizers only</b>'+(e.note?'. ':''):''}${esc(e.note)}</span>`:''}</button></div>
 ${op?`<div class="ged">
 <label class="lbl">What${inp('plan',e.id,'title',e.title,'autocomplete="off"')}</label>
 <div class="cgrid"><label class="lbl">Day<select class="f" ${A('plan',e.id,'day')}>${DAYS.map(d=>`<option value="${d}"${d===e.day?' selected':''}>${esc(DAYNAME[d]||d)}</option>`).join('')}</select></label><label class="lbl">Time${inp('plan',e.id,'time',e.time,'placeholder="e.g. 3:30 PM"')}</label></div>
@@ -911,7 +911,7 @@ ${later.length?`<details class="later" data-d="later"><summary>${later.length} m
   <div class="foot"><button class="btn ghost" data-act="copy">Copy full update for the group chat</button></div></section>
  <div class="grid">
   <section class="card pad"><div class="phead"><h3>The weekend</h3><a class="plink" href="#plan">Edit plan</a></div>
-   ${days.length?`<div class="wk">${days.map(d=>`<div class="wkd"><b>${esc(DAYNAME[d]||d)}</b><ul>${L('plan').filter(e=>e.day===d).map(e=>`<li class="${e.hidden?'org':''}"><span>${esc(e.time)||''}</span>${esc(e.title)}</li>`).join('')}</ul></div>`).join('')}</div>`:'<p class="empty left">Nothing scheduled yet.</p>'}</section>
+   ${days.length?`<div class="wk">${days.map(d=>`<div class="wkd"><b>${esc(DAYNAME[d]||d)}</b><ul>${L('plan').filter(e=>e.day===d).map(e=>`<li class="${e.hidden?'org':''}"><span>${esc(e.time)||''}</span><span class="wt">${esc(e.title)}${e.hidden?' <i>organizers</i>':''}</span></li>`).join('')}</ul></div>`).join('')}</div>`:'<p class="empty left">Nothing scheduled yet.</p>'}</section>
   <section class="card pad"><div class="phead"><h3>To-do</h3><a class="plink" href="#todo">All to-dos</a></div>
    <div class="rows">${next.length?next.map(t=>taskRow(t,true)).join(''):'<p class="empty left">Nothing open. <a href="#todo">Add a to-do</a></p>'}</div></section>
  </div>
