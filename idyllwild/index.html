@@ -576,8 +576,30 @@ body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
 .al .alb{grid-column:2}
 @media(min-width:1100px){.al{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}.al .alb{grid-column:3;margin-top:0;justify-content:flex-end}}
 @media(min-width:821px){body.adm #view{margin:0 auto}body.adm #banner{margin-left:auto;margin-right:auto}}
+
+.strip.bal b.neg{color:var(--red)}
+.balg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.lsub{margin:6px 0 6px;font-size:13.5px;font-weight:700;color:var(--mute)}
+.ledger{list-style:none;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.lr:first-child{border-top:0}
+.lr.done{background:var(--soft)}
+.lav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:#fff;font-size:13px;font-weight:700;flex:none}
+.lav.v{border-radius:10px;background:var(--blubg);color:var(--blu)}.lav.v svg{width:20px;height:20px}
+.lr.done .lav{opacity:.6}
+.lw{display:grid;gap:1px;min-width:0}.lw b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lw .f.bare{height:30px;padding:0 6px;margin-left:-6px;font-size:16px;font-weight:700}
+.lw .f.bare:placeholder-shown{border:1px dashed var(--amb);background:var(--ambbg)}
+.lwhat{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lamt{display:grid;justify-items:end;gap:3px}.lamt b{font-size:17px;font-weight:700;white-space:nowrap}
+.lr.done .lamt b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.st{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.st svg{width:12px;height:12px}
+.st.due{background:var(--redbg);color:var(--red)}.st.ok{background:light-dark(#e3f3ea,#173527);color:var(--ok)}
+@media(max-width:1000px){.balg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.lr{grid-template-columns:auto minmax(0,1fr) auto;padding:12px}.lr .btn{grid-column:2/-1;justify-self:start}}
 </style></head><body>
-<aside id="side" hidden><a class="brand" href="#overview"><b id="sbName">Shabbat Chanukah</b><span id="sbMeta"></span></a><nav id="snav" aria-label="Dashboard sections"><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span><em id="nHome"></em></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span><em id="nPeople"></em></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span><em id="nMoney"></em></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span><em id="nPlan"></em></a><hr><a href="#guestpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/></svg><span>Guest site</span></a></nav><div class="sbfoot"><p class="sbcd"><b id="cdNum2">—</b> <span id="cdLab2">until candle lighting</span></p><a href="#home">View guest site</a><a href="#lock">Lock dashboard</a></div></aside>
+<aside id="side" hidden><a class="brand" href="#overview"><b id="sbName">Shabbat Chanukah</b><span id="sbMeta"></span></a><nav id="snav" aria-label="Dashboard sections"><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span><em id="nHome"></em></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span><em id="nPeople"></em></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span><em id="nMoney"></em></a><a href="#balances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>Balances</span><em id="nBal"></em></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span><em id="nPlan"></em></a><hr><a href="#guestpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/></svg><span>Guest site</span></a></nav><div class="sbfoot"><p class="sbcd"><b id="cdNum2">—</b> <span id="cdLab2">until candle lighting</span></p><a href="#home">View guest site</a><a href="#lock">Lock dashboard</a></div></aside>
 <header class="band" id="hdr" hidden><div class="wrap">
   <div class="hd">
     <div><h1 id="title">Idyllwild Shabbaton</h1><p class="meta" id="meta"></p></div>
@@ -589,8 +611,8 @@ body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
 </div></header>
 <main id="main"><div id="banner" hidden></div><div id="view"><p class="empty">Loading the trip…</p></div></main>
 <button id="corner" aria-label="Organizer login" title="Organizers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><label class="tbscan" aria-label="Scan receipt"><span class="tbcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span><span>Scan</span><input type="file" accept="image/*" capture="environment" data-scan></label><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span></a></nav>
-<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More"><a href="#guestpage">Guest site settings</a><a href="#home">View guest site</a><a href="#lock" class="lk">Lock dashboard</a></div></div>
+<nav id="tabbar" aria-label="Admin" hidden><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span></a><label class="tbscan" aria-label="Scan receipt"><span class="tbcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></span><span>Scan</span><input type="file" accept="image/*" capture="environment" data-scan></label><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span></a><a href="#balances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>Balances</span></a></nav>
+<div id="sheet" hidden><div class="sh-bg" data-close></div><div class="sh-card" role="dialog" aria-label="More"><a href="#plan">Plan: food, schedule, to-do</a><a href="#guestpage">Guest site settings</a><a href="#home">View guest site</a><a href="#lock" class="lk">Lock dashboard</a></div></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button class="btn" id="undo">Undo</button></div>
 <script>
 {
@@ -627,13 +649,18 @@ function calc(){
   const payers=inG.filter(g=>g.pays!==false),p=payers.length,per=p?total/p:0,ven=Math.ceil(per/5)*5;
   const credit={},cr=(id,v)=>{if(id&&v>0)credit[id]=(credit[id]||0)+v};
   L('costs').forEach(it=>{if(!it.on||it.mode==='fund')return;const rs=rOf(it.id);if(rs.length)rs.forEach(r=>cr(r.by,num(r.total)));else cr(it.paidBy,est(it))});
-  const owe=g=>Math.round(((payers.includes(g)?ven:0)-(credit[g.id]||0))*100)/100;
-  const paidN=payers.filter(g=>g.paid).length,owedBack=G.filter(g=>owe(g)<0&&!g.paid);
-  const collected=payers.filter(g=>g.paid).reduce((s,g)=>s+Math.max(0,owe(g)),0),goal=payers.reduce((s,g)=>s+Math.max(0,owe(g)),0);
+  const owe=g=>payers.includes(g)?ven:0;
+  const paidN=payers.filter(g=>g.paid).length,owedBack=[];
+  const RB=(D.costs&&D.costs.reimb)||{},r2=v=>Math.round(v*100)/100;
+  const vend=on.filter(r=>r.it.mode!=='fund'&&r.v>0&&!rOf(r.it.id).length&&!r.it.paidBy).map(r=>({id:r.it.id,it:r.it,amt:r2(r.v),paid:r2(Math.min(num(r.it.paidAmt),r.v))}));
+  const reimb=G.filter(g=>credit[g.id]>0).map(g=>({id:g.id,g,amt:r2(credit[g.id]),paid:r2(Math.min(num(RB[g.id]),credit[g.id]))}));
+  const groupSpent=L('receipts').filter(r=>!r.by).reduce((s,r)=>s+num(r.total),0);
+  const payOut=vend.concat(reimb).reduce((s,x)=>s+x.amt,0),paidOut=vend.concat(reimb).reduce((s,x)=>s+x.paid,0)+groupSpent;
+  const collected=paidN*ven,goal=p*ven;
   const spent=L('receipts').reduce((s,r)=>s+num(r.total),0);
   const T=L('tasks'),doneN=T.filter(t=>t.done).length;
   const seats=L('rides').reduce((s,c)=>s+num(c.seats),0),seated=new Set(L('rides').flatMap(c=>c.passengers||[]));
-  return {counted,G,inG,h,line,est,rOf,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected,goal,credit,owe,owedBack,spent,T,doneN,seats,seated};
+  return {counted,G,inG,h,line,est,rOf,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected,goal,credit,owe,owedBack,spent,T,doneN,seats,seated,vend,reimb,groupSpent,payOut,paidOut};
 }
 const people=n=>`${n} ${n===1?'person':'people'}`;
 function formula(it,c){const a=usd(num(it.amt)),q=num(it.qty),v=usd(Math.abs(c.est(it))),n=c.rOf(it.id).length,pb=it.paidBy&&c.G.find(g=>g.id===it.paidBy);
@@ -678,23 +705,23 @@ function vOverview(c){
 </div>`;
 }
 
-function gpayBtn(g,c){const o=c.owe(g),lab=g.paid?(o<0?'Settled':'Paid'):o>0?usd(o):o<0?'Owed '+usd(-o):'Even';
-  return `<button class="gpay${g.paid?' on':''}${!g.paid&&o<0?' owed':''}" data-act="gpaid" data-i="${esc(g.id)}" aria-pressed="${!!g.paid}" aria-label="${esc(g.name)}: ${esc(lab)}">${lab}</button>`}
+function gpayBtn(g,c){const o=c.owe(g),lab=g.paid?'Paid':usd(o);
+  return `<button class="gpay${g.paid?' on':''}" data-act="gpaid" data-i="${esc(g.id)}" aria-pressed="${!!g.paid}" aria-label="${esc(g.name)}: ${esc(lab)}">${lab}</button>`}
 function vPeople(c){
   const G=c.G,n=s=>G.filter(g=>g.status===s).length,f=ui.gf||'',GL=G.filter(g=>!f||(f==='unpaid'?c.payers.includes(g)&&!g.paid&&c.owe(g)>0:g.status===f));
   return `<div class="head"><div><h2>People</h2><p class="lede">${c.h} counted toward food, seats and the split.</p></div><span class="pill hot">${c.paidN} of ${c.p} paid</span></div>
 <div class="pills fl">${[['','All',G.length],['in','In',n('in')],['maybe','Maybe',n('maybe')],['out','Out',n('out')],['unpaid','Not paid',c.payers.filter(g=>!g.paid&&c.owe(g)>0).length]].map(([v,l,k])=>`<button class="pill" data-act="gf" data-v="${v}" aria-pressed="${(ui.gf||'')===v}">${l} <b>${k}</b></button>`).join('')}</div>
 <form class="addrow needw" data-form="guest"><input class="f" name="n" placeholder="Add a name" autocomplete="off" aria-label="Name"><button class="btn">Add</button></form>
 <div class="card rows plist2">${GL.length?GL.map(g=>{const op=ui.open===g.id,cnt=c.counted(g),payer=cnt&&g.pays!==false;return `<div class="gr ${g.status}${op?' op':''}">
-<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="av2" aria-hidden="true">${esc(inits(g.name))}</span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${c.credit[g.id]||g.note?`<span class="gnt">${[c.credit[g.id]?`Bought ${usd(c.credit[g.id],true)} for the group`:'',esc(g.note||'')].filter(Boolean).join(' · ')}</span>`:''}</button>
-${payer||c.credit[g.id]?gpayBtn(g,c):`<span class="gpay na">${cnt?'Covered':'—'}</span>`}</div>
+<button class="gmain" data-act="open" data-i="${esc(g.id)}" aria-expanded="${op}"><span class="av2" aria-hidden="true">${esc(inits(g.name))}</span><span class="gn">${esc(g.name)||'No name'}</span>${g.status!=='in'?`<span class="gtag">${g.status==='maybe'?'Maybe':'Out'}</span>`:''}${c.credit[g.id]||g.note?`<span class="gnt">${[c.credit[g.id]?`Bought ${usd(c.credit[g.id],true)} for the group, paid back separately`:'',esc(g.note||'')].filter(Boolean).join(' · ')}</span>`:''}</button>
+${payer?gpayBtn(g,c):`<span class="gpay na">${cnt?'Covered':'—'}</span>`}</div>
 ${op?`<div class="ged">
 <label class="lbl">Name${inp('guests',g.id,'name',g.name,'autocomplete="off"')}</label>
 <div class="seg seg3" role="group" aria-label="Status">${['in','maybe','out'].map(v=>`<button data-act="gstat" data-i="${esc(g.id)}" data-v="${v}" aria-pressed="${g.status===v}">${v==='in'?'In':v==='maybe'?'Maybe':'Out'}</button>`).join('')}</div>
 <label class="chk"><input type="checkbox" ${A('guests',g.id,'pays')} ${g.pays!==false?'checked':''}>Splits the cost</label>
 <label class="lbl">Note${inp('guests',g.id,'note',g.note,'placeholder="Diet, arrival time, anything"')}</label>
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><button class="linkdel needw" data-act="del" data-s="guests" data-i="${esc(g.id)}">Remove ${esc(g.name)||'person'}</button></div></div>`:''}`}).join(''):(G.length?'<p class="empty">Nobody in this filter.</p>':'<p class="empty">No one yet. Add the first name above.</p>')}</div>
-<p class="note">Tap the amount when someone pays. If someone bought something for the group, it comes off what they owe automatically. Tap a name to edit it.</p>
+<p class="note">Tap the amount when someone pays. Anyone who bought things for the group still pays their share, and gets paid back on the <a href="#balances">Balances</a> page. Tap a name to edit it.</p>
 <details class="needw opts" data-d="popts"><summary>More options</summary><div class="optsb"><p style="margin:0;font-weight:600">Paste a list of names</p><div style="display:grid;gap:8px;margin-top:6px"><textarea class="f" id="paste" placeholder="One per line, or separated by commas"></textarea><button class="btn ghost" data-act="paste">Add these names</button></div>
 <label class="chk"><input type="checkbox" ${A('guests','','countMaybe')} ${D.guests.countMaybe?'checked':''}>Count maybes in food, seats and the split</label></div></details>`;
 }
@@ -709,7 +736,7 @@ function vMoney(c){
 <ul class="legend">${segs.map((s,i)=>`<li><b style="background:${COLS[i%COLS.length]}"></b><span>${esc(s.n)}</span><em>${usd(s.v)}</em></li>`).join('')}${c.fund>0?`<li><b style="border:2px solid #7fd6a4"></b><span>Funding</span><em>${usd(-c.fund)}</em></li>`:''}</ul></div>
 <div class="card pad"><h3>Collection</h3><span class="big" style="font-size:clamp(40px,6vw,60px)">${usd(c.collected)}</span><p style="margin:0;color:var(--mute)">of ${usd(c.goal)}, ${c.paidN} of ${c.p} paid</p><div class="meter"><i style="width:${c.p?c.paidN/c.p*100:0}%"></i></div>
 ${(()=>{const u=c.payers.filter(g=>!g.paid&&c.owe(g)>0).length;return `<p style="margin:12px 0 0">${u?`${u} ${u>1?'people':'person'} still owe. <a href="#people" data-act="gopeople">See who</a>`:'Everyone has paid.'}</p>`})()}
-${c.owedBack.length?`<p style="margin:8px 0 0">Pay back: ${c.owedBack.map(g=>`${esc(g.name)} ${usd(-c.owe(g),true)}`).join(', ')}</p>`:''}
+<p style="margin:8px 0 0"><a href="#balances">See who we still need to pay</a></p>
 <div class="foot"><button class="btn" data-act="copy">Copy for group chat</button><span id="copied" style="color:var(--ember);font-weight:600" hidden>Copied</span></div><pre class="fb" id="fb" hidden></pre></div></div>
 ${vReceipts(c)}
 ${secH('costs','Costs','Tap a cost to edit it. Switch one off to compare options without deleting it.','')}
@@ -722,7 +749,8 @@ ${op?`<div class="ged">
 <div class="cgrid"><label class="lbl">Price<span class="money"><span>$</span><input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'amt')} value="${esc(it.amt)}"></span></label>
 <label class="lbl">How it's charged<select class="f" ${A('costs',it.id,'mode')}>${Object.entries(MODES).map(([k,l])=>`<option value="${k}"${k===it.mode?' selected':''}>${l}</option>`).join('')}</select></label>
 ${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'qty')} value="${esc(it.qty)}"></label>`:''}
-${it.mode!=='fund'?`<label class="lbl">Who's paying for it<select class="f" ${A('costs',it.id,'paidBy')}><option value="">Group money</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===it.paidBy?' selected':''}>${esc(g.name)} (comes off what they owe)</option>`).join('')}</select></label>`:''}</div>
+${it.mode!=='fund'&&!it.paidBy&&!c.rOf(it.id).length?`<label class="lbl">Pay to${inp('costs',it.id,'payee',it.payee,'placeholder="Who we send the money to" autocomplete="off"')}</label>`:''}
+${it.mode!=='fund'?`<label class="lbl">Who's paying for it<select class="f" ${A('costs',it.id,'paidBy')}><option value="">Group money</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===it.paidBy?' selected':''}>${esc(g.name)} (we pay them back)</option>`).join('')}</select></label>`:''}</div>
 ${c.rOf(it.id).length?`<p class="note" style="margin:0">${c.rOf(it.id).length} receipt${c.rOf(it.id).length>1?'s':''} set this to ${usd(c.line(it),true)}. <a href="#receipts" data-act="rcfilter" data-v="${esc(it.id)}">See receipts</a></p>`:''}
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="costs" data-i="${esc(it.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="costs" data-i="${esc(it.id)}" aria-label="Move down" ${i===L('costs').length-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="costs" data-i="${esc(it.id)}">Delete</button></div></div>`:''}`}).join('')||'<p class="empty">No costs yet.</p>'}</div>
 <div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk">Buffer %<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`;
@@ -878,7 +906,8 @@ const aic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function alerts(c){
   const A=[],pl=(n,a,b)=>n===1?a:b,unpaid=c.payers.filter(g=>!g.paid&&c.owe(g)>0),due=unpaid.reduce((s,g)=>s+c.owe(g),0);
   if(unpaid.length)A.push({t:'red',ic:'money',h:`${unpaid.length} ${pl(unpaid.length,"person hasn't","people haven't")} paid yet`,p:`${usd(due)} still to collect. Copy a reminder and drop it in the group chat.`,b:[['copyrem','Copy payment reminder'],['go:unpaid','See who']]});
-  c.owedBack.forEach(g=>A.push({t:'blue',ic:'back',h:`Pay back ${g.name} ${usd(-c.owe(g),true)}`,p:'They bought more for the group than their share.',b:[['settle:'+g.id,'Mark as paid back']]}));
+  const op=c.vend.concat(c.reimb).filter(x=>x.amt-x.paid>.005),ops=op.reduce((s,x)=>s+x.amt-x.paid,0);
+  if(op.length)A.push({t:'blue',ic:'back',h:`${op.length} ${pl(op.length,'payment','payments')} still to send, ${usd(ops,true)}`,p:op.slice(0,4).map(x=>x.g?x.g.name:(x.it.payee||x.it.name)).join(', ')+(op.length>4?` and ${op.length-4} more`:'')+'.',b:[['go:balances','Open balances']]});
   L('food').forEach(m=>{const mm=String([m.who,m.meal,m.items].join(' ')).match(/(?:ordered for|for)\s+(\d+)\b/i);if(mm&&+mm[1]<c.h)A.push({t:'amber',ic:'food',h:`${m.meal} is ordered for ${mm[1]}, but ${c.h} are coming`,p:`Ask ${String(m.who||'the caterer').replace(/\s*\(.*\)\s*/,'')||'the caterer'} to add ${c.h-mm[1]} more.`,b:[['go:food','Open food']]})});
   const need=c.inG.filter(g=>!c.seated.has(g.id));
   if(need.length)A.push({t:'amber',ic:'car',h:`${need.length} ${pl(need.length,"person doesn't","people don't")} have a ride yet`,p:L('rides').length?'Add riders to the cars you have, or add another car.':'No cars are set up yet. Add the drivers first.',b:[['go:rides','Set up rides']]});
@@ -919,6 +948,43 @@ ${later.length?`<details class="later" data-d="later"><summary>${later.length} m
 }
 function remText(c){const I=D.info,u=c.payers.filter(g=>!g.paid&&c.owe(g)>0);
   return `${I.headline||'Shabbat Chanukah'} is ${usd(c.ven)} a person${I.payTo?`. Send it to ${I.payTo}`:''}.\n\nStill waiting on:\n${u.map(g=>`• ${g.name}${c.owe(g)!==c.ven?` (${usd(c.owe(g))}, you already covered part of it)`:''}`).join('\n')}\n\nThank you!`}
+
+
+/* ---------- balances ---------- */
+const STORE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5"/></svg>';
+function payRow(x,c){
+  const isP=!!x.g,left=Math.round((x.amt-x.paid)*100)/100,done=left<=.005,part=!done&&x.paid>.005;
+  const rcs=isP?L('receipts').filter(r=>r.by===x.id&&num(r.total)>0):[];
+  const who=isP?`<b>${esc(x.g.name)}</b>`:`${inp('costs',x.id,'payee',x.it.payee,'bare placeholder="Who do we pay?" aria-label="Pay to"')}`;
+  const what=isP?`Paid for ${rcs.length?rcs.map(r=>esc(r.merchant||'a receipt')).filter((v,i,a)=>a.indexOf(v)===i).join(', '):esc(L('costs').filter(it=>it.paidBy===x.id).map(it=>it.name).join(', '))}`:esc(x.it.name);
+  return `<li class="lr${done?' done':''}"><span class="lav${isP?'':' v'}">${isP?esc(inits(x.g.name)):STORE}</span>
+<div class="lw">${who}<span class="lwhat">${what}${part?`. ${usd(x.paid,true)} paid so far`:''}</span></div>
+<div class="lamt"><b>${usd(done?x.amt:left,true)}</b>${done?`<span class="st ok">${aic('ok')}Paid</span>`:`<span class="st due">Not paid</span>`}</div>
+<button class="btn sm${done?' ghost':''} needw" data-act="${isP?'payr':'payv'}" data-i="${esc(x.id)}">${done?'Undo':'Mark paid'}</button></li>`}
+function vBalances(c){
+  const out=c.vend.concat(c.reimb),due=out.filter(x=>x.amt-x.paid>.005),dueAmt=due.reduce((s,x)=>s+x.amt-x.paid,0);
+  const unpaid=c.payers.filter(g=>!g.paid),paid=c.payers.filter(g=>g.paid);
+  const inHand=c.collected-c.paidOut,left=c.goal-c.payOut-c.groupSpent;
+  return `<div class="head"><div><h2>Balances</h2><p class="lede">What the group still has to collect, who we still have to pay, and what's left.</p></div></div>
+<section class="strip bal">
+<div><small>Still to collect</small><b>${usd(c.goal-c.collected)}</b><span>${usd(c.collected)} of ${usd(c.goal)} in</span></div>
+<div><small>Still to pay out</small><b>${usd(dueAmt,true)}</b><span>${due.length} ${due.length===1?'payment':'payments'} left</span></div>
+<div><small>Cash on hand</small><b class="${inHand<0?'neg':''}">${usd(inHand,true)}</b><span>Collected minus paid out</span></div>
+<div><small>Left at the end</small><b class="${left<0?'neg':''}">${usd(left,true)}</b><span>Once everyone pays and every bill is paid</span></div>
+</section>
+<div class="two balg">
+<section class="card pad"><div class="phead"><h3>We owe</h3><span class="cnt2">${usd(c.payOut,true)} total</span></div>
+ ${c.vend.length?`<p class="lsub">Vendors</p><ul class="ledger">${c.vend.map(x=>payRow(x,c)).join('')}</ul>`:''}
+ ${c.reimb.length?`<p class="lsub">Pay back people who bought things</p><ul class="ledger">${c.reimb.map(x=>payRow(x,c)).join('')}</ul>`:''}
+ ${out.length?'':'<p class="empty left">Nothing to pay yet.</p>'}
+ ${c.groupSpent>0?`<p class="note">${usd(c.groupSpent,true)} was paid straight from the group's money.</p>`:''}
+ <p class="note">Vendors come from the cost lines on <a href="#money">Money</a>. Once a cost has a receipt, whoever paid for it shows up here to be paid back.</p></section>
+<section class="card pad"><div class="phead"><h3>Owed to us</h3><span class="cnt2">${unpaid.length} of ${c.p} still owe</span></div>
+ ${unpaid.length?`<ul class="ledger">${unpaid.map(g=>`<li class="lr"><span class="lav">${esc(inits(g.name))}</span><div class="lw"><b>${esc(g.name)}</b><span class="lwhat">Share of the weekend</span></div><div class="lamt"><b>${usd(c.owe(g))}</b><span class="st due">Not paid</span></div><button class="btn sm needw" data-act="markpaid" data-i="${esc(g.id)}">Mark paid</button></li>`).join('')}</ul>`:'<p class="empty left">Everyone has paid.</p>'}
+ ${paid.length?`<details class="later" data-d="paidl"><summary>${paid.length} paid</summary><ul class="ledger">${paid.map(g=>`<li class="lr done"><span class="lav">${esc(inits(g.name))}</span><div class="lw"><b>${esc(g.name)}</b></div><div class="lamt"><b>${usd(c.owe(g))}</b><span class="st ok">${aic('ok')}Paid</span></div><button class="btn sm ghost needw" data-act="gpaid" data-i="${esc(g.id)}">Undo</button></li>`).join('')}</ul></details>`:''}
+ <div class="foot"><button class="btn ghost" data-act="alert" data-v="copyrem">Copy payment reminder</button></div></section>
+</div>`;
+}
 
 /* ---------- render ---------- */
 let unlocked=false;try{pin=sessionStorage.getItem('idy-pin')||'';unlocked=!!pin}catch(e){}
@@ -1096,8 +1162,8 @@ function ics(){const I=D.info,[a,b]=calTimes(),x=s=>String(s||'').replace(/[\\,;
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zemirots//Idyllwild//EN','BEGIN:VEVENT','UID:idyllwild-shabbaton-'+a+'@zemirots.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+a,'DTEND;TZID=America/Los_Angeles:'+b,'SUMMARY:'+x(I.headline||I.title),'LOCATION:'+x(I.address||'Idyllwild, CA'),'DESCRIPTION:'+x('Trip page: '+location.origin+'/idyllwild/'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download='idyllwild-shabbaton.ics';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1000)}
 
-const ADMLAB={overview:'Home',people:'People',money:'Money',plan:'Plan',guestpage:'Guest site'};
-const ADMIN={overview:vDash,people:c=>vPeople(c)+vRides(c),money:vMoney,plan:vPlanAll,guestpage:vGuestPage};
+const ADMLAB={overview:'Home',people:'People',money:'Money',balances:'Balances',plan:'Plan',guestpage:'Guest site'};
+const ADMIN={overview:vDash,people:c=>vPeople(c)+vRides(c),money:vMoney,balances:vBalances,plan:vPlanAll,guestpage:vGuestPage};
 const ALIAS={receipts:['money','s-receipts'],rides:['people','s-rides'],food:['plan','s-food'],todo:['plan','s-todo'],schedule:['plan','s-sched']};
 const TABS={home:vHome,pin:vPin,...ADMIN};
 const tab=()=>{let h=location.hash.slice(1);if(h==='lock'){lock();return 'home'}if(h==='admin')h='overview';if(ALIAS[h]){ui.jump=ALIAS[h][1];h=ALIAS[h][0]}if(ADMIN[h])return unlocked?h:'pin';return 'home'};
@@ -1115,7 +1181,7 @@ function render(){
   $('title').textContent=D.info.headline||'Shabbat Chanukah';$('sbName').textContent=D.info.headline||'Shabbat Chanukah';
   $('meta').textContent=$('sbMeta').textContent=[D.info.house,D.info.dates].filter(Boolean).join(', ');
   document.title=adm?`${ADMLAB[t]||'Dashboard'} – ${D.info.headline||'Shabbat Chanukah'}`:(D.info.title||'Shabbat Chanukah · Idyllwild');
-  if(adm){const sc=(id,v)=>{const e=$(id);if(e)e.textContent=v?String(v):''};const al=alerts(c).filter(a=>a.t!=='gray').length;sc('nHome',al?al+' to do':'');sc('nPeople',c.h);sc('nMoney',(d=>d>0?usd(d)+' due':'')(c.goal-c.collected));sc('nPlan',(n=>n?n+' open':'')(c.T.filter(x=>!x.done).length))}
+  if(adm){const sc=(id,v)=>{const e=$(id);if(e)e.textContent=v?String(v):''};const al=alerts(c).filter(a=>a.t!=='gray').length;sc('nHome',al?al+' to do':'');sc('nPeople',c.h);sc('nMoney',(d=>d>0?usd(d)+' due':'')(c.goal-c.collected));sc('nBal',(o=>o>.005?usd(o)+' to pay':'')(c.payOut-c.paidOut+c.groupSpent));sc('nPlan',(n=>n?n+' open':'')(c.T.filter(x=>!x.done).length))}
   if(key){const el=view.querySelector(`[data-s="${key[0]}"][data-i="${CSS.escape(key[1])}"][data-f="${key[2]}"]`);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   if(addrFocus){const a=$('addrIn');if(a){a.focus({preventScroll:true});try{a.setSelectionRange(addrFocus[0],addrFocus[1])}catch(e){}}}
   watchNav();
@@ -1197,6 +1263,8 @@ view.addEventListener('click',async e=>{
     if(v==='go:unpaid'){ui.gf='unpaid';location.hash='people';return}
     if(v.startsWith('settle:')){const g=item('guests',v.slice(7));if(g){remember('guests',`${g.name} marked paid back`);g.paid=true;touch('guests');render()}return}
     if(v.startsWith('go:')){location.hash=v.slice(3);return}return}
+  if(a==='payv'){const it=item('costs',i),c=calc(),x=c.vend.find(v=>v.id===i);if(it&&x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${it.payee||it.name} not paid`:`Paid ${it.payee||it.name} ${usd(x.amt,true)}`);it.paidAmt=done?0:x.amt;it.paidAt=done?'':new Date().toISOString();touch('costs');render()}return}
+  if(a==='payr'){const c=calc(),x=c.reimb.find(v=>v.id===i);if(x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${x.g.name} not paid back`:`Paid back ${x.g.name} ${usd(x.amt,true)}`);if(!D.costs.reimb)D.costs.reimb={};D.costs.reimb[i]=done?0:x.amt;touch('costs');render()}return}
   if(a==='gopeople'){e.preventDefault();ui.gf='unpaid';location.hash='people';return}
   if(a==='rcfilter'){ui.rf=b.dataset.v||'';ui.open=null;if(location.hash!=='#receipts'){location.hash='receipts'}else render();e.preventDefault();return}
   if(a==='rcread'){const r=item('receipts',i);if(r)readReceipt(r);return}
@@ -1233,7 +1301,7 @@ view.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');i
 function summary(){
   const c=calc(),I=D.info,may=c.G.filter(g=>g.status==='maybe'&&!c.counted(g)).map(g=>g.name),cov=c.inG.filter(g=>g.pays===false).map(g=>g.name);
   const lines=c.on.filter(r=>r.v!==0).map(r=>`• ${r.it.name}: ${usd(r.v)}`);if(c.buf>0)lines.push(`• Buffer: ${usd(c.buf)}`);
-  return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}${Object.keys(c.credit).length?'\n\nBought stuff for the group:\n'+c.G.filter(g=>c.credit[g.id]).map(g=>{const o=c.owe(g);return `• ${g.name} spent ${usd(c.credit[g.id],true)}, so ${o>0?'sends '+usd(o):o<0?'gets back '+usd(-o,true):'is all square'}`}).join('\n'):''}\nPaid so far: ${c.paidN}/${c.p}`;
+  return `${I.title||'Idyllwild Shabbaton'}${I.dates?` (${I.dates})`:''}\n${c.h} heads: ${c.inG.map(g=>g.name).join(', ')}${may.length?`\nMaybe: ${may.join(', ')}`:''}\n\n${lines.join('\n')}\nTotal: ${usd(c.total)}\n${c.p?`Split ${c.p} ways: ${usd(c.per,true)} each, so send ${usd(c.ven)}${I.payTo?` to ${I.payTo}`:''}`:''}${cov.length?`\nCovered: ${cov.join(', ')}`:''}${c.reimb.length?'\n\nPaying back for things bought for the group:\n'+c.reimb.map(x=>`• ${x.g.name}: ${usd(x.amt,true)}${x.paid>=x.amt-.005?' (paid)':''}`).join('\n'):''}\nPaid so far: ${c.paidN}/${c.p}`;
 }
 
 $('moreBtn').addEventListener('click',()=>{const s=$('sheet');s.hidden=!s.hidden;$('moreBtn').setAttribute('aria-expanded',String(!s.hidden))});
