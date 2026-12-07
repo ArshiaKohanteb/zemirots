@@ -644,6 +644,11 @@ body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
  .lamt b{font-size:16px}
  .head .btn.sm{padding:0 10px}
 }
+
+.ckb{transition:background .15s,border-color .15s,color .15s,transform .12s}.ckb:active{transform:scale(.9)}
+.mseg button{transition:background .15s,color .15s}
+.lr{transition:background .2s}
+.snap-top b,.flh b,.lamt b,.strip b{font-variant-numeric:tabular-nums}
 </style></head><body>
 <aside id="side" hidden><a class="brand" href="#overview"><b id="sbName">Shabbat Chanukah</b><span id="sbMeta"></span></a><nav id="snav" aria-label="Dashboard sections"><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span><em id="nHome"></em></a><a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg><span>People</span><em id="nPeople"></em></a><a href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><span>Money</span><em id="nMoney"></em></a><a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6"/></svg><span>Plan</span><em id="nPlan"></em></a><hr><a href="#guestpage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/></svg><span>Guest site</span></a></nav><div class="sbfoot"><button type="button" class="thm sbt" data-act="theme">Dark mode <b class="thv">On</b></button><p class="sbcd"><b id="cdNum2">—</b> <span id="cdLab2">until candle lighting</span></p><a href="#home">View guest site</a><a href="#lock">Lock dashboard</a></div></aside>
 <header class="band" id="hdr" hidden><div class="wrap">
@@ -671,7 +676,7 @@ const dirty={},writing={},again={},tm={};
 const $=id=>document.getElementById(id);
 const view=$('view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const num=v=>{const n=parseFloat(typeof v==='string'?v.replace(/[^0-9.\-]/g,''):v);return isFinite(n)?n:0};
 const usd=(n,c)=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
 const uid=()=>Math.random().toString(36).slice(2,9);
 const L=s=>(D[s]&&Array.isArray(D[s].list))?D[s].list:[];
@@ -780,30 +785,31 @@ function costsHTML(c){return `${secH('costs','Costs','Tap a cost to edit it. Swi
 <output class="lt ${it.on&&v<0?'neg':''}">${it.on?usd(v):'Off'}</output></div>
 ${op?`<div class="ged">
 <label class="lbl">Name${inp('costs',it.id,'name',it.name,'autocomplete="off"')}</label>
-<div class="cgrid"><label class="lbl">Price<span class="money"><span>$</span><input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'amt')} value="${esc(it.amt)}"></span></label>
+<div class="cgrid"><label class="lbl">Price<span class="money"><span>$</span><input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ${A('costs',it.id,'amt')} value="${num(it.amt)||String(it.amt).trim()!=='0'&&String(it.amt).trim()?esc(it.amt):''}" placeholder="0"></span></label>
 <label class="lbl">How it's charged<select class="f" ${A('costs',it.id,'mode')}>${Object.entries(MODES).map(([k,l])=>`<option value="${k}"${k===it.mode?' selected':''}>${l}</option>`).join('')}</select></label>
-${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs',it.id,'qty')} value="${esc(it.qty)}"></label>`:''}
+${q?`<label class="lbl">${it.mode==='ppq'?'Meals':'Quantity'}<input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ${A('costs',it.id,'qty')} value="${esc(it.qty)}"></label>`:''}
 ${it.mode!=='fund'&&!it.paidBy&&!c.rOf(it.id).length?`<label class="lbl">Pay to${inp('costs',it.id,'payee',it.payee,'placeholder="Who we send the money to" autocomplete="off"')}</label>`:''}
 ${it.mode!=='fund'?`<label class="lbl">Who's paying for it<select class="f" ${A('costs',it.id,'paidBy')}><option value="">Group money</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===it.paidBy?' selected':''}>${esc(g.name)} (we pay them back)</option>`).join('')}</select></label>`:''}</div>
 ${c.rOf(it.id).length?`<p class="note" style="margin:0">${c.rOf(it.id).length} receipt${c.rOf(it.id).length>1?'s':''} set this to ${usd(c.line(it),true)}. <a href="#receipts" data-act="rcfilter" data-v="${esc(it.id)}">See receipts</a></p>`:''}
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="costs" data-i="${esc(it.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="costs" data-i="${esc(it.id)}" aria-label="Move down" ${i===L('costs').length-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="costs" data-i="${esc(it.id)}">Delete</button></div></div>`:''}`}).join('')||'<p class="empty">No costs yet.</p>'}</div>
-<div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk">Buffer %<input class="f" type="number" inputmode="decimal" min="0" step="any" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`}
+<div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk">Buffer %<input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`}
 function spendChart(c){const segs=c.on.filter(r=>r.v>0).map(r=>({n:r.it.name,v:r.v}));if(c.buf>0)segs.push({n:'Buffer',v:c.buf});const gross=c.cost+c.buf||1;
   return `<section class="card pad spc"><div class="phead"><h3>Where the money goes</h3><span class="cnt2">${usd(c.cost+c.buf)} in costs${c.fund>0?`, ${usd(c.fund)} in grants`:''}</span></div>
 <div class="bar2">${segs.map((s,i)=>`<i style="width:${(s.v/gross*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join('')}</div>
 <ul class="legend2">${segs.map((s,i)=>`<li><b style="background:${COLS[i%COLS.length]}"></b><span>${esc(s.n)}</span><em>${usd(s.v)}</em></li>`).join('')}</ul></section>`}
+const usdx=v=>{const r=Math.round(v*100)/100;return usd(r,Math.abs(r-Math.round(r))>.004)};
 function lrow(o){return `<li class="lr${o.done?' done':''}"><span class="lav${o.v?' v':''}">${o.av}</span><div class="lw">${o.title}<span class="lwhat">${o.sub}</span></div><div class="lamt"><b>${o.amt}</b><span class="st ${o.done?'ok':'due'}">${o.done?o.dl:o.ul}</span></div><button class="ckb needw${o.done?' on':''}" data-act="${o.act}" data-i="${esc(o.id)}" aria-pressed="${!!o.done}" aria-label="${esc(o.al)}" title="${esc(o.al)}">${aic('ok')}</button></li>`}
 function vMoney(c){
   const out=c.vend.concat(c.reimb),due=out.filter(x=>x.amt-x.paid>.005),dueAmt=due.reduce((s,x)=>s+x.amt-x.paid,0);
   const inExp=c.goal+c.fundAmt,inGot=c.collected+c.fundGot,outTot=c.payOut+c.groupSpent,outDone=c.paidOut,left=inExp-outTot,hand=inGot-outDone,toGet=inExp-inGot;
   const unpaid=c.payers.filter(g=>!g.paid),paidP=c.payers.filter(g=>g.paid),fundsDue=c.funds.filter(x=>x.amt-x.got>.005);
   const t=ui.mtab||'collect',pc=(a,b)=>b>0?Math.min(100,a/b*100):0;
-  const lede=toGet<=.005&&dueAmt<=.005?'Everything is collected and paid. You’re all square.':`${toGet>.005?`${usd(toGet,true)} still to collect`:'Everything collected'}, ${dueAmt>.005?`${usd(dueAmt,true)} still to pay out`:'nothing left to pay'}.`;
-  const vRow=x=>{const it=x.it,done=x.amt-x.paid<=.005;return lrow({v:1,av:STORE,title:inp('costs',it.id,'payee',it.payee,'bare placeholder="Who do we pay?" aria-label="Pay to for '+esc(it.name)+'"'),sub:esc(it.name)+(x.paid>.005&&!done?`, ${usd(x.paid,true)} paid so far`:''),amt:usd(done?x.amt:x.amt-x.paid,true),done,dl:'Paid',ul:'Not paid',act:'payv',id:it.id,al:done?`Undo payment to ${it.payee||it.name}`:`Mark ${it.payee||it.name} paid`})};
-  const rRow=x=>{const done=x.amt-x.paid<=.005,rcs=L('receipts').filter(r=>r.by===x.id&&num(r.total)>0),what=[...new Set(rcs.map(r=>r.merchant||'a receipt'))].join(', ')||L('costs').filter(it=>it.paidBy===x.id).map(it=>it.name).join(', ');return lrow({av:esc(inits(x.g.name)),title:`<b>${esc(x.g.name)}</b>`,sub:'Paid for '+esc(what),amt:usd(done?x.amt:x.amt-x.paid,true),done,dl:'Paid back',ul:'Not paid back',act:'payr',id:x.id,al:done?`Undo paying back ${x.g.name}`:`Mark ${x.g.name} paid back`})};
-  const fRow=x=>{const done=x.amt-x.got<=.005;return lrow({v:1,av:STORE,title:`<b>${esc(x.it.name)}</b>`,sub:'Grant, lowers everyone’s share',amt:usd(x.amt,true),done,dl:'Received',ul:'Not received',act:'gotf',id:x.id,al:done?`Undo ${x.it.name} received`:`Mark ${x.it.name} received`})};
+  const lede=toGet<=.005&&dueAmt<=.005?'Everything is collected and paid. You’re all square.':`${toGet>.005?`${usdx(toGet)} still to collect`:'Everything collected'}, ${dueAmt>.005?`${usdx(dueAmt)} still to pay out`:'nothing left to pay'}.`;
+  const vRow=x=>{const it=x.it,done=x.amt-x.paid<=.005;return lrow({v:1,av:STORE,title:inp('costs',it.id,'payee',it.payee,'bare placeholder="Who do we pay?" aria-label="Pay to for '+esc(it.name)+'"'),sub:esc(it.name)+(x.paid>.005&&!done?`, ${usdx(x.paid)} paid so far`:''),amt:usdx(done?x.amt:x.amt-x.paid),done,dl:'Paid',ul:'Not paid',act:'payv',id:it.id,al:done?`Undo payment to ${it.payee||it.name}`:`Mark ${it.payee||it.name} paid`})};
+  const rRow=x=>{const done=x.amt-x.paid<=.005,rcs=L('receipts').filter(r=>r.by===x.id&&num(r.total)>0),what=[...new Set(rcs.map(r=>r.merchant||'a receipt'))].join(', ')||L('costs').filter(it=>it.paidBy===x.id).map(it=>it.name).join(', ');return lrow({av:esc(inits(x.g.name)),title:`<b>${esc(x.g.name)}</b>`,sub:'Paid for '+esc(what),amt:usdx(done?x.amt:x.amt-x.paid),done,dl:'Paid back',ul:'Not paid back',act:'payr',id:x.id,al:done?`Undo paying back ${x.g.name}`:`Mark ${x.g.name} paid back`})};
+  const fRow=x=>{const done=x.amt-x.got<=.005;return lrow({v:1,av:STORE,title:`<b>${esc(x.it.name)}</b>`,sub:'Grant, lowers everyone’s share',amt:usdx(x.amt),done,dl:'Received',ul:'Not received',act:'gotf',id:x.id,al:done?`Undo ${x.it.name} received`:`Mark ${x.it.name} received`})};
   const pRow=g=>lrow({av:esc(inits(g.name)),title:`<b>${esc(g.name)}</b>`,sub:'Share of the weekend',amt:usd(c.owe(g)),done:!!g.paid,dl:'Paid',ul:'Not paid',act:'gpaid',id:g.id,al:g.paid?`Undo ${g.name} paid`:`Mark ${g.name} paid`});
-  const tabs=[['collect','To collect',toGet>.005?usd(toGet):'Done',toGet>.005],['pay','To pay',dueAmt>.005?usd(dueAmt):'Done',dueAmt>.005],['spend','Expenses',usd(c.cost+c.buf),false]];
+  const tabs=[['collect','To collect',toGet>.005?usdx(toGet):'Done',toGet>.005],['pay','To pay',dueAmt>.005?usdx(dueAmt):'Done',dueAmt>.005],['spend','Expenses',usdx(c.cost+c.buf),false]];
   let body='';
   if(t==='collect')body=`${fundsDue.length||unpaid.length?`<ul class="ledger">${fundsDue.map(fRow).join('')}${unpaid.map(pRow).join('')}</ul>`:'<p class="allset">'+aic('ok')+'Everyone has paid.</p>'}
 ${c.funds.filter(x=>x.amt-x.got<=.005).length+paidP.length?`<details class="later" data-d="gotl"><summary>${c.funds.filter(x=>x.amt-x.got<=.005).length+paidP.length} already in</summary><ul class="ledger">${c.funds.filter(x=>x.amt-x.got<=.005).map(fRow).join('')}${paidP.map(pRow).join('')}</ul></details>`:''}
@@ -811,16 +817,16 @@ ${c.funds.filter(x=>x.amt-x.got<=.005).length+paidP.length?`<details class="late
   if(t==='pay')body=`${c.vend.length?`<p class="lsub">Vendors</p><ul class="ledger">${c.vend.map(vRow).join('')}</ul>`:''}
 ${c.reimb.length?`<p class="lsub">Pay back people who bought things</p><ul class="ledger">${c.reimb.map(rRow).join('')}</ul>`:''}
 ${out.length?'':'<p class="allset">'+aic('ok')+'Nothing to pay yet.</p>'}
-${c.groupSpent>0?`<p class="note">${usd(c.groupSpent,true)} was paid straight from the group’s money.</p>`:''}
+${c.groupSpent>0?`<p class="note">${usdx(c.groupSpent)} was paid straight from the group’s money.</p>`:''}
 <p class="note">Bills come from the costs under Expenses. When a cost has a receipt, whoever paid for it moves to "Pay back."</p>`;
   if(t==='spend')body=`${spendChart(c)}${vReceipts(c)}${costsHTML(c)}`;
   return `<div class="head"><div><h2>Money</h2><p class="lede">${lede}</p></div><button class="btn ghost sm" data-act="copy">Copy update</button></div>
 <span id="copied" class="ok-t" hidden>Copied</span><pre class="fb" id="fb" hidden></pre>
 <section class="snap">
- <div class="snap-top"><div><small>Each person pays</small><b>${c.p?usd(c.ven):'—'}</b><span>${usd(c.total)} split ${c.p} ways</span></div><div class="snap-r"><small>Left at the end</small><b class="${left<-.005?'neg':''}">${usd(left,true)}</b><span>${left<-.005?'Short, raise the share':'Once everything settles'}</span></div></div>
- <div class="flow"><div class="fl in"><div class="flh"><span>Money in</span><b>${usd(inGot,true)}<small> of ${usd(inExp,true)}</small></b></div><div class="fbar"><i style="width:${pc(inGot,inExp)}%"></i></div></div>
- <div class="fl out"><div class="flh"><span>Money out</span><b>${usd(outDone,true)}<small> of ${usd(outTot,true)}</small></b></div><div class="fbar"><i style="width:${pc(outDone,outTot)}%"></i></div></div></div>
- <p class="hand">Cash on hand right now <b class="${hand<-.005?'neg':''}">${usd(hand,true)}</b></p>
+ <div class="snap-top"><div><small>Each person pays</small><b>${c.p?usdx(c.ven):'—'}</b><span>${usdx(c.total)} split ${c.p} ways</span></div><div class="snap-r"><small>Left at the end</small><b class="${left<-.005?'neg':''}">${usdx(left)}</b><span>${left<-.005?'Short, raise the share':'Once everything settles'}</span></div></div>
+ <div class="flow"><div class="fl in"><div class="flh"><span>Money in</span><b>${usdx(inGot)}<small> of ${usdx(inExp)}</small></b></div><div class="fbar"><i style="width:${pc(inGot,inExp)}%"></i></div></div>
+ <div class="fl out"><div class="flh"><span>Money out</span><b>${usdx(outDone)}<small> of ${usdx(outTot)}</small></b></div><div class="fbar"><i style="width:${pc(outDone,outTot)}%"></i></div></div></div>
+ <p class="hand">Cash on hand right now <b class="${hand<-.005?'neg':''}">${usdx(hand)}</b></p>
 </section>
 <div class="mseg" role="tablist" aria-label="Money views">${tabs.map(([k,l,b,hot])=>`<button role="tab" aria-selected="${t===k}" data-act="mtab" data-v="${k}"><span>${l}</span><em class="${hot?'hot':''}">${b}</em></button>`).join('')}</div>
 <div class="mbody">${body}</div>`;
@@ -871,7 +877,7 @@ function vRides(c){
   return `${secH('rides','Rides',`${c.seats} seats for ${c.h} people. ${need.length?`${need.length} still need a ride.`:'Everyone has a seat.'}`,addBtn('rides','+ Add a car'))}
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${R.map((r,i)=>{const ps=(r.passengers||[]).filter(id=>byId[id]),full=ps.length>=num(r.seats);return `<div class="card car">
 <div class="row1">${inp('rides',r.id,'driver',r.driver,'bare placeholder="Driver" aria-label="Driver"')}<span class="seats ${full?'full':''}">${ps.length}/${num(r.seats)} seats</span></div>
-<div class="form" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><label class="lbl">Car${inp('rides',r.id,'car',r.car)}</label><label class="lbl">Seats<input class="f" type="number" min="1" ${A('rides',r.id,'seats')} value="${esc(r.seats)}"></label><label class="lbl">Leaving${inp('rides',r.id,'leaving',r.leaving)}</label></div>
+<div class="form" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><label class="lbl">Car${inp('rides',r.id,'car',r.car)}</label><label class="lbl">Seats<input class="f" type="text" inputmode="numeric" autocomplete="off" ${A('rides',r.id,'seats')} value="${esc(r.seats)}"></label><label class="lbl">Leaving${inp('rides',r.id,'leaving',r.leaving)}</label></div>
 <div class="chips">${ps.map(id=>`<span class="chip">${esc(byId[id].name)}<button class="needw" data-act="unride" data-i="${esc(r.id)}" data-v="${esc(id)}" aria-label="Take ${esc(byId[id].name)} out">×</button></span>`).join('')||'<span style="color:var(--mute)">No riders yet</span>'}</div>
 ${need.length&&!full?`<select class="f needw" data-ride="${esc(r.id)}" aria-label="Add a rider"><option value="">+ Add a rider</option>${need.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select>`:''}<div class="gedf" style="margin:0"><button class="linkdel needw" data-act="del" data-s="rides" data-i="${esc(r.id)}">Remove car</button></div></div>`}).join('')||'<p class="empty card">No cars yet.</p>'}</div>
 ${need.length?`<p class="note">Still need a ride: ${need.map(g=>esc(g.name)).join(', ')}</p>`:''}`;
@@ -902,7 +908,7 @@ function rcEditor(r,c){const S='receipts',busy=r.status==='reading';
   return `<div class="ged rced">
 ${RCSTATE[r.status]?`<p class="rcst ${r.status}">${busy?'<i class="spin"></i>':''}${RCSTATE[r.status]}</p>`:''}
 <div class="rcimg"><img data-rc="${esc(r.img)}" alt="Receipt photo"></div>
-<label class="lbl">Amount<span class="money big2"><span>$</span><input class="f" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" ${A(S,r.id,'total')} value="${esc(r.total)}"></span></label>
+<label class="lbl">Amount<span class="money big2"><span>$</span><input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" ${A(S,r.id,'total')} value="${esc(r.total)}"></span></label>
 <label class="lbl">Department<select class="f" ${A(S,r.id,'cost')}><option value="">Pick one…</option>${L('costs').filter(it=>it.mode!=='fund').map(it=>`<option value="${esc(it.id)}"${it.id===r.cost?' selected':''}>${esc(it.name)}</option>`).join('')}<option value="__new">+ New department</option></select></label>
 <label class="lbl">Who bought it<select class="f" ${A(S,r.id,'by')}><option value="">Group money (already collected)</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===r.by?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
 <div class="cgrid"><label class="lbl">Store${inp(S,r.id,'merchant',r.merchant,'placeholder="e.g. Costco" autocomplete="off"')}</label><label class="lbl">Date bought<input class="f" type="date" ${A(S,r.id,'date')} value="${esc(r.date)}"></label></div>
