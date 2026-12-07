@@ -655,12 +655,13 @@ function calc(){
   const vend=on.filter(r=>r.it.mode!=='fund'&&r.v>0&&!rOf(r.it.id).length&&!r.it.paidBy).map(r=>({id:r.it.id,it:r.it,amt:r2(r.v),paid:r2(Math.min(num(r.it.paidAmt),r.v))}));
   const reimb=G.filter(g=>credit[g.id]>0).map(g=>({id:g.id,g,amt:r2(credit[g.id]),paid:r2(Math.min(num(RB[g.id]),credit[g.id]))}));
   const groupSpent=L('receipts').filter(r=>!r.by).reduce((s,r)=>s+num(r.total),0);
+  const funds=on.filter(r=>r.it.mode==='fund'&&r.v<0).map(r=>({id:r.it.id,it:r.it,amt:r2(-r.v),got:r2(Math.min(num(r.it.gotAmt),-r.v))})),fundAmt=funds.reduce((s,x)=>s+x.amt,0),fundGot=funds.reduce((s,x)=>s+x.got,0);
   const payOut=vend.concat(reimb).reduce((s,x)=>s+x.amt,0),paidOut=vend.concat(reimb).reduce((s,x)=>s+x.paid,0)+groupSpent;
   const collected=paidN*ven,goal=p*ven;
   const spent=L('receipts').reduce((s,r)=>s+num(r.total),0);
   const T=L('tasks'),doneN=T.filter(t=>t.done).length;
   const seats=L('rides').reduce((s,c)=>s+num(c.seats),0),seated=new Set(L('rides').flatMap(c=>c.passengers||[]));
-  return {counted,G,inG,h,line,est,rOf,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected,goal,credit,owe,owedBack,spent,T,doneN,seats,seated,vend,reimb,groupSpent,payOut,paidOut};
+  return {counted,G,inG,h,line,est,rOf,rows,on,cost,fund,buf,total,payers,p,per,ven,paidN,collected,goal,credit,owe,owedBack,spent,T,doneN,seats,seated,vend,reimb,groupSpent,payOut,paidOut,funds,fundAmt,fundGot};
 }
 const people=n=>`${n} ${n===1?'person':'people'}`;
 function formula(it,c){const a=usd(num(it.amt)),q=num(it.qty),v=usd(Math.abs(c.est(it))),n=c.rOf(it.id).length,pb=it.paidBy&&c.G.find(g=>g.id===it.paidBy);
@@ -964,12 +965,12 @@ function payRow(x,c){
 function vBalances(c){
   const out=c.vend.concat(c.reimb),due=out.filter(x=>x.amt-x.paid>.005),dueAmt=due.reduce((s,x)=>s+x.amt-x.paid,0);
   const unpaid=c.payers.filter(g=>!g.paid),paid=c.payers.filter(g=>g.paid);
-  const inHand=c.collected-c.paidOut,left=c.goal-c.payOut-c.groupSpent;
+  const inHand=c.collected+c.fundGot-c.paidOut,left=c.goal+c.fundAmt-c.payOut-c.groupSpent,toGet=c.goal-c.collected+c.fundAmt-c.fundGot;
   return `<div class="head"><div><h2>Balances</h2><p class="lede">What the group still has to collect, who we still have to pay, and what's left.</p></div></div>
 <section class="strip bal">
-<div><small>Still to collect</small><b>${usd(c.goal-c.collected)}</b><span>${usd(c.collected)} of ${usd(c.goal)} in</span></div>
+<div><small>Still to collect</small><b>${usd(toGet,true)}</b><span>${usd(c.collected+c.fundGot,true)} of ${usd(c.goal+c.fundAmt,true)} in</span></div>
 <div><small>Still to pay out</small><b>${usd(dueAmt,true)}</b><span>${due.length} ${due.length===1?'payment':'payments'} left</span></div>
-<div><small>Cash on hand</small><b class="${inHand<0?'neg':''}">${usd(inHand,true)}</b><span>Collected minus paid out</span></div>
+<div><small>Cash on hand</small><b class="${inHand<0?'neg':''}">${usd(inHand,true)}</b><span>Money in minus money out</span></div>
 <div><small>Left at the end</small><b class="${left<0?'neg':''}">${usd(left,true)}</b><span>Once everyone pays and every bill is paid</span></div>
 </section>
 <div class="two balg">
@@ -980,6 +981,7 @@ function vBalances(c){
  ${c.groupSpent>0?`<p class="note">${usd(c.groupSpent,true)} was paid straight from the group's money.</p>`:''}
  <p class="note">Vendors come from the cost lines on <a href="#money">Money</a>. Once a cost has a receipt, whoever paid for it shows up here to be paid back.</p></section>
 <section class="card pad"><div class="phead"><h3>Owed to us</h3><span class="cnt2">${unpaid.length} of ${c.p} still owe</span></div>
+ ${c.funds.length?`<p class="lsub">Grants and funding</p><ul class="ledger">${c.funds.map(x=>{const done=x.amt-x.got<=.005;return `<li class="lr${done?' done':''}"><span class="lav v">${STORE}</span><div class="lw"><b>${esc(x.it.name)}</b><span class="lwhat">Lowers everyone's share</span></div><div class="lamt"><b>${usd(x.amt,true)}</b>${done?`<span class="st ok">${aic('ok')}Received</span>`:`<span class="st due">Not received</span>`}</div><button class="btn sm${done?' ghost':''} needw" data-act="gotf" data-i="${esc(x.id)}">${done?'Undo':'Mark received'}</button></li>`}).join('')}</ul><p class="lsub">People</p>`:''}
  ${unpaid.length?`<ul class="ledger">${unpaid.map(g=>`<li class="lr"><span class="lav">${esc(inits(g.name))}</span><div class="lw"><b>${esc(g.name)}</b><span class="lwhat">Share of the weekend</span></div><div class="lamt"><b>${usd(c.owe(g))}</b><span class="st due">Not paid</span></div><button class="btn sm needw" data-act="markpaid" data-i="${esc(g.id)}">Mark paid</button></li>`).join('')}</ul>`:'<p class="empty left">Everyone has paid.</p>'}
  ${paid.length?`<details class="later" data-d="paidl"><summary>${paid.length} paid</summary><ul class="ledger">${paid.map(g=>`<li class="lr done"><span class="lav">${esc(inits(g.name))}</span><div class="lw"><b>${esc(g.name)}</b></div><div class="lamt"><b>${usd(c.owe(g))}</b><span class="st ok">${aic('ok')}Paid</span></div><button class="btn sm ghost needw" data-act="gpaid" data-i="${esc(g.id)}">Undo</button></li>`).join('')}</ul></details>`:''}
  <div class="foot"><button class="btn ghost" data-act="alert" data-v="copyrem">Copy payment reminder</button></div></section>
@@ -1264,6 +1266,7 @@ view.addEventListener('click',async e=>{
     if(v.startsWith('settle:')){const g=item('guests',v.slice(7));if(g){remember('guests',`${g.name} marked paid back`);g.paid=true;touch('guests');render()}return}
     if(v.startsWith('go:')){location.hash=v.slice(3);return}return}
   if(a==='payv'){const it=item('costs',i),c=calc(),x=c.vend.find(v=>v.id===i);if(it&&x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${it.payee||it.name} not paid`:`Paid ${it.payee||it.name} ${usd(x.amt,true)}`);it.paidAmt=done?0:x.amt;it.paidAt=done?'':new Date().toISOString();touch('costs');render()}return}
+  if(a==='gotf'){const it=item('costs',i),x=calc().funds.find(v=>v.id===i);if(it&&x){const done=x.amt-x.got<=.005;remember('costs',done?`Marked ${it.name} not received`:`Received ${it.name}`);it.gotAmt=done?0:x.amt;touch('costs');render()}return}
   if(a==='payr'){const c=calc(),x=c.reimb.find(v=>v.id===i);if(x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${x.g.name} not paid back`:`Paid back ${x.g.name} ${usd(x.amt,true)}`);if(!D.costs.reimb)D.costs.reimb={};D.costs.reimb[i]=done?0:x.amt;touch('costs');render()}return}
   if(a==='gopeople'){e.preventDefault();ui.gf='unpaid';location.hash='people';return}
   if(a==='rcfilter'){ui.rf=b.dataset.v||'';ui.open=null;if(location.hash!=='#receipts'){location.hash='receipts'}else render();e.preventDefault();return}
