@@ -697,7 +697,7 @@ function calc(){
   const rows=L('costs').map(it=>({it,v:line(it)})),on=rows.filter(r=>r.it.on);
   const cost=on.filter(r=>r.v>0).reduce((s,r)=>s+r.v,0),fund=on.filter(r=>r.v<0).reduce((s,r)=>s-r.v,0);
   const buf=cost*num(D.costs.buf)/100,total=Math.max(0,cost+buf-fund);
-  const payers=inG.filter(g=>g.pays!==false),p=payers.length,per=p?total/p:0,ven=Math.ceil(per/5)*5;
+  const payers=inG.filter(g=>g.pays!==false),p=payers.length,per=p?total/p:0,ven=num(D.costs.fixed)>0?num(D.costs.fixed):Math.ceil(per/5)*5;
   const credit={},cr=(id,v)=>{if(id&&v>0)credit[id]=(credit[id]||0)+v};
   L('costs').forEach(it=>{if(!it.on||it.mode==='fund')return;const rs=rOf(it.id);if(rs.length)rs.forEach(r=>cr(r.by,num(r.total)));else cr(it.paidBy,est(it))});
   const owe=g=>payers.includes(g)?ven:0;
@@ -792,7 +792,7 @@ ${it.mode!=='fund'&&!it.paidBy&&!c.rOf(it.id).length?`<label class="lbl">Pay to$
 ${it.mode!=='fund'?`<label class="lbl">Who's paying for it<select class="f" ${A('costs',it.id,'paidBy')}><option value="">Group money</option>${c.G.map(g=>`<option value="${esc(g.id)}"${g.id===it.paidBy?' selected':''}>${esc(g.name)} (we pay them back)</option>`).join('')}</select></label>`:''}</div>
 ${c.rOf(it.id).length?`<p class="note" style="margin:0">${c.rOf(it.id).length} receipt${c.rOf(it.id).length>1?'s':''} set this to ${usd(c.line(it),true)}. <a href="#receipts" data-act="rcfilter" data-v="${esc(it.id)}">See receipts</a></p>`:''}
 <div class="gedf"><button class="btn" data-act="open" data-i="">Done</button><span class="mv needw"><button class="ib" data-act="up" data-s="costs" data-i="${esc(it.id)}" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="ib" data-act="down" data-s="costs" data-i="${esc(it.id)}" aria-label="Move down" ${i===L('costs').length-1?'disabled':''}>↓</button></span><button class="linkdel needw" data-act="del" data-s="costs" data-i="${esc(it.id)}">Delete</button></div></div>`:''}`}).join('')||'<p class="empty">No costs yet.</p>'}</div>
-<div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk">Buffer %<input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`}
+<div class="foot">${addBtn('costs','+ Add cost')}<label class="bufk" title="Leave empty to split the costs evenly">Share each $<input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Auto" ${A('costs','','fixed')} value="${esc(D.costs.fixed||'')}"></label><label class="bufk" style="margin-left:0">Buffer %<input class="f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" ${A('costs','','buf')} value="${esc(D.costs.buf)}"></label></div>`}
 function spendChart(c){const segs=c.on.filter(r=>r.v>0).map(r=>({n:r.it.name,v:r.v}));if(c.buf>0)segs.push({n:'Buffer',v:c.buf});const gross=c.cost+c.buf||1;
   return `<section class="card pad spc"><div class="phead"><h3>Where the money goes</h3><span class="cnt2">${usd(c.cost+c.buf)} in costs${c.fund>0?`, ${usd(c.fund)} in grants`:''}</span></div>
 <div class="bar2">${segs.map((s,i)=>`<i style="width:${(s.v/gross*100).toFixed(2)}%;background:${COLS[i%COLS.length]}"></i>`).join('')}</div>
