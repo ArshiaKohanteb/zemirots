@@ -1339,11 +1339,11 @@ view.addEventListener('click',async e=>{
   if(a==='alert'){const v=b.dataset.v||'';
     if(v==='copyrem'){const t=remText(calc());try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1600)}catch(x){const f=$('fb');f.textContent=t;f.hidden=false}return}
     if(v==='go:unpaid'){ui.gf='unpaid';location.hash='people';return}
-    if(v.startsWith('settle:')){const g=item('guests',v.slice(7));if(g){remember('guests',`${g.name} marked paid back`);g.paid=true;touch('guests');render()}return}
+    if(v.startsWith('settle:')){const g=item('guests',v.slice(7));if(g){remember('guests',`${g.name} marked paid back`);g.paid=true;g.paidAt=new Date().toISOString();touch('guests');render()}return}
     if(v.startsWith('go:')){location.hash=v.slice(3);return}return}
   if(a==='payv'){const it=item('costs',i),c=calc(),x=c.vend.find(v=>v.id===i);if(it&&x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${it.payee||it.name} not paid`:`Paid ${it.payee||it.name} ${usd(x.amt,true)}`);it.paidAmt=done?0:x.amt;it.paidAt=done?'':new Date().toISOString();touch('costs');render()}return}
-  if(a==='gotf'){const it=item('costs',i),x=calc().funds.find(v=>v.id===i);if(it&&x){const done=x.amt-x.got<=.005;remember('costs',done?`Marked ${it.name} not received`:`Received ${it.name}`);it.gotAmt=done?0:x.amt;touch('costs');render()}return}
-  if(a==='payr'){const c=calc(),x=c.reimb.find(v=>v.id===i);if(x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${x.g.name} not paid back`:`Paid back ${x.g.name} ${usd(x.amt,true)}`);if(!D.costs.reimb)D.costs.reimb={};D.costs.reimb[i]=done?0:x.amt;touch('costs');render()}return}
+  if(a==='gotf'){const it=item('costs',i),x=calc().funds.find(v=>v.id===i);if(it&&x){const done=x.amt-x.got<=.005;remember('costs',done?`Marked ${it.name} not received`:`Received ${it.name}`);it.gotAmt=done?0:x.amt;it.gotAt=done?'':new Date().toISOString();touch('costs');render()}return}
+  if(a==='payr'){const c=calc(),x=c.reimb.find(v=>v.id===i);if(x){const done=x.amt-x.paid<=.005;remember('costs',done?`Marked ${x.g.name} not paid back`:`Paid back ${x.g.name} ${usd(x.amt,true)}`);if(!D.costs.reimb)D.costs.reimb={};D.costs.reimb[i]=done?0:x.amt;if(!D.costs.reimbAt)D.costs.reimbAt={};D.costs.reimbAt[i]=done?'':new Date().toISOString();touch('costs');render()}return}
   if(a==='mtab'){ui.mtab=b.dataset.v;ui.open=null;render();return}
   if(a==='gopeople'){e.preventDefault();ui.gf='unpaid';location.hash='people';return}
   if(a==='rcfilter'){ui.rf=b.dataset.v||'';ui.open=null;if(location.hash!=='#receipts'){location.hash='receipts'}else render();e.preventDefault();return}
@@ -1362,8 +1362,8 @@ view.addEventListener('click',async e=>{
   if(a==='add'){const n=NEW[s]();L(s).push(n);ui.open=n.id;touch(s);render();const el=view.querySelector(`[data-s="${s}"][data-i="${n.id}"]`);if(el){el.focus();el.select&&el.select()}return}
   if(a==='del'){const o=item(s,i);if(ui.open===i)ui.open=null;remember(s,`Removed ${o.name||o.text||o.meal||o.title||o.driver||'item'}`);D[s].list=L(s).filter(x=>x.id!==i);touch(s);render();return}
   if(a==='up'||a==='down'){const l=L(s),k=l.findIndex(x=>x.id===i),j=a==='up'?k-1:k+1;if(j<0||j>=l.length)return;const [m]=l.splice(k,1);l.splice(j,0,m);touch(s);render();return}
-  if(a==='gpaid'){const g=item('guests',i);if(g){remember('guests',g.paid?`${g.name} marked not paid`:`${g.name} marked paid`);g.paid=!g.paid;touch('guests');render()}return}
-  if(a==='markpaid'){const g=item('guests',i);if(g){remember('guests',`Marked ${g.name} paid`);g.paid=true;touch('guests');render()}return}
+  if(a==='gpaid'){const g=item('guests',i);if(g){remember('guests',g.paid?`${g.name} marked not paid`:`${g.name} marked paid`);g.paid=!g.paid;g.paidAt=g.paid?new Date().toISOString():'';touch('guests');render()}return}
+  if(a==='markpaid'){const g=item('guests',i);if(g){remember('guests',`Marked ${g.name} paid`);g.paid=true;g.paidAt=new Date().toISOString();touch('guests');render()}return}
   if(a==='gstat'){const g=item('guests',i);g.status=b.dataset.v;touch('guests');render();return}
   if(a==='unride'){const r=item('rides',i);r.passengers=(r.passengers||[]).filter(x=>x!==b.dataset.v);touch('rides');render();return}
   if(a==='paste'){const t=$('paste').value;if(t.trim())addNames(t.split(/[\n,]+|\s+and\s+/i));return}
