@@ -590,6 +590,7 @@ body.adm .btn.sm{height:36px;padding:0 13px;font-size:14.5px;border-radius:9px}
 .lw{display:grid;gap:1px;min-width:0}.lw b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lw .f.bare{height:30px;padding:0 6px;margin-left:-6px;font-size:16px;font-weight:700}
 .lw .f.bare:placeholder-shown{border:1px dashed var(--amb);background:var(--ambbg)}
+.lwt{display:flex;align-items:center;min-width:0}.via{flex:none;margin-left:8px;font:600 12px/1 inherit;padding:4px 8px;border-radius:999px;border:1px solid var(--line,#8884);background:transparent;color:var(--mute);vertical-align:2px;cursor:pointer}.via.venmo{background:#008cff22;color:#3d95ff;border-color:#008cff55}.via.zelle{background:#6d1ed422;color:#9b6cf0;border-color:#6d1ed455}.via.cash{background:#2e9e5a22;color:#3fae6b;border-color:#2e9e5a55}
 .lwhat{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lamt{display:grid;justify-items:end;gap:3px}.lamt b{font-size:17px;font-weight:700;white-space:nowrap}
 .lr.done .lamt b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
@@ -808,7 +809,8 @@ function vMoney(c){
   const vRow=x=>{const it=x.it,done=x.amt-x.paid<=.005;return lrow({v:1,av:STORE,title:inp('costs',it.id,'payee',it.payee,'bare placeholder="Who do we pay?" aria-label="Pay to for '+esc(it.name)+'"'),sub:esc(it.name)+(x.paid>.005&&!done?`, ${usdx(x.paid)} paid so far`:''),amt:usdx(done?x.amt:x.amt-x.paid),done,dl:'Paid',ul:'Not paid',act:'payv',id:it.id,al:done?`Undo payment to ${it.payee||it.name}`:`Mark ${it.payee||it.name} paid`})};
   const rRow=x=>{const done=x.amt-x.paid<=.005,rcs=L('receipts').filter(r=>r.by===x.id&&num(r.total)>0),what=[...new Set(rcs.map(r=>r.merchant||'a receipt'))].join(', ')||L('costs').filter(it=>it.paidBy===x.id).map(it=>it.name).join(', ');return lrow({av:esc(inits(x.g.name)),title:`<b>${esc(x.g.name)}</b>`,sub:'Paid for '+esc(what),amt:usdx(done?x.amt:x.amt-x.paid),done,dl:'Paid back',ul:'Not paid back',act:'payr',id:x.id,al:done?`Undo paying back ${x.g.name}`:`Mark ${x.g.name} paid back`})};
   const fRow=x=>{const done=x.amt-x.got<=.005;return lrow({v:1,av:STORE,title:`<b>${esc(x.it.name)}</b>`,sub:'Grant, lowers everyone’s share',amt:usdx(x.amt),done,dl:'Received',ul:'Not received',act:'gotf',id:x.id,al:done?`Undo ${x.it.name} received`:`Mark ${x.it.name} received`})};
-  const pRow=g=>lrow({av:esc(inits(g.name)),title:`<b>${esc(g.name)}</b>`,sub:'Share of the weekend',amt:usd(c.owe(g)),done:!!g.paid,dl:'Paid',ul:'Not paid',act:'gpaid',id:g.id,al:g.paid?`Undo ${g.name} paid`:`Mark ${g.name} paid`});
+  const pDay=g=>{const t=g.paidAt?new Date(g.paidAt):null;return t&&!isNaN(t)?t.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'}):''};
+  const pRow=g=>lrow({av:esc(inits(g.name)),title:`<span class="lwt"><b>${esc(g.name)}</b>${g.paid?`<button class="via${g.via?' '+esc(g.via.toLowerCase()):''}" data-act="via" data-i="${esc(g.id)}" title="Change how ${esc(g.name)} paid">${esc(g.via||'How?')}</button>`:''}</span>`,sub:g.paid?esc([pDay(g)?'Paid '+pDay(g):'',g.note].filter(Boolean).join('. ')||'Paid'):'Share of the weekend',amt:usd(c.owe(g)),done:!!g.paid,dl:'Paid',ul:'Not paid',act:'gpaid',id:g.id,al:g.paid?`Undo ${g.name} paid`:`Mark ${g.name} paid`});
   const tabs=[['collect','To collect',toGet>.005?usdx(toGet):'Done',toGet>.005],['pay','To pay',dueAmt>.005?usdx(dueAmt):'Done',dueAmt>.005],['spend','Expenses',usdx(c.cost+c.buf),false]];
   let body='';
   if(t==='collect')body=`${fundsDue.length||unpaid.length?`<ul class="ledger">${fundsDue.map(fRow).join('')}${unpaid.map(pRow).join('')}</ul>`:'<p class="allset">'+aic('ok')+'Everyone has paid.</p>'}
@@ -1363,6 +1365,7 @@ view.addEventListener('click',async e=>{
   if(a==='del'){const o=item(s,i);if(ui.open===i)ui.open=null;remember(s,`Removed ${o.name||o.text||o.meal||o.title||o.driver||'item'}`);D[s].list=L(s).filter(x=>x.id!==i);touch(s);render();return}
   if(a==='up'||a==='down'){const l=L(s),k=l.findIndex(x=>x.id===i),j=a==='up'?k-1:k+1;if(j<0||j>=l.length)return;const [m]=l.splice(k,1);l.splice(j,0,m);touch(s);render();return}
   if(a==='gpaid'){const g=item('guests',i);if(g){remember('guests',g.paid?`${g.name} marked not paid`:`${g.name} marked paid`);g.paid=!g.paid;g.paidAt=g.paid?new Date().toISOString():'';touch('guests');render()}return}
+  if(a==='via'){const g=item('guests',i);if(g){const o=['Venmo','Zelle','Cash',''],k=(o.indexOf(g.via||'')+1)%o.length;g.via=o[k];touch('guests');render()}return}
   if(a==='markpaid'){const g=item('guests',i);if(g){remember('guests',`Marked ${g.name} paid`);g.paid=true;g.paidAt=new Date().toISOString();touch('guests');render()}return}
   if(a==='gstat'){const g=item('guests',i);g.status=b.dataset.v;touch('guests');render();return}
   if(a==='unride'){const r=item('rides',i);r.passengers=(r.passengers||[]).filter(x=>x!==b.dataset.v);touch('rides');render();return}
